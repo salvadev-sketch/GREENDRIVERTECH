@@ -1,0 +1,96 @@
+# Green Drivers: tasks for contributors
+
+This file lets any account (teammate or Claude session) pick up work without asking again.
+Read **Decisions** and **Rules** first, then take one task. One task = one branch = one pull request.
+
+## What this is
+One website with three parts. The landing page lets the visitor choose:
+1. **Association site**: GREEN DRIVERS TECHNICIAN NETWORK ASSOCIATION
+2. **Spare parts market**: multi-vendor marketplace
+3. **Garage**: booking, plus a dashboard for staff
+
+Garage brand: **Green Drivers Garage** ("BEV & HEV Specialists"). Focus: **BEV and HEV only**. E-motos are not included.
+The repo starts as a copy of `gigo-garage` (React + TypeScript + Vite client, Node + Express + TypeScript + Mongoose server, MongoDB, Firebase auth, `shared/` types). The name "GiGo" must not appear anywhere in the final site.
+Do not use the name "Auto Safe Garage" anywhere.
+
+## Decisions (already made, do not reopen)
+- All UI text is in **English**.
+- Currency is **RWF** everywhere. Only parts ordered from China are priced in **USD ($)** (quote and deposit).
+- Rwanda: phone code +250. Remove Burundi, BIF, Lumicash and +257.
+- Payment methods: **MTN MoMo, Airtel Money, Bank of Kigali (BK)**. No automatic gateway yet: the customer pays the company number, enters the transaction reference, and the company confirms the payment manually.
+- Marketplace money flow: the customer pays the **company**. The company pays each seller **after the customer confirms the order**. Order states: `Awaiting payment` → `Paid` → `Handed over` → `Customer confirmed` → `Paid out`.
+- Commission default 10%, configurable per seller. Gross, commission and net are stored at order time.
+- Sellers register a MoMo or Airtel number to be paid on.
+- Address: Kigali City, Rwanda. Public contact phone: +250 788 433 076 (the Chairperson).
+- Leadership shown on the public site (names and roles only): Chairperson MBARUBUKEYE Saidi; Vice Chairperson BIZIMANA Omer; Secretary AHISHAKIYE Salvator; Treasurer Moise; Advisors Claude Nsana Bakata, Niyonkuru Hadjati, Julien, Aime (social media).
+- Hero: slider of **6 images**, auto-advance every **3 seconds**.
+- Navbar: three buttons, **Market**, **Garage**, **Sign out** (Sign in when logged out). Placement: on **phones the navbar is on the right**; on **tablet and desktop it is on the left**. If it is meant as a side menu, build it as a responsive side navigation and say which reading you chose.
+
+## Rules
+1. Never invent numbers, account details, hours, addresses or specifications. Use clearly marked placeholders and list them in the README.
+2. No source file longer than **300 lines** (`node scripts/check-lines.mjs` must pass). Backend code is split into separate files.
+3. TypeScript on the full stack. Roles (RBAC via Firebase): customer, seller, garage staff, owner.
+4. Keep tests passing (`cd server && npm test`). Add tests for money logic (commission, payout only after customer confirmation, RWF/USD).
+5. Never commit secrets, tokens, `.env` files or personal phone numbers of members (only the public contact number above).
+6. Never hotlink copyrighted images. Use placeholders until the owner provides real ones.
+7. Update this file (tick the box, add notes) and the README when a task is done.
+8. Do not push to `main` directly: use a branch and a pull request. The owner merges.
+
+## Tasks
+
+### T1. Rename and clean up (GiGo → Green Drivers)
+- [ ] Replace the remaining "GIGO Garage" in `client/src/siteInfo.ts`, `README.md`, and lock files. Update the site name, owner and contact data.
+- [ ] Search the whole repo for "gigo", "burundi", "bif", "lumicash", "+257" and fix every match.
+- Done when: a repo-wide case-insensitive search for `gigo` finds nothing.
+
+### T2. Landing page, hero slider and navbar
+- [ ] New landing page with three choice cards (Association, Spare parts market, Garage).
+- [ ] Hero slider with 6 placeholder images, 3 s auto-advance, dots, pause on hover and focus, respects `prefers-reduced-motion`.
+- [ ] Navbar with Market, Garage, Sign out; right on phones, left on tablet and desktop.
+- Done when: works at 360 px, 768 px and 1280 px widths, and is keyboard accessible.
+
+### T3. Association site
+- [ ] Association home (who we are, BEV and HEV focus), Activities (the 6 below), Leadership (one editable data file), Contact (Kigali City, +250 788 433 076), "Join the association" interest form.
+- [ ] Leave vision and mission as a marked placeholder.
+- Activities: (1) advice to clients and to technicians who work on conversion cars about how HEV and BEV work; (2) training; (3) research, because these vehicles are new in the country; (4) protect buyers from cars tampered with (boosters, odometer rollback); (5) find cheap spare-parts markets and connect people who need parts with those who have them; (6) maintenance services.
+
+### T4. Currency: RWF and USD
+- [ ] Replace BIF with RWF across client, server, shared types, seed data and SMS texts. China quote and deposit in USD.
+- [ ] Tests for formatting and for the RWF/USD split.
+
+### T5. Payments and checkout (MoMo, Airtel, BK)
+- [ ] Replace Lumicash and generic bank with MTN MoMo, Airtel Money and BK. Numbers and account details come from config (placeholders until the owner provides them).
+- [ ] Checkout shows the company number or account and the amount; the customer enters a transaction reference; the company confirms in the Shop dashboard.
+
+### T6. Order states and payouts
+- [ ] Implement the order states above, per seller.
+- [ ] Seller sets `Handed over`; the customer confirms receipt; only then does the order become payable to the seller.
+- [ ] Owner Payouts view: seller, amount (net), MoMo or Airtel number, mark `Paid out` with a reference.
+- [ ] Configurable (not hard-coded): auto-confirm after N days; optional dispute before confirming; whether sellers see customer contact details.
+- [ ] Tests for commission, net and "payout only after confirmation".
+
+### T7. Customer dashboard
+- [ ] Sign in; my orders and states; pay an order and submit the reference; confirm receipt; China requests; my Car ID and waiting-list position.
+- Open question: is an account required to buy, or can guests buy and later claim orders? Default: guest checkout allowed.
+
+### T8. Seller dashboard updates
+- [ ] RWF, MoMo/Airtel number field, order states, earnings (gross, commission, net, paid out, waiting for customer confirmation).
+- [ ] Seller approval stays with the owner.
+
+### T9. Garage
+- [ ] Booking with service type (BEV, HEV, diagnostics, maintenance, consulting, training), vehicle type, make and model, issue.
+- [ ] Garage dashboard: bookings, waiting list, start repair, "Car fixed" invalidates the Car ID and removes the car from the list.
+- [ ] Notifications (SMS or WhatsApp): booking received, confirmed, fixed, cancelled; wording uses Green Drivers Garage.
+- Open question: are services priced, or quoted after inspection?
+
+### T10. Docs and deploy
+- [ ] README: run locally, environment variables, placeholders list, who can do what.
+- [ ] Client on Vercel, server on Render, MongoDB Atlas. Do not deploy with placeholders on public pages.
+
+## Placeholders waiting for the owner
+MTN MoMo number or merchant code; Airtel Money number; BK account name and number; opening hours; logo and brand colours (default green); 6 hero images; vision and mission text; commission % and payout timing; the answers to the open questions in T6, T7 and T9.
+
+## Not decided or not verified
+- Whether holding customer money and paying sellers needs a licence or approval (ask RDB, BNR or MTN Rwanda, or a lawyer, before public launch).
+- Automatic MoMo, Airtel or BK payments need a merchant or API account; not planned yet.
+- Check that the names "Green Drivers", "Green Drivers Garage" and the association name are free on RDB, social media and as a domain.
