@@ -1,5 +1,5 @@
-/** Turns what a customer typed ("79 123 456", "+257 79 123 456", "0025779123456") into +25779123456, or null if it is not a usable number. */
-export function toE164(raw: string, countryCode = process.env.DEFAULT_COUNTRY_CODE ?? "257"): string | null {
+/** Turns what a customer typed ("788 433 076", "+250 788 433 076", "00250788433076") into +250788433076, or null if it is not a usable number. */
+export function toE164(raw: string, countryCode = process.env.DEFAULT_COUNTRY_CODE ?? "250"): string | null {
   let p = raw.replace(/[\s\-().]/g, "");
   if (p.startsWith("00")) p = `+${p.slice(2)}`;
   if (!p.startsWith("+")) {

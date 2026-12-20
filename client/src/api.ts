@@ -1,4 +1,4 @@
-// Empty in dev (Vite proxies /api). In production set VITE_API_URL to the server, e.g. https://green-drivers-api.onrender.com
+// Empty in dev (Vite proxies /api). In production set VITE_API_URL to the server, e.g. https://green-drive-tech-api.onrender.com
 const API_URL = (import.meta.env.VITE_API_URL ?? "").replace(/\/$/, "");
 
 export class ApiError extends Error {

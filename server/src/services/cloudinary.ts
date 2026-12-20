@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 
 /** Photos are uploaded straight from the browser to Cloudinary with a signature made here, so the API secret never leaves the server. */
-export const UPLOAD_FOLDER = "green-drivers/parts";
+export const UPLOAD_FOLDER = "green-drive-tech/parts";
 export const ALLOWED_FORMATS = "jpg,jpeg,png,webp";
 
 export const cloudinaryConfig = () => {
@@ -21,7 +21,7 @@ export const isOurImage = (url: string) => {
   return !!name && url.startsWith(`https://res.cloudinary.com/${name}/image/upload/`);
 };
 
-/** "https://res.cloudinary.com/x/image/upload/v123/green-drivers/parts/abc.jpg" -> "green-drivers/parts/abc". Only our own upload folder is ever deleted. */
+/** "https://res.cloudinary.com/x/image/upload/v123/green-drive-tech/parts/abc.jpg" -> "green-drive-tech/parts/abc". Only our own upload folder is ever deleted. */
 export const publicIdOf = (url: string) => {
   const id = url.match(/\/image\/upload\/(?:v\d+\/)?(.+)\.[a-z0-9]+$/i)?.[1];
   return id && id.startsWith(`${UPLOAD_FOLDER}/`) ? id : null;

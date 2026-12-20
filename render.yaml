@@ -1,7 +1,7 @@
 # Render blueprint for the API. Secrets (sync: false) are entered in the Render dashboard.
 services:
   - type: web
-    name: green-drivers-api
+    name: green-drive-tech-api
     runtime: node
     rootDir: server
     buildCommand: npm install --include=dev && npm run build

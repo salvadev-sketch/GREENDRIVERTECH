@@ -36,7 +36,7 @@ export default function Layout() {
           <div className="cols">
             <div style={{ flex: "1 1 320px" }}>
               <b style={{ fontSize: 20 }}>{site.name}</b>
-              <p style={{ maxWidth: 380 }}>EV and hybrid spare parts and garage services for Burundi.</p>
+              <p style={{ maxWidth: 380 }}>BEV and HEV garage services and spare parts in Kigali, Rwanda.</p>
             </div>
             <div><b>Company</b><p><Link to="/">Home</Link><br /><Link to="/about">About us</Link><br /><Link to="/contact">Contact us</Link></p></div>
             <div><b>Get in touch</b><p><a href={site.whatsappLink} target="_blank" rel="noopener noreferrer">WhatsApp {site.whatsappDisplay}</a><br /><a href={`mailto:${site.email}`}>{site.email}</a><br />Pay with Lumicash or bank transfer</p></div>

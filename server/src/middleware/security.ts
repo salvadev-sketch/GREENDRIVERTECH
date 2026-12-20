@@ -2,7 +2,7 @@ import cors from "cors";
 import rateLimit from "express-rate-limit";
 
 /**
- * Allowed browser origins, comma separated in CORS_ORIGINS (e.g. https://green-drivers.vercel.app).
+ * Allowed browser origins, comma separated in CORS_ORIGINS (e.g. https://green-drive-tech.vercel.app).
  * Defaults to the Vite dev server so local work needs no setup.
  */
 const origins = () => (process.env.CORS_ORIGINS ?? "http://localhost:5173").split(",").map((o) => o.trim()).filter(Boolean);

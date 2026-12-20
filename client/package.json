@@ -1,5 +1,5 @@
 {
-  "name": "green-drivers-client",
+  "name": "green-drive-tech-client",
   "private": true,
   "type": "module",
   "scripts": { "dev": "vite", "build": "tsc && vite build", "preview": "vite preview" },

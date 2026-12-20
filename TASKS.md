@@ -1,15 +1,15 @@
-# Green Drivers: tasks for contributors
+# Green Drive Tech: tasks for contributors
 
 This file lets any account (teammate or Claude session) pick up work without asking again.
 Read **Decisions** and **Rules** first, then take one task. One task = one branch = one pull request.
 
 ## What this is
 One website with three parts. The landing page lets the visitor choose:
-1. **Association site**: GREEN DRIVERS TECHNICIAN NETWORK ASSOCIATION
+1. **Association site**: GREEN DRIVE TECH NETWORK ASSOCIATION
 2. **Spare parts market**: multi-vendor marketplace
 3. **Garage**: booking, plus a dashboard for staff
 
-Garage brand: **Green Drivers Garage** ("BEV & HEV Specialists"). Focus: **BEV and HEV only**. E-motos are not included.
+Garage brand: **Green Drive Tech Garage** ("BEV & HEV Specialists"). Focus: **BEV and HEV only**. E-motos are not included.
 The repo starts as a copy of `gigo-garage` (React + TypeScript + Vite client, Node + Express + TypeScript + Mongoose server, MongoDB, Firebase auth, `shared/` types). The name "GiGo" must not appear anywhere in the final site.
 Do not use the name "Auto Safe Garage" anywhere.
 
@@ -38,10 +38,11 @@ Do not use the name "Auto Safe Garage" anywhere.
 
 ## Tasks
 
-### T1. Rename and clean up (GiGo → Green Drivers)
-- [ ] Replace the remaining "GIGO Garage" in `client/src/siteInfo.ts`, `README.md`, and lock files. Update the site name, owner and contact data.
-- [ ] Search the whole repo for "gigo", "burundi", "bif", "lumicash", "+257" and fix every match.
-- Done when: a repo-wide case-insensitive search for `gigo` finds nothing.
+### T1. Rename and clean up (GiGo → Green Drive Tech)
+- [x] Replace "GIGO Garage" in `client/src/siteInfo.ts`, `README.md`, lock files, SMS texts, package names, page title and upload folder. Site name "Green Drive Tech", garage "Green Drive Tech Garage". WhatsApp and contact number set to +250 788 433 076.
+- [x] Remove "gigo", "burundi" and "+257" (default phone country code is now 250, with a test for Rwanda numbers in `server/src/services/phone.test.ts`).
+- [ ] Left for later tasks on purpose: "BIF" belongs to T4 (RWF and USD), "Lumicash" belongs to T5 (payments). `siteInfo.ts` still holds the owner's personal email; replace it with an organisation email when one exists.
+- Done when: a repo-wide case-insensitive search for `gigo` or `burundi` finds nothing. Verified: server tests 22/22 pass, server and client type-check, client build passes, line-limit check passes.
 
 ### T2. Landing page, hero slider and navbar
 - [ ] New landing page with three choice cards (Association, Spare parts market, Garage).
@@ -80,7 +81,7 @@ Do not use the name "Auto Safe Garage" anywhere.
 ### T9. Garage
 - [ ] Booking with service type (BEV, HEV, diagnostics, maintenance, consulting, training), vehicle type, make and model, issue.
 - [ ] Garage dashboard: bookings, waiting list, start repair, "Car fixed" invalidates the Car ID and removes the car from the list.
-- [ ] Notifications (SMS or WhatsApp): booking received, confirmed, fixed, cancelled; wording uses Green Drivers Garage.
+- [ ] Notifications (SMS or WhatsApp): booking received, confirmed, fixed, cancelled; wording uses Green Drive Tech Garage.
 - Open question: are services priced, or quoted after inspection?
 
 ### T10. Docs and deploy
@@ -93,4 +94,4 @@ MTN MoMo number or merchant code; Airtel Money number; BK account name and numbe
 ## Not decided or not verified
 - Whether holding customer money and paying sellers needs a licence or approval (ask RDB, BNR or MTN Rwanda, or a lawyer, before public launch).
 - Automatic MoMo, Airtel or BK payments need a merchant or API account; not planned yet.
-- Check that the names "Green Drivers", "Green Drivers Garage" and the association name are free on RDB, social media and as a domain.
+- Check that the names "Green Drive Tech", "Green Drive Tech Garage" and the association name are free on RDB, social media and as a domain.

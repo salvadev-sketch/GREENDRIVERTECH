@@ -12,7 +12,7 @@ export default function About() {
     <main className="container">
       <section className="about-hero">
         <p className="eyebrow">About us</p>
-        <h1>EV and hybrid parts and garage services for Burundi.</h1>
+        <h1>BEV and HEV parts and garage services in Kigali, Rwanda.</h1>
         <p>
           {site.name} brings an electric and hybrid vehicle garage and a spare parts shop together in one place,
           starting with the cars most common in East Africa. You can find the right part, book a repair,
