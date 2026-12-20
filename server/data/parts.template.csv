@@ -1,0 +1,4 @@
+name,category,partNo,make,model,years,price,stock,source,leadTimeWeeks,universal
+Example front brake pads,Brakes,EXAMPLE-001,Toyota,Prius,2010-2013,45000,10,shop,,
+Example hybrid battery module,Hybrid & EV battery,EXAMPLE-002,Toyota,Prius,2010;2011;2012,350000,0,china,4,
+Example engine oil,Filters & fluids,EXAMPLE-003,,,,38000,30,shop,,yes

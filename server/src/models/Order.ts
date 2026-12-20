@@ -1,0 +1,18 @@
+import { Schema, model } from "mongoose";
+
+export const Order = model("Order", new Schema({
+  orderNo: { type: String, required: true, unique: true },
+  items: [{ partId: String, name: String, qty: Number, price: Number, source: String, sellerId: String, sellerName: String }],
+  splits: [{
+    _id: false, sellerId: { type: String, index: true }, sellerName: String,
+    gross: Number, commissionPercent: Number, commission: Number, net: Number,
+    fulfilment: { type: String, enum: ["pending", "ready", "handed_over"], default: "pending" },
+    payout: { type: String, enum: ["unpaid", "paid"], default: "unpaid" }, paidOutAt: Date,
+  }],
+  customerName: String, phone: String,
+  delivery: { type: String, enum: ["pickup", "delivery"] }, address: String,
+  payment: { type: String, enum: ["lumicash", "bank"] }, paymentProof: String,
+  subtotal: Number, deposit: Number, deliveryFee: Number, total: Number,
+  status: { type: String, enum: ["pending", "paid", "done", "cancelled"], default: "pending" },
+  paidAt: Date, confirmedBy: String,
+}, { timestamps: true }));

@@ -1,0 +1,43 @@
+import { Route, Routes } from "react-router-dom";
+import Layout from "./components/Layout";
+import Home from "./pages/Home";
+import Shop from "./pages/Shop";
+import Garage from "./pages/Garage";
+import ChinaRequest from "./pages/ChinaRequest";
+import About from "./pages/About";
+import Contact from "./pages/Contact";
+import PartDetail from "./pages/PartDetail";
+import TrackOrder from "./pages/TrackOrder";
+import Cart from "./pages/Cart";
+import Checkout from "./pages/Checkout";
+import Order from "./pages/Order";
+import DashboardHome from "./pages/dashboard/DashboardHome";
+import GarageDashboard from "./pages/dashboard/GarageDashboard";
+import ShopDashboard from "./pages/dashboard/ShopDashboard";
+import SellerDashboard from "./pages/dashboard/SellerDashboard";
+import BecomeSeller from "./pages/BecomeSeller";
+
+export default function App() {
+  return (
+    <Routes>
+      <Route element={<Layout />}>
+        <Route path="/" element={<Home />} />
+        <Route path="/shop" element={<Shop />} />
+        <Route path="/shop/:id" element={<PartDetail />} />
+        <Route path="/garage" element={<Garage />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/contact" element={<Contact />} />
+        <Route path="/china" element={<ChinaRequest />} />
+        <Route path="/cart" element={<Cart />} />
+        <Route path="/checkout" element={<Checkout />} />
+        <Route path="/order" element={<Order />} />
+        <Route path="/track-order" element={<TrackOrder />} />
+        <Route path="/dashboard" element={<DashboardHome />} />
+        <Route path="/dashboard/shop" element={<ShopDashboard />} />
+        <Route path="/dashboard/garage" element={<GarageDashboard />} />
+        <Route path="/dashboard/seller" element={<SellerDashboard />} />
+        <Route path="/sell" element={<BecomeSeller />} />
+      </Route>
+    </Routes>
+  );
+}
