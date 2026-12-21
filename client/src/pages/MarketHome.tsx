@@ -14,7 +14,7 @@ function SectionTitle({ children }: { children: string }) {
   return <div className="title"><h2>{children}</h2><div /></div>;
 }
 
-export default function Home() {
+export default function MarketHome() {
   const [parts, setParts] = useState<Part[]>([]);
   const [email, setEmail] = useState("");
   const [subscribed, setSubscribed] = useState(false);

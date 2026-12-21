@@ -45,10 +45,14 @@ Do not use the name "Auto Safe Garage" anywhere.
 - Done when: a repo-wide case-insensitive search for `gigo` or `burundi` finds nothing. Verified: server tests 22/22 pass, server and client type-check, client build passes, line-limit check passes.
 
 ### T2. Landing page, hero slider and navbar
-- [ ] New landing page with three choice cards (Association, Spare parts market, Garage).
-- [ ] Hero slider with 6 placeholder images, 3 s auto-advance, dots, pause on hover and focus, respects `prefers-reduced-motion`.
-- [ ] Navbar with Market, Garage, Sign out; right on phones, left on tablet and desktop.
-- Done when: works at 360 px, 768 px and 1280 px widths, and is keyboard accessible.
+- [x] New landing page at `/` with three choice cards (Association `/association`, Spare parts market `/market`, Garage `/garage`). The old home page moved to `/market` (`MarketHome.tsx`).
+- [x] Hero slider with 6 placeholder images (`client/public/hero/hero-1..6.svg`), 3 s auto-advance, dots, previous/next and a pause button. It pauses on hover, on focus, when the tab is hidden, and under `prefers-reduced-motion`. Timing rules are in `components/hero/heroTiming.ts` with tests.
+- [x] Navbar with Market, Garage and Sign in / Sign out (plus Cart). Phones (<768 px): buttons on the right, second row. Tablet and desktop: buttons on the left, next to the logo, in the header.
+- Reading chosen: "left" means left side of the header, not a side menu. Tell me if you meant a side menu.
+- Old links (About us, Contact us, Sell with us, Dashboard) are not deleted: they are in the footer. `/association` is a "coming soon" placeholder until T3.
+- Done when: works at 360 px, 768 px and 1280 px widths, and is keyboard accessible. Verified: server tests 24/24, server and client type-check, client build, line-limit check, no "gigo"/"burundi"; browser check at 360/768/1280 px (slide moves 1 of 6 to 2 of 6 in 3 s, no sideways scroll).
+- Note: without `VITE_FIREBASE_*` values in `client/.env` the whole site shows a blank page (`auth/invalid-api-key`, existing behaviour from `AdminGate` and `BecomeSeller` importing Firebase at start). Set them before running.
+- Replace the placeholders by overwriting the six files in `client/public/hero/` (or edit `client/src/data/hero.ts`).
 
 ### T3. Association site
 - [ ] Association home (who we are, BEV and HEV focus), Activities (the 6 below), Leadership (one editable data file), Contact (Kigali City, +250 788 433 076), "Join the association" interest form.

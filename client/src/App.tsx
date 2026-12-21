@@ -1,6 +1,8 @@
 import { Route, Routes } from "react-router-dom";
 import Layout from "./components/Layout";
-import Home from "./pages/Home";
+import Landing from "./pages/Landing";
+import MarketHome from "./pages/MarketHome";
+import Association from "./pages/Association";
 import Shop from "./pages/Shop";
 import Garage from "./pages/Garage";
 import ChinaRequest from "./pages/ChinaRequest";
@@ -21,7 +23,9 @@ export default function App() {
   return (
     <Routes>
       <Route element={<Layout />}>
-        <Route path="/" element={<Home />} />
+        <Route path="/" element={<Landing />} />
+        <Route path="/market" element={<MarketHome />} />
+        <Route path="/association" element={<Association />} />
         <Route path="/shop" element={<Shop />} />
         <Route path="/shop/:id" element={<PartDetail />} />
         <Route path="/garage" element={<Garage />} />

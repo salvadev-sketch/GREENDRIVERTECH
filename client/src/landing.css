@@ -1,0 +1,39 @@
+/* Landing page, hero slider and navbar (T2) */
+.eyebrow.light{color:#fff;opacity:.9}
+.hero-slider{position:relative;margin-top:24px;border-radius:28px;overflow:hidden;background:#0F1B1E;aspect-ratio:4/5;max-height:640px}
+.hero-slides{position:absolute;inset:0}
+.hero-slide{position:absolute;inset:0;opacity:0;transition-property:opacity;transition-timing-function:ease}
+.hero-slide.on{opacity:1}
+.hero-slide img{width:100%;height:100%;object-fit:cover;display:block}
+.hero-caption{position:absolute;left:24px;right:24px;bottom:72px;margin:0;color:#fff;font-size:15px}
+.hero-overlay{position:absolute;left:0;right:0;top:0;padding:32px 24px;color:#fff;background:linear-gradient(180deg,rgba(15,27,30,.6),rgba(15,27,30,0));pointer-events:none}
+.hero-overlay h1{margin:0;font-size:36px;line-height:1.1}
+.hero-controls{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:8px;padding:16px 20px;background:linear-gradient(0deg,rgba(15,27,30,.55),rgba(15,27,30,0))}
+.hero-btn{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.9);color:var(--ink);font:inherit;font-size:18px;cursor:pointer}
+.hero-btn:focus-visible,.hero-dot:focus-visible,.nav-btn:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 5px var(--accent)}
+.hero-dots{display:flex;gap:0;margin-left:auto;min-width:0}
+.hero-dot{position:relative;flex:none;width:28px;height:44px;border:0;background:none;cursor:pointer;padding:0}
+.hero-dot::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:rgba(255,255,255,.55)}
+.hero-dot.on::after{width:28px;margin-left:-14px;border-radius:10px;background:#fff}
+.choices{padding-top:72px}
+.choice{background:var(--surface);border-radius:24px;padding:32px;display:flex;flex-direction:column;gap:12px;min-height:260px;justify-content:flex-end}
+.choice h3{margin:0;font-size:26px}
+.choice p{margin:0;color:var(--muted);line-height:1.5}
+.choice .btn{align-self:flex-start;margin-top:8px}
+/* Navbar: phones (<768px) buttons on the right, second row; tablet and desktop (>=768px) buttons on the left next to the logo */
+.topbar{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px}
+.topbar .logo{order:1}
+.topbar .tools{order:2;margin-left:auto}
+.main-nav{order:3;width:100%;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px}
+.nav-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-weight:500;cursor:pointer}
+.nav-btn.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.tools a{min-height:44px}
+@media (min-width:768px){
+  .hero-slider{aspect-ratio:16/9;max-height:none}
+  .hero-overlay{padding:40px 48px}
+  .hero-overlay h1{font-size:52px}
+  .main-nav{order:2;width:auto;justify-content:flex-start;gap:12px}
+  .topbar .tools{order:3}
+}
+@media (prefers-reduced-motion:reduce){.hero-slide{transition:none!important}}
+@media (max-width:420px){.hero-controls{padding:12px;gap:6px}.hero-btn{width:40px;height:40px}.hero-dot{width:24px}.hero-dot.on::after{width:22px;margin-left:-11px}}

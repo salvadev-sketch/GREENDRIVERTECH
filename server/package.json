@@ -7,7 +7,7 @@
     "build": "tsc",
     "seed": "tsx src/seed.ts",
     "set-role": "tsx src/setRole.ts", "import-parts": "tsx src/importParts.ts",
-    "test": "tsx --test ../shared/fit.test.ts ../shared/splits.test.ts src/services/marketplace.test.ts src/services/phone.test.ts",
+    "test": "tsx --test ../shared/fit.test.ts ../shared/splits.test.ts src/services/marketplace.test.ts src/services/phone.test.ts ../client/src/components/hero/heroTiming.test.ts",
     "start": "node dist/server/src/index.js"
   },
   "dependencies": {
