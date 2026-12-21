@@ -55,9 +55,13 @@ Do not use the name "Auto Safe Garage" anywhere.
 - Replace the placeholders by overwriting the six files in `client/public/hero/` (or edit `client/src/data/hero.ts`).
 
 ### T3. Association site
-- [ ] Association home (who we are, BEV and HEV focus), Activities (the 6 below), Leadership (one editable data file), Contact (Kigali City, +250 788 433 076), "Join the association" interest form.
-- [ ] Leave vision and mission as a marked placeholder.
+- [x] Association home (who we are, BEV and HEV focus), Activities (the 6 below), Leadership (one editable data file), Contact (Kigali City, +250 788 433 076), "Join the association" interest form.
+- [x] Leave vision and mission as a marked placeholder.
 - Activities: (1) advice to clients and to technicians who work on conversion cars about how HEV and BEV work; (2) training; (3) research, because these vehicles are new in the country; (4) protect buyers from cars tampered with (boosters, odometer rollback); (5) find cheap spare-parts markets and connect people who need parts with those who have them; (6) maintenance services.
+- Built: `/association` (About), `/association/activities`, `/leadership`, `/contact`, `/join`. All text and the leaders list live in `client/src/data/association.ts` (names and roles only, no phone numbers; a test checks this).
+- The Join form has no backend yet: it opens the visitor's email app (same as the Contact page) and sends to the address in `siteInfo.ts`, which is still the owner's personal email. Replace it with an organisation email, or ask for a real form with a stored list (new task).
+- Vision and mission are marked placeholders. Short descriptions under each activity are my wording of the owner's one-line list (Training and Maintenance have the least detail); please review.
+- Verified: server tests 27/27, client type-check, build, line-limit check; browser check at 360 and 1280 px, no sideways scroll.
 
 ### T4. Currency: RWF and USD
 - [ ] Replace BIF with RWF across client, server, shared types, seed data and SMS texts. China quote and deposit in USD.

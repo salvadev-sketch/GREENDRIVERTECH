@@ -2,7 +2,12 @@ import { Route, Routes } from "react-router-dom";
 import Layout from "./components/Layout";
 import Landing from "./pages/Landing";
 import MarketHome from "./pages/MarketHome";
-import Association from "./pages/Association";
+import AssociationLayout from "./pages/association/AssociationLayout";
+import AssociationHome from "./pages/association/AssociationHome";
+import Activities from "./pages/association/Activities";
+import Leadership from "./pages/association/Leadership";
+import AssociationContact from "./pages/association/AssociationContact";
+import Join from "./pages/association/Join";
 import Shop from "./pages/Shop";
 import Garage from "./pages/Garage";
 import ChinaRequest from "./pages/ChinaRequest";
@@ -25,7 +30,13 @@ export default function App() {
       <Route element={<Layout />}>
         <Route path="/" element={<Landing />} />
         <Route path="/market" element={<MarketHome />} />
-        <Route path="/association" element={<Association />} />
+        <Route path="/association" element={<AssociationLayout />}>
+          <Route index element={<AssociationHome />} />
+          <Route path="activities" element={<Activities />} />
+          <Route path="leadership" element={<Leadership />} />
+          <Route path="contact" element={<AssociationContact />} />
+          <Route path="join" element={<Join />} />
+        </Route>
         <Route path="/shop" element={<Shop />} />
         <Route path="/shop/:id" element={<PartDetail />} />
         <Route path="/garage" element={<Garage />} />
