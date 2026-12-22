@@ -40,7 +40,7 @@ export default function TrackRequest({ initial = "" }: { initial?: string }) {
           {found.quote !== undefined && (
             <p className="msg-ok" style={{ margin: 0 }}>
               Quote: {usd(found.quote)}{found.deposit !== undefined ? ` · Deposit to pay now: ${usd(found.deposit)}` : ""}.
-              Pay by Lumicash or bank transfer and send us the reference on WhatsApp {site.whatsappDisplay}.
+              Pay by MTN MoMo, Airtel Money or Bank of Kigali and send us the reference on WhatsApp {site.whatsappDisplay}.
             </p>
           )}
           <ol className="steps">

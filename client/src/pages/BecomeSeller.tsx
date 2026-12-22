@@ -79,7 +79,7 @@ export default function BecomeSeller() {
         ) : (
           <form className="card-gray" onSubmit={apply}>
             <label className="field">Business or shop name<input required minLength={2} value={f.businessName} onChange={set("businessName")} /></label>
-            <label className="field">Phone (WhatsApp or Lumicash)<input type="tel" required value={f.phone} onChange={set("phone")} /></label>
+            <label className="field">Phone (WhatsApp, MTN MoMo or Airtel Money)<input type="tel" required value={f.phone} onChange={set("phone")} /></label>
             <button className="btn btn-primary" type="submit" disabled={busy}>Send application</button>
             {error && <p className="msg-err" role="alert">{error}</p>}
           </form>

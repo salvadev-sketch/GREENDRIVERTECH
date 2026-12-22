@@ -3,9 +3,13 @@ export const shopConfig = () => ({
   chinaDepositPercent: Number(process.env.CHINA_DEPOSIT_PERCENT ?? 50),
   deliveryFee: Number(process.env.DELIVERY_FEE ?? 0),
   // Placeholders are shown until the real values are set in the environment.
-  lumicashNumber: process.env.LUMICASH_NUMBER ?? "[LUMICASH NUMBER]",
-  bankName: process.env.BANK_NAME ?? "[BANK NAME]",
-  bankAccount: process.env.BANK_ACCOUNT ?? "[ACCOUNT NUMBER]",
+  momoNumber: process.env.MOMO_NUMBER ?? "[MTN MOMO NUMBER]",
+  momoName: process.env.MOMO_NAME ?? "[MTN MOMO ACCOUNT NAME]",
+  airtelNumber: process.env.AIRTEL_NUMBER ?? "[AIRTEL MONEY NUMBER]",
+  airtelName: process.env.AIRTEL_NAME ?? "[AIRTEL MONEY ACCOUNT NAME]",
+  bkAccountName: process.env.BK_ACCOUNT_NAME ?? "[BK ACCOUNT NAME]",
+  bkAccountNumber: process.env.BK_ACCOUNT_NUMBER ?? "[BK ACCOUNT NUMBER]",
+  usdRwfRate: Number(process.env.USD_RWF_RATE ?? 0) || 0, // RWF per 1 USD; 0 = not set
   pickupAddress: process.env.PICKUP_ADDRESS ?? "[YOUR ADDRESS]",
 });
 

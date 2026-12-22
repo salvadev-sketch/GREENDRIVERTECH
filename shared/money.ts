@@ -19,3 +19,6 @@ export const formatRwf = (n: number) => `${group(roundRwf(n), 0)} RWF`;
 /** "$350.00" */
 export const formatUsd = (n: number) => `$${group(roundUsd(n), 2)}`;
 export const formatMoney = (n: number, c: Currency) => (c === "USD" ? formatUsd(n) : formatRwf(n));
+
+/** USD to whole RWF at the company's rate. Returns undefined when no rate is set (rate 0 or less). */
+export const usdToRwf = (usd: number, rate: number): number | undefined => (rate > 0 ? roundRwf(usd * rate) : undefined);

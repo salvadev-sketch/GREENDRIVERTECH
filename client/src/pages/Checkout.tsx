@@ -5,9 +5,9 @@ import { useCart } from "../components/CartContext";
 import { useConfig } from "../config";
 import { computeTotals } from "../../../shared/pricing";
 import { dueNowText, partPrice, rwf, usd } from "../format";
+import { amountToSend, PAYMENT_LABEL, PAYMENT_METHODS, paymentInstructions, type PaymentMethod } from "../../../shared/payments";
 
 type Delivery = "pickup" | "delivery";
-type Payment = "lumicash" | "bank";
 
 export default function Checkout() {
   const { items, clear } = useCart();
@@ -15,7 +15,7 @@ export default function Checkout() {
   const navigate = useNavigate();
   const [f, setF] = useState({ customerName: "", phone: "", email: "", address: "", city: "", province: "", paymentProof: "" });
   const [delivery, setDelivery] = useState<Delivery>("pickup");
-  const [payment, setPayment] = useState<Payment>("lumicash");
+  const [payment, setPayment] = useState<PaymentMethod>("mtn_momo");
   const [state, setState] = useState<"idle" | "sending" | "error">("idle");
   const [errMsg, setErrMsg] = useState("");
   const set = (k: keyof typeof f) => (e: { target: { value: string } }) => setF((p) => ({ ...p, [k]: e.target.value }));
@@ -76,12 +76,17 @@ export default function Checkout() {
 
           <div className="card-gray">
             <h2>Payment</h2>
-            <label className="radio"><input type="radio" name="p" checked={payment === "lumicash"} onChange={() => setPayment("lumicash")} /><span><b>Lumicash</b><br /><span className="muted" style={{ fontSize: 14 }}>Send {dueNowText(t)} to {cfg.lumicashNumber}</span></span></label>
-            <label className="radio"><input type="radio" name="p" checked={payment === "bank"} onChange={() => setPayment("bank")} /><span><b>Bank transfer</b><br /><span className="muted" style={{ fontSize: 14 }}>{cfg.bankName} · {cfg.bankAccount}</span></span></label>
-            <label className="field">Transaction reference (optional)
-              <input value={f.paymentProof} onChange={set("paymentProof")} placeholder="Reference from your Lumicash or bank receipt" />
+            <p style={{ margin: 0 }}>Please send <b>{amountToSend({ dueNowRwf: t.dueNowRwf, dueNowUsd: t.dueNowUsd }, cfg.usdRwfRate)}</b>.</p>
+            {PAYMENT_METHODS.map((m) => (
+              <label className="radio" key={m}>
+                <input type="radio" name="p" checked={payment === m} onChange={() => setPayment(m)} />
+                <span><b>{PAYMENT_LABEL[m]}</b><br /><span className="muted" style={{ fontSize: 14 }}>{paymentInstructions(m, cfg).join(" · ")}</span></span>
+              </label>
+            ))}
+            <label className="field">Transaction reference
+              <input required value={f.paymentProof} onChange={set("paymentProof")} placeholder={`Reference from your ${PAYMENT_LABEL[payment]} receipt`} />
             </label>
-            <p className="muted" style={{ margin: 0, fontSize: 13, lineHeight: 1.5 }}>Pay the total due now, then place your order. We confirm your payment by SMS or WhatsApp.</p>
+            <p className="muted" style={{ margin: 0, fontSize: 13, lineHeight: 1.5 }}>Pay the amount above, enter the reference from your receipt, then place your order. We confirm your payment by SMS or WhatsApp.</p>
           </div>
         </div>
 

@@ -11,7 +11,7 @@ export default function OwnerPayouts({ admin }: { admin: AdminCtx }) {
   useEffect(() => { load(); }, [load]);
 
   const pay = async (r: PayoutSummary) => {
-    const reference = window.prompt(`Pay ${rwf(r.owed)} to ${r.businessName}. Send it first (Lumicash or bank), then enter the transaction reference here:`);
+    const reference = window.prompt(`Pay ${rwf(r.owed)} to ${r.businessName}. Send it first (MTN MoMo, Airtel Money or bank), then enter the transaction reference here:`);
     if (reference === null) return;
     try { await api(`/admin/payouts/${r.sellerId}`, { method: "POST", headers: admin.headers, body: JSON.stringify({ reference }) }); }
     catch (e) { window.alert(e instanceof ApiError ? e.message : "Could not record the payout."); }

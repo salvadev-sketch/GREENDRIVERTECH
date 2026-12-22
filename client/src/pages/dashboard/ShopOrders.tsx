@@ -3,6 +3,7 @@ import { AdminCtx } from "../../components/AdminGate";
 import { api, ApiError } from "../../api";
 import type { Order } from "../../../../shared/types";
 import { dueNowText } from "../../format";
+import { PAYMENT_LABEL } from "../../../../shared/payments";
 
 const next: Partial<Record<Order["status"], { label: string; to: Order["status"] }>> = {
   pending: { label: "Confirm payment", to: "paid" },
@@ -54,7 +55,7 @@ export default function ShopOrders({ admin }: { admin: AdminCtx }) {
                 <td>{o.customerName}<br /><span className="muted">{o.phone}</span></td>
                 <td>{o.items.map((i) => `${i.name} × ${i.qty}${i.source === "china" ? " (China)" : ""}${i.sellerName ? ` [${i.sellerName}]` : ""}`).join(", ")}</td>
                 <td>{o.delivery === "delivery" ? `Delivery: ${o.address ?? ""}` : "Pick up"}</td>
-                <td>{o.payment === "lumicash" ? "Lumicash" : "Bank"}{o.paymentProof ? <><br /><span className="muted">Ref: {o.paymentProof}</span></> : null}</td>
+                <td>{PAYMENT_LABEL[o.payment]}{o.paymentProof ? <><br /><span className="muted">Ref: {o.paymentProof}</span></> : null}</td>
                 <td>{dueNowText({ dueNowRwf: o.total, dueNowUsd: o.depositUsd ?? 0 })}</td>
                 <td><span className={`badge ${ui[o.status].cls}`}>{ui[o.status].text}</span>{o.confirmedBy ? <><br /><span className="muted">By {o.confirmedBy}</span></> : null}</td>
                 <td>{next[o.status] && <button className="btn btn-primary btn-sm" onClick={() => setStatus(o, next[o.status]!.to)}>{next[o.status]!.label}</button>}{canCancel.includes(o.status) && <button className="btn btn-outline btn-sm" style={{ marginLeft: 8 }} onClick={() => setStatus(o, "cancelled")}>Cancel</button>}</td>

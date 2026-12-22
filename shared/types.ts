@@ -1,7 +1,8 @@
 export type PartSource = "shop" | "china";
 export type BookingStatus = "pending" | "confirmed" | "in_progress" | "done" | "cancelled";
 export type ChinaStatus = "requested" | "quoted" | "ordered" | "shipped" | "arrived" | "ready";
-export type PaymentMethod = "lumicash" | "bank";
+export type { PaymentMethod } from "./payments.js";
+import type { PaymentMethod } from "./payments.js";
 
 /** One car a part fits. An empty `years` list means every year of that model. */
 export interface Fit { make: string; model: string; years: number[] }
@@ -29,7 +30,7 @@ export interface Split {
 export interface Order {
   _id: string; orderNo: string; items: OrderItem[]; customerName: string; phone: string;
   delivery: "pickup" | "delivery"; address?: string;
-  payment: PaymentMethod; /** Lumicash/bank transaction reference entered by the customer */ paymentProof?: string;
+  payment: PaymentMethod; /** MoMo/Airtel/BK transaction reference entered by the customer */ paymentProof?: string;
   /** RWF: shop parts */ subtotal: number; /** USD: China parts at full price */ chinaSubtotalUsd: number; /** USD: China deposit due now */ depositUsd: number;
   /** RWF */ deliveryFee: number; /** RWF due now (shop parts + delivery) */ total: number; status: OrderStatus;
   /** Set when staff confirm the payment */ paidAt?: string; confirmedBy?: string;
@@ -41,7 +42,10 @@ export interface OrderTrack { orderNo: string; status: OrderStatus; /** RWF due 
 /** Business settings and where customers send payments / pick up parts (set in server/.env). */
 export interface ShopConfig {
   chinaDepositPercent: number; deliveryFee: number;
-  lumicashNumber: string; bankName: string; bankAccount: string; pickupAddress: string;
+  momoNumber: string; momoName: string; airtelNumber: string; airtelName: string;
+  bkAccountName: string; bkAccountNumber: string;
+  /** RWF per 1 USD for China deposits; 0 = not set (the company confirms the RWF amount) */ usdRwfRate: number;
+  pickupAddress: string;
 }
 export interface ChinaRequest {
   _id: string; requestNo: string; partNo?: string; photoUrl?: string; vehicle: string; notes?: string;

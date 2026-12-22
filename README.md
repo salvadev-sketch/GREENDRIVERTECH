@@ -5,7 +5,7 @@ Green Drive Tech: association site, multi-vendor spare parts market and garage f
 ## Features
 - **Shop**: parts "Available in shop" and "Available in China"
 - **Garage**: service booking (confirmed by SMS/WhatsApp)
-- **Cart & Checkout**: Lumicash and bank transfer
+- **Cart & Checkout**: MTN MoMo, Airtel Money or Bank of Kigali (manual: the customer enters the transaction reference, staff confirm)
 - **Choose your car**: pick make, model and year in the Shop and see only the parts that fit, plus parts that fit every car. One part can fit several cars
 - **Marketplace**: many sellers sell on one shop. Customers pay the company once; each seller sees only their own items; the company keeps a commission and pays sellers out (see "Marketplace sellers")
 - **Order from China**: request quote, deposit, order tracking
@@ -53,7 +53,7 @@ cd client && npm install && npm run dev
 - `DELIVERY_FEE` delivery fee in RWF (placeholder: 0)
 - `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` part photos (secret stays on the server)
 - `NOTIFY_CHANNEL` (`sms` or `whatsapp`), `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_FROM`, `TWILIO_WHATSAPP_FROM` customer messages; `DEFAULT_COUNTRY_CODE` (250), `NOTIFY_MAX_PER_PHONE_DAY` (6)
-- `LUMICASH_NUMBER`, `BANK_NAME`, `BANK_ACCOUNT`, `PICKUP_ADDRESS` shown at checkout (placeholders until set)
+- `MOMO_NUMBER`, `MOMO_NAME`, `AIRTEL_NUMBER`, `AIRTEL_NAME`, `BK_ACCOUNT_NAME`, `BK_ACCOUNT_NUMBER`, `PICKUP_ADDRESS` shown at checkout (placeholders until set); optional `USD_RWF_RATE` (RWF per 1 USD) to show a China deposit as an RWF amount
 
 ## Customer messages (SMS / WhatsApp via Twilio)
 Customers get a message when: a booking is received, confirmed, fixed or cancelled; an order is received, paid or cancelled; a China request is quoted, arrives or is ready. Set `NOTIFY_CHANNEL` and the Twilio values; with `NOTIFY_CHANNEL` empty nothing is sent. Wording is in `server/src/services/notify.ts`.
@@ -104,7 +104,7 @@ Users must sign in again after a role change.
 3. The seller adds parts (always shop parts; cars each part fits, price, stock). Customers see "Sold by ..." and can put parts of several sellers in one cart and pay once, to the company.
 4. When shop staff confirm the payment, the seller sees the customer's name, phone and address, prepares the part and marks it **ready**, then **handed over**.
 5. Money: for every seller in an order the server stores `gross`, the commission % that applied, `commission` and `net` at order time. Commission is `COMMISSION_PERCENT` (default 10) unless the owner sets a rate for that seller (Sellers tab; new orders only). The company's own parts, China parts, the China deposit and the delivery fee are all the company's.
-6. Owner > **Payouts**: the amount owed to a seller counts only orders that are **paid and handed over**. Send the money (Lumicash/bank), then press **Record payout** and enter the transaction reference. A sale can be paid out only once.
+6. Owner > **Payouts**: the amount owed to a seller counts only orders that are **paid and handed over**. Send the money (MTN MoMo, Airtel Money or bank), then press **Record payout** and enter the transaction reference. A sale can be paid out only once.
 7. **Suspend** hides the seller's parts from the shop, blocks new orders for them and removes the seller role at once. An order a seller was already paid for cannot be cancelled here.
 
 ## Tests
@@ -145,6 +145,6 @@ Users must sign in again after a role change.
 
 ## Roadmap
 1. Enter the real parts catalogue (import tool is ready, needs your data)
-2. Automatic Lumicash / bank payment confirmation (needs a provider API; staff confirm by hand today)
+2. Automatic MoMo / Airtel / BK payment confirmation (needs a provider API; staff confirm by hand today)
 3. Message templates approved by WhatsApp, and Kirundi/French wording (messages are English only)
 4. Deploy (Vercel + Render)

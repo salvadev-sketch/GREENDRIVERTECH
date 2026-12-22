@@ -1,3 +1,4 @@
+import { PAYMENT_METHODS } from "../../../shared/payments.js";
 import { Schema, model } from "mongoose";
 
 export const Order = model("Order", new Schema({
@@ -11,7 +12,7 @@ export const Order = model("Order", new Schema({
   }],
   customerName: String, phone: String,
   delivery: { type: String, enum: ["pickup", "delivery"] }, address: String,
-  payment: { type: String, enum: ["lumicash", "bank"] }, paymentProof: String,
+  payment: { type: String, enum: [...PAYMENT_METHODS] }, paymentProof: String,
   subtotal: Number, chinaSubtotalUsd: Number, depositUsd: Number, deliveryFee: Number, total: Number, // subtotal, deliveryFee, total: RWF. chinaSubtotalUsd, depositUsd: USD
   status: { type: String, enum: ["pending", "paid", "done", "cancelled"], default: "pending" },
   paidAt: Date, confirmedBy: String,

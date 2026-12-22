@@ -1,3 +1,4 @@
+import { usdToRwf } from "../../../shared/money.js";
 import { Router } from "express";
 import { ChinaRequest, nextRequestNo } from "../models/index.js";
 import { shopAdmin } from "../middleware/admin.js";
@@ -32,7 +33,7 @@ r.patch("/china-requests/:id", shopAdmin, validateBody(chinaPatch), async (req, 
   const c = await ChinaRequest.findByIdAndUpdate(req.params.id, update, { new: true });
   if (!c) return res.status(404).json({ error: "Request not found" });
   if (old && old.status !== c.status) {
-    const data = { requestNo: c.requestNo ?? "", quote: c.quote ?? 0, deposit: c.deposit ?? 0, lumicash: shopConfig().lumicashNumber };
+    const data = { requestNo: c.requestNo ?? "", quote: c.quote ?? 0, deposit: c.deposit ?? 0, depositRwf: usdToRwf(c.deposit ?? 0, shopConfig().usdRwfRate) ?? 0 };
     if (c.status === "quoted" && c.quote !== undefined) void notify("china_quoted", c.phone, data);
     if (c.status === "arrived") void notify("china_arrived", c.phone, data);
     if (c.status === "ready") void notify("china_ready", c.phone, data);

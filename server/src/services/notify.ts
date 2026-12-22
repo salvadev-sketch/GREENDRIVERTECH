@@ -13,7 +13,7 @@ const TEXT = {
   order_received: (d: Data) => `Green Drive Tech Garage: order ${d.orderNo} received. Total due now ${formatRwf(num(d.total))}${num(d.depositUsd) > 0 ? ` plus a China deposit of ${formatUsd(num(d.depositUsd))}` : ""}. We will confirm your payment shortly.`,
   order_paid: (d: Data) => `Green Drive Tech Garage: payment received for order ${d.orderNo}. Thank you.`,
   order_cancelled: (d: Data) => `Green Drive Tech Garage: your order ${d.orderNo} was cancelled. Contact us if this is a mistake.`,
-  china_quoted: (d: Data) => `Green Drive Tech Garage: your China request ${d.requestNo} has a quote of ${formatUsd(num(d.quote))}. Deposit to pay now: ${formatUsd(num(d.deposit))}. Pay by Lumicash ${d.lumicash} or bank transfer, then send us the reference.`,
+  china_quoted: (d: Data) => `Green Drive Tech Garage: your China request ${d.requestNo} has a quote of ${formatUsd(num(d.quote))}. Deposit to pay now: ${formatUsd(num(d.deposit))}${num(d.depositRwf) > 0 ? ` (about ${formatRwf(num(d.depositRwf))})` : ""}. Pay by MTN MoMo, Airtel Money or BK, then send us the reference.`,
   china_arrived: (d: Data) => `Green Drive Tech Garage: your China request ${d.requestNo} has arrived.`,
   china_ready: (d: Data) => `Green Drive Tech Garage: your China request ${d.requestNo} is ready for you.`,
 };

@@ -73,8 +73,12 @@ Do not use the name "Auto Safe Garage" anywhere.
 - Not checked in a browser: the cart and checkout need the server and a database running; the formatting is covered by tests.
 
 ### T5. Payments and checkout (MoMo, Airtel, BK)
-- [ ] Replace Lumicash and generic bank with MTN MoMo, Airtel Money and BK. Numbers and account details come from config (placeholders until the owner provides them).
-- [ ] Checkout shows the company number or account and the amount; the customer enters a transaction reference; the company confirms in the Shop dashboard.
+- [x] Lumicash and generic bank replaced by MTN MoMo, Airtel Money and Bank of Kigali (BK) in shared types, order model, validation, checkout, dashboards, SMS, README, `.env.example` and `render.yaml`. Method ids: `mtn_momo`, `airtel_money`, `bk` (`shared/payments.ts`).
+- [x] Numbers and account details come from config (`MOMO_NUMBER`, `MOMO_NAME`, `AIRTEL_NUMBER`, `AIRTEL_NAME`, `BK_ACCOUNT_NAME`, `BK_ACCOUNT_NUMBER`); bracketed placeholders show until they are set.
+- [x] Checkout shows the amount to send and the number or account for each method; the customer enters the transaction reference (now required in the form); staff confirm in the Shop dashboard (existing "Confirm payment" button; a reference cannot be used for two orders).
+- USD deposit (decision not given, so both ways are supported by one setting): if `USD_RWF_RATE` (RWF per 1 USD) is set, the deposit is converted and checkout shows one RWF amount to send; if it is empty, checkout shows the dollar amount and says the company confirms the RWF amount. The China-quote SMS adds "(about N RWF)" when a rate is set. Owner: choose a rate, or leave it empty.
+- Verified: server tests 42/42 (new `payments.test.ts`), type-check, build, line limit; checkout page checked in a browser with mocked config and a mixed cart, both with and without a rate.
+- Existing orders saved with `lumicash` or `bank` are not migrated (only sample data so far).
 
 ### T6. Order states and payouts
 - [ ] Implement the order states above, per seller.

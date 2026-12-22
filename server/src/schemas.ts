@@ -1,3 +1,4 @@
+import { PAYMENT_METHODS } from "../../shared/payments.js";
 import { z } from "zod";
 import { isOurImage } from "./services/cloudinary.js";
 
@@ -34,7 +35,7 @@ export const orderCreate = z.object({
   items: z.array(z.object({ partId: objectId, qty: z.number().int().min(1).max(99) })).min(1).max(50),
   customerName: name, phone,
   delivery: z.enum(["pickup", "delivery"]), address: opt(300),
-  payment: z.enum(["lumicash", "bank"]),
+  payment: z.enum(PAYMENT_METHODS),
   // Normalised so the same reference typed in a different case or spacing is still recognised as a duplicate.
   paymentProof: z.string().trim().max(100).optional().transform((v) => v?.replace(/\s+/g, " ").toUpperCase() || undefined),
 }).refine((o) => o.delivery !== "delivery" || !!o.address, { message: "Delivery address required", path: ["address"] });

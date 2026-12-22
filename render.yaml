@@ -20,11 +20,19 @@ services:
         value: "0"
       - key: COMMISSION_PERCENT
         value: "10"
-      - key: LUMICASH_NUMBER
+      - key: MOMO_NUMBER
         sync: false
-      - key: BANK_NAME
+      - key: MOMO_NAME
         sync: false
-      - key: BANK_ACCOUNT
+      - key: AIRTEL_NUMBER
+        sync: false
+      - key: AIRTEL_NAME
+        sync: false
+      - key: BK_ACCOUNT_NAME
+        sync: false
+      - key: BK_ACCOUNT_NUMBER
+        sync: false
+      - key: USD_RWF_RATE
         sync: false
       - key: PICKUP_ADDRESS
         sync: false
