@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useState } from "react";
 import { AdminCtx } from "../../components/AdminGate";
 import { api, ApiError } from "../../api";
-import { bif } from "../../format";
 import type { PayoutSummary } from "../../../../shared/types";
+import { rwf } from "../../format";
 
 /** Money the company owes sellers: only for orders that are paid by the customer AND handed over by the seller. */
 export default function OwnerPayouts({ admin }: { admin: AdminCtx }) {
@@ -11,7 +11,7 @@ export default function OwnerPayouts({ admin }: { admin: AdminCtx }) {
   useEffect(() => { load(); }, [load]);
 
   const pay = async (r: PayoutSummary) => {
-    const reference = window.prompt(`Pay ${bif(r.owed)} to ${r.businessName}. Send it first (Lumicash or bank), then enter the transaction reference here:`);
+    const reference = window.prompt(`Pay ${rwf(r.owed)} to ${r.businessName}. Send it first (Lumicash or bank), then enter the transaction reference here:`);
     if (reference === null) return;
     try { await api(`/admin/payouts/${r.sellerId}`, { method: "POST", headers: admin.headers, body: JSON.stringify({ reference }) }); }
     catch (e) { window.alert(e instanceof ApiError ? e.message : "Could not record the payout."); }
@@ -27,7 +27,7 @@ export default function OwnerPayouts({ admin }: { admin: AdminCtx }) {
           {rows.map((r) => (
             <tr key={r.sellerId}>
               <td><b>{r.businessName}</b><br /><span className="muted">{r.phone}</span></td>
-              <td>{r.orders}</td><td><b>{bif(r.owed)}</b></td><td>{bif(r.paid)}</td>
+              <td>{r.orders}</td><td><b>{rwf(r.owed)}</b></td><td>{rwf(r.paid)}</td>
               <td>{r.owed > 0 && <button className="btn btn-primary btn-sm" onClick={() => pay(r)}>Record payout</button>}</td>
             </tr>
           ))}

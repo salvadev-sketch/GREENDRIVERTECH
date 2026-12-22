@@ -23,8 +23,8 @@ function Row({ r, admin, reload }: { r: ChinaRequest; admin: AdminCtx; reload: (
       <td>{r.phone}</td>
       <td>
         <div className="actions">
-          <input className="mini" type="number" min="0" placeholder="Quote" value={quote} onChange={(e) => setQuote(e.target.value)} aria-label="Quote in BIF" />
-          <input className="mini" type="number" min="0" placeholder="Deposit" value={deposit} onChange={(e) => setDeposit(e.target.value)} aria-label="Deposit in BIF" />
+          <input className="mini" type="number" min="0" placeholder="Quote (USD)" step="0.01" value={quote} onChange={(e) => setQuote(e.target.value)} aria-label="Quote in USD" />
+          <input className="mini" type="number" min="0" placeholder="Deposit (USD)" step="0.01" value={deposit} onChange={(e) => setDeposit(e.target.value)} aria-label="Deposit in USD" />
           <button className="btn btn-outline" onClick={() => patch({ quote: Number(quote), deposit: Number(deposit), status: r.status === "requested" ? "quoted" : r.status })}>Save</button>
         </div>
       </td>
@@ -44,7 +44,7 @@ export default function ShopChina({ admin }: { admin: AdminCtx }) {
   return (
     <div className="qwrap">
       <table className="qtable" style={{ minWidth: 820 }}>
-        <thead><tr><th>Part / vehicle</th><th>Phone</th><th>Quote &amp; deposit (BIF)</th><th>Status</th><th>Next step</th></tr></thead>
+        <thead><tr><th>Part / vehicle</th><th>Phone</th><th>Quote &amp; deposit (USD)</th><th>Status</th><th>Next step</th></tr></thead>
         <tbody>
           {rows.length === 0 && <tr><td colSpan={5} className="empty">No China requests yet.</td></tr>}
           {rows.map((r) => <Row key={r._id} r={r} admin={admin} reload={load} />)}

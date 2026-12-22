@@ -47,11 +47,11 @@ r.post("/orders", validateBody(orderCreate), async (req, res) => {
       orderNo: await nextOrderNo(), items: lines.map(({ partId, name, qty, price, source, sellerId, sellerName }) => ({ partId, name, qty, price, source, sellerId, sellerName })),
       splits: computeSplits(lines, defaultCommissionPercent(), rates),
       customerName, phone, delivery, address, payment, paymentProof,
-      subtotal: t.shopSubtotal + t.chinaSubtotal, deposit: t.deposit, deliveryFee: t.deliveryFee, total: t.dueNow,
+      subtotal: t.shopSubtotalRwf, chinaSubtotalUsd: t.chinaSubtotalUsd, depositUsd: t.depositUsd, deliveryFee: t.deliveryFeeRwf, total: t.dueNowRwf,
       status: "pending",
     });
-    void notify("order_received", phone, { orderNo: order.orderNo ?? "", total: order.total ?? 0 });
-    res.status(201).json({ orderNo: order.orderNo, total: order.total });
+    void notify("order_received", phone, { orderNo: order.orderNo ?? "", total: order.total ?? 0, depositUsd: order.depositUsd ?? 0 });
+    res.status(201).json({ orderNo: order.orderNo, total: order.total, depositUsd: order.depositUsd });
   } catch (e) {
     await releaseStock(lines); // the order was not saved, so do not keep the parts reserved
     throw e;
@@ -62,7 +62,7 @@ r.post("/orders", validateBody(orderCreate), async (req, res) => {
 r.get("/orders/track/:orderNo", async (req, res) => {
   const o = await Order.findOne({ orderNo: req.params.orderNo.trim().toUpperCase() });
   if (!o) return res.status(404).json({ error: "Order not found" });
-  res.json({ orderNo: o.orderNo, status: o.status, total: o.total, delivery: o.delivery, payment: o.payment });
+  res.json({ orderNo: o.orderNo, status: o.status, total: o.total, depositUsd: o.depositUsd ?? 0, delivery: o.delivery, payment: o.payment });
 });
 
 r.get("/orders", shopAdmin, async (_req, res) => res.json(await Order.find().sort({ createdAt: -1 })));

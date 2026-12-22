@@ -29,6 +29,10 @@ r.get("/parts/:id", async (req, res) => {
 
 r.post("/parts", shopAdmin, validateBody(partCreate), async (req, res) => res.status(201).json(toPart(await Part.create(partFields(req.body)))));
 r.patch("/parts/:id", shopAdmin, validateBody(partPatch), async (req, res) => {
+  if (req.body.price !== undefined && !Number.isInteger(req.body.price)) { // cents are only for China (USD) parts
+    const source = req.body.source ?? (await Part.findById(req.params.id))?.source;
+    if (source !== "china") return res.status(400).json({ error: "Shop prices are whole RWF" });
+  }
   const p = await updatePart({ _id: req.params.id }, req.body);
   if (!p) return res.status(404).json({ error: "Part not found" });
   res.json(toPart(p));

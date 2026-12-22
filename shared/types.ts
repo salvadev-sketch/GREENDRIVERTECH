@@ -30,13 +30,14 @@ export interface Order {
   _id: string; orderNo: string; items: OrderItem[]; customerName: string; phone: string;
   delivery: "pickup" | "delivery"; address?: string;
   payment: PaymentMethod; /** Lumicash/bank transaction reference entered by the customer */ paymentProof?: string;
-  subtotal: number; deposit: number; deliveryFee: number; total: number; status: OrderStatus;
+  /** RWF: shop parts */ subtotal: number; /** USD: China parts at full price */ chinaSubtotalUsd: number; /** USD: China deposit due now */ depositUsd: number;
+  /** RWF */ deliveryFee: number; /** RWF due now (shop parts + delivery) */ total: number; status: OrderStatus;
   /** Set when staff confirm the payment */ paidAt?: string; confirmedBy?: string;
   /** One entry per marketplace seller in the order */ splits?: Split[];
 }
 export type OrderStatus = "pending" | "paid" | "done" | "cancelled";
 /** Public view of an order (no personal data). */
-export interface OrderTrack { orderNo: string; status: OrderStatus; total: number; delivery: "pickup" | "delivery"; payment: PaymentMethod }
+export interface OrderTrack { orderNo: string; status: OrderStatus; /** RWF due now */ total: number; /** USD deposit due now (China parts) */ depositUsd: number; delivery: "pickup" | "delivery"; payment: PaymentMethod }
 /** Business settings and where customers send payments / pick up parts (set in server/.env). */
 export interface ShopConfig {
   chinaDepositPercent: number; deliveryFee: number;
@@ -44,11 +45,11 @@ export interface ShopConfig {
 }
 export interface ChinaRequest {
   _id: string; requestNo: string; partNo?: string; photoUrl?: string; vehicle: string; notes?: string;
-  phone: string; quote?: number; deposit?: number; status: ChinaStatus;
+  phone: string; /** USD */ quote?: number; /** USD */ deposit?: number; status: ChinaStatus;
 }
 /** Public view of a China request (no phone number). */
 export interface ChinaTrack {
-  requestNo: string; status: ChinaStatus; partNo?: string; vehicle?: string; quote?: number; deposit?: number;
+  requestNo: string; status: ChinaStatus; partNo?: string; vehicle?: string; /** USD */ quote?: number; /** USD */ deposit?: number;
 }
 
 /** Public view of a car in the garage waiting list (no personal data). */

@@ -12,7 +12,7 @@ export const Order = model("Order", new Schema({
   customerName: String, phone: String,
   delivery: { type: String, enum: ["pickup", "delivery"] }, address: String,
   payment: { type: String, enum: ["lumicash", "bank"] }, paymentProof: String,
-  subtotal: Number, deposit: Number, deliveryFee: Number, total: Number,
+  subtotal: Number, chinaSubtotalUsd: Number, depositUsd: Number, deliveryFee: Number, total: Number, // subtotal, deliveryFee, total: RWF. chinaSubtotalUsd, depositUsd: USD
   status: { type: String, enum: ["pending", "paid", "done", "cancelled"], default: "pending" },
   paidAt: Date, confirmedBy: String,
 }, { timestamps: true }));

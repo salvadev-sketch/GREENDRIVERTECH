@@ -5,6 +5,7 @@ import { useCart } from "../components/CartContext";
 import PartImage from "../components/PartImage";
 import { catalogue, fitLabel, fitsCar } from "../../../shared/fit";
 import type { Part } from "../../../shared/types";
+import { partPrice } from "../format";
 
 type Sort = "relevance" | "asc" | "desc";
 
@@ -22,7 +23,7 @@ function PartCard({ part }: { part: Part }) {
       <span className="muted" style={{ fontSize: 14 }}>Fits: {fitLabel(part)} · {part.partNo}</span>
       {part.sellerName && <span className="muted" style={{ fontSize: 13 }}>Sold by {part.sellerName}</span>}
       <div className="foot">
-        <b style={{ fontSize: 18 }}>{part.price.toLocaleString()} BIF</b>
+        <b style={{ fontSize: 18 }}>{partPrice(part)}</b>
         <button className={`btn btn-sm ${china ? "btn-green-outline" : "btn-primary"}`} disabled={out} onClick={() => add(part)}>
           {china ? "Request quote" : out ? "Sold out" : "Add to cart"}
         </button>

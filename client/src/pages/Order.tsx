@@ -1,8 +1,8 @@
 import { Link, useLocation } from "react-router-dom";
-import { bif } from "../format";
+import { dueNowText } from "../format";
 
 export default function Order() {
-  const state = useLocation().state as { orderNo?: string; total?: number } | null;
+  const state = useLocation().state as { orderNo?: string; total?: number; depositUsd?: number } | null;
   return (
     <main className="center">
       <svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="#0B6B4F" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -10,7 +10,7 @@ export default function Order() {
       </svg>
       <h1>Order received</h1>
       {state?.orderNo && <p className="muted" style={{ fontSize: 18, margin: "0 0 8px" }}>Order number <b style={{ color: "var(--ink)" }}>{state.orderNo}</b></p>}
-      {state?.total !== undefined && <p className="muted" style={{ fontSize: 18, margin: "0 0 8px" }}>Total due now <b style={{ color: "var(--ink)" }}>{bif(state.total)}</b></p>}
+      {state?.total !== undefined && <p className="muted" style={{ fontSize: 18, margin: "0 0 8px" }}>Total due now <b style={{ color: "var(--ink)" }}>{dueNowText({ dueNowRwf: state.total, dueNowUsd: state.depositUsd ?? 0 })}</b></p>}
       <p className="muted" style={{ fontSize: 17, lineHeight: 1.5, margin: "16px auto 40px", maxWidth: 480 }}>
         We confirm your payment by SMS or WhatsApp. For parts from China, we send you the final quote first.
       </p>

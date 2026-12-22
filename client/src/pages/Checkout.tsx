@@ -3,8 +3,8 @@ import { Link, useNavigate } from "react-router-dom";
 import { api, ApiError } from "../api";
 import { useCart } from "../components/CartContext";
 import { useConfig } from "../config";
-import { bif } from "../format";
 import { computeTotals } from "../../../shared/pricing";
+import { dueNowText, partPrice, rwf, usd } from "../format";
 
 type Delivery = "pickup" | "delivery";
 type Payment = "lumicash" | "bank";
@@ -76,7 +76,7 @@ export default function Checkout() {
 
           <div className="card-gray">
             <h2>Payment</h2>
-            <label className="radio"><input type="radio" name="p" checked={payment === "lumicash"} onChange={() => setPayment("lumicash")} /><span><b>Lumicash</b><br /><span className="muted" style={{ fontSize: 14 }}>Send {bif(t.dueNow)} to {cfg.lumicashNumber}</span></span></label>
+            <label className="radio"><input type="radio" name="p" checked={payment === "lumicash"} onChange={() => setPayment("lumicash")} /><span><b>Lumicash</b><br /><span className="muted" style={{ fontSize: 14 }}>Send {dueNowText(t)} to {cfg.lumicashNumber}</span></span></label>
             <label className="radio"><input type="radio" name="p" checked={payment === "bank"} onChange={() => setPayment("bank")} /><span><b>Bank transfer</b><br /><span className="muted" style={{ fontSize: 14 }}>{cfg.bankName} · {cfg.bankAccount}</span></span></label>
             <label className="field">Transaction reference (optional)
               <input value={f.paymentProof} onChange={set("paymentProof")} placeholder="Reference from your Lumicash or bank receipt" />
@@ -88,12 +88,12 @@ export default function Checkout() {
         <aside className="card-gray side">
           <h2>Your order</h2>
           {items.map(({ part, qty }) => (
-            <div className="sum" key={part._id}><span>{part.name} × {qty}{part.source === "china" ? " (China)" : ""}</span><span>{bif(part.price * qty)}</span></div>
+            <div className="sum" key={part._id}><span>{part.name} × {qty}{part.source === "china" ? " (China)" : ""}</span><span>{partPrice({ price: part.price * qty, source: part.source })}</span></div>
           ))}
-          <div className="sum"><span>Shop parts</span><span>{bif(t.shopSubtotal)}</span></div>
-          {t.chinaSubtotal > 0 && <div className="sum"><span>China deposit</span><span>{bif(t.deposit)}</span></div>}
-          <div className="sum"><span>Delivery</span><span>{delivery === "delivery" ? bif(t.deliveryFee) : "Pick up"}</span></div>
-          <div className="sum total"><span>Total due now</span><span>{bif(t.dueNow)}</span></div>
+          <div className="sum"><span>Shop parts</span><span>{rwf(t.shopSubtotalRwf)}</span></div>
+          {t.chinaSubtotalUsd > 0 && <div className="sum"><span>China deposit</span><span>{usd(t.depositUsd)}</span></div>}
+          <div className="sum"><span>Delivery</span><span>{delivery === "delivery" ? rwf(t.deliveryFeeRwf) : "Pick up"}</span></div>
+          <div className="sum total"><span>Total due now</span><span>{dueNowText(t)}</span></div>
           <button className="btn btn-primary" type="submit" disabled={state === "sending"}>{state === "sending" ? "Placing order..." : "Place order"}</button>
           <Link to="/cart" className="btn btn-white" style={{ textAlign: "center", border: "1px solid var(--line)" }}>Back to cart</Link>
           {state === "error" && <p className="msg-err" role="alert">{errMsg ? `${errMsg}. Please update your cart.` : "Could not place the order. Please check your details and try again."}</p>}

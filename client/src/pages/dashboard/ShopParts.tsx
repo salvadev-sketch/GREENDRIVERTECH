@@ -1,11 +1,11 @@
 import { ChangeEvent, FormEvent, useCallback, useEffect, useState } from "react";
 import { AdminCtx } from "../../components/AdminGate";
 import { api } from "../../api";
-import { bif } from "../../format";
 import { uploadPartPhoto } from "../../cloudinary";
 import PartImage from "../../components/PartImage";
 import { fitLabel, formatFits, parseFits } from "../../../../shared/fit";
 import type { Part } from "../../../../shared/types";
+import { partPrice } from "../../format";
 
 const blank = { name: "", category: "", partNo: "", fitsText: "", universal: false, price: "", stock: "0", source: "shop", leadTimeWeeks: "" };
 const FITS_HELP = "One car per line: Make | Model | Years (years optional). Example: Toyota | Prius | 2010-2013, 2015";
@@ -81,10 +81,10 @@ function PartRow({ p, admin, base, seller, reload }: { p: Part; admin: AdminCtx;
       {!seller && <td><span className={`badge ${p.source === "china" ? "china" : "stock"}`}>{p.source === "china" ? "China" : "Shop"}</span>{p.sellerName && <><br /><span className="muted" style={{ fontSize: 12 }}>Seller: {p.sellerName}</span></>}</td>}
       <td>
         <div className="actions">
-          <input className="mini" type="number" min="0" value={price} onChange={(e) => setPrice(e.target.value)} aria-label={`Price of ${p.name}`} />
+          <input className="mini" type="number" min="0" step={p.source === "china" ? "0.01" : "1"} value={price} onChange={(e) => setPrice(e.target.value)} aria-label={`Price of ${p.name}`} />
           <input className="mini" type="number" min="0" value={stock} onChange={(e) => setStock(e.target.value)} aria-label={`Stock of ${p.name}`} />
         </div>
-        <span className="muted" style={{ fontSize: 12 }}>Price (now {bif(p.price)}) · Stock</span>
+        <span className="muted" style={{ fontSize: 12 }}>Price (now {partPrice(p)}) · Stock</span>
       </td>
       <td><div className="actions"><button className="btn btn-outline" onClick={save}>Save</button><button className="btn btn-outline" onClick={addStock}>+ Add stock</button><button className="btn btn-outline" onClick={del}>Delete</button></div></td>
     </tr>
@@ -151,7 +151,7 @@ export default function ShopParts({ admin, base = "/parts", seller = false }: Pr
         </label>
         <label className="check"><input type="checkbox" checked={f.universal} onChange={(e) => setF((p) => ({ ...p, universal: e.target.checked }))} /> Fits all cars (oil, bulbs, tools...)</label>
         <div className="fields3">
-          <label className="field">Price (BIF)<input required type="number" min="0" value={f.price} onChange={set("price")} /></label>
+          <label className="field">Price ({f.source === "china" ? "USD" : "RWF"})<input required type="number" min="0" step={f.source === "china" ? "0.01" : "1"} value={f.price} onChange={set("price")} /></label>
           <label className="field">Stock<input type="number" min="0" value={f.stock} onChange={set("stock")} /></label>
           {!seller && <label className="field">Available
             <select value={f.source} onChange={set("source")}><option value="shop">In shop</option><option value="china">In China</option></select>

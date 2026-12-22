@@ -2,9 +2,9 @@ import { Link } from "react-router-dom";
 import { useCart } from "../components/CartContext";
 import PartImage from "../components/PartImage";
 import { useConfig } from "../config";
-import { bif } from "../format";
 import { computeTotals } from "../../../shared/pricing";
 import { fitLabel } from "../../../shared/fit";
+import { dueNowText, partPrice, rwf, usd } from "../format";
 
 export default function Cart() {
   const { items, setQty, remove } = useCart();
@@ -35,25 +35,25 @@ export default function Cart() {
                   <span>{qty}</span>
                   <button aria-label="Increase" onClick={() => setQty(part._id, qty + 1)}>+</button>
                 </div>
-                <b style={{ minWidth: 110, textAlign: "right" }}>{bif(part.price * qty)}</b>
+                <b style={{ minWidth: 110, textAlign: "right" }}>{partPrice({ price: part.price * qty, source: part.source })}</b>
                 <button className="link" onClick={() => remove(part._id)}>Remove</button>
               </div>
             ))}
           </div>
           <aside className="card-gray side">
             <h2>Order summary</h2>
-            <div className="sum"><span>Shop parts</span><span>{bif(t.shopSubtotal)}</span></div>
-            {t.chinaSubtotal > 0 && (
+            <div className="sum"><span>Shop parts</span><span>{rwf(t.shopSubtotalRwf)}</span></div>
+            {t.chinaSubtotalUsd > 0 && (
               <>
-                <div className="sum"><span>China parts (full price)</span><span>{bif(t.chinaSubtotal)}</span></div>
-                <div className="sum"><span>China deposit (due now)</span><span>{bif(t.deposit)}</span></div>
+                <div className="sum"><span>China parts (full price)</span><span>{usd(t.chinaSubtotalUsd)}</span></div>
+                <div className="sum"><span>China deposit (due now)</span><span>{usd(t.depositUsd)}</span></div>
               </>
             )}
             <div className="sum"><span>Delivery</span><span>At checkout</span></div>
-            <div className="sum total"><span>Total due now</span><span>{bif(t.dueNow)}</span></div>
+            <div className="sum total"><span>Total due now</span><span>{dueNowText(t)}</span></div>
             <Link to="/checkout" className="btn btn-primary" style={{ textAlign: "center" }}>Proceed to checkout</Link>
             <Link to="/shop" className="btn btn-white" style={{ textAlign: "center", border: "1px solid var(--line)" }}>Continue shopping</Link>
-            {t.chinaSubtotal > 0 && <p className="muted" style={{ margin: 0, fontSize: 13, lineHeight: 1.5 }}>China parts: we confirm the quote with you before ordering. The balance is paid after the quote.</p>}
+            {t.chinaSubtotalUsd > 0 && <p className="muted" style={{ margin: 0, fontSize: 13, lineHeight: 1.5 }}>China parts: we confirm the quote with you before ordering. The balance is paid after the quote.</p>}
           </aside>
         </div>
       )}

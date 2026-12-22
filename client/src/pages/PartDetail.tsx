@@ -5,6 +5,7 @@ import { useCart } from "../components/CartContext";
 import PartImage from "../components/PartImage";
 import { formatYears } from "../../../shared/fit";
 import type { Part } from "../../../shared/types";
+import { partPrice } from "../format";
 
 /** One part: what it fits, whether it is in stock, and add to cart with a quantity. */
 export default function PartDetail() {
@@ -38,7 +39,7 @@ export default function PartDetail() {
         <div className="stack" style={{ gap: 16 }}>
           <span className={`badge ${china ? "china" : "stock"}`} style={{ alignSelf: "flex-start" }}>{stockText}</span>
           <h1 style={{ margin: 0, fontSize: 40 }}>{part.name}</h1>
-          <b style={{ fontSize: 28 }}>{part.price.toLocaleString()} BIF</b>
+          <b style={{ fontSize: 28 }}>{partPrice(part)}</b>
           <dl className="specs">
             <dt>Part number</dt><dd>{part.partNo}</dd>
             <dt>Category</dt><dd>{part.category}</dd>

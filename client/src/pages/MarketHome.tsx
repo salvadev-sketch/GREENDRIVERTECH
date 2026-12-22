@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { api } from "../api";
 import { fitLabel } from "../../../shared/fit";
 import type { Part } from "../../../shared/types";
+import { partPrice } from "../format";
 
 const featured = [
   { title: "EV & hybrid batteries", text: "Modules, packs and cooling parts for the cars on our roads." },
@@ -54,7 +55,7 @@ export default function MarketHome() {
               <b>{p?.name ?? "Spare part"}</b>
               <small>{p ? `Fits ${fitLabel(p, 1)} · ${p.partNo}` : "Fits [MAKE] [MODEL] · [PART NO.]"}</small>
               <div className="foot">
-                <b>{p ? `${p.price.toLocaleString()} BIF` : "[PRICE] BIF"}</b>
+                <b>{p ? partPrice(p) : "[PRICE]"}</b>
                 <Link to="/shop" className="btn btn-outline">Buy now</Link>
               </div>
             </div>

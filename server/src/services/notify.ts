@@ -1,7 +1,8 @@
+import { formatRwf, formatUsd } from "../../../shared/money.js";
 import { toE164 } from "./phone.js";
 
 type Data = Record<string, string | number>;
-const n = (v: string | number | undefined) => Number(v ?? 0).toLocaleString("en-US");
+const num = (v: string | number | undefined) => Number(v ?? 0);
 
 // All customer messages live here, so the wording is easy to change.
 const TEXT = {
@@ -9,10 +10,10 @@ const TEXT = {
   booking_confirmed: (d: Data) => `Green Drive Tech Garage: your booking ${d.carId} is confirmed.`,
   booking_done: (d: Data) => `Green Drive Tech Garage: your car (${d.carId}) is fixed and ready for pick-up.`,
   booking_cancelled: (d: Data) => `Green Drive Tech Garage: your booking ${d.carId} was cancelled. Contact us if this is a mistake.`,
-  order_received: (d: Data) => `Green Drive Tech Garage: order ${d.orderNo} received. Total due now ${n(d.total)} BIF. We will confirm your payment shortly.`,
+  order_received: (d: Data) => `Green Drive Tech Garage: order ${d.orderNo} received. Total due now ${formatRwf(num(d.total))}${num(d.depositUsd) > 0 ? ` plus a China deposit of ${formatUsd(num(d.depositUsd))}` : ""}. We will confirm your payment shortly.`,
   order_paid: (d: Data) => `Green Drive Tech Garage: payment received for order ${d.orderNo}. Thank you.`,
   order_cancelled: (d: Data) => `Green Drive Tech Garage: your order ${d.orderNo} was cancelled. Contact us if this is a mistake.`,
-  china_quoted: (d: Data) => `Green Drive Tech Garage: your China request ${d.requestNo} has a quote of ${n(d.quote)} BIF. Deposit to pay now: ${n(d.deposit)} BIF. Pay by Lumicash ${d.lumicash} or bank transfer, then send us the reference.`,
+  china_quoted: (d: Data) => `Green Drive Tech Garage: your China request ${d.requestNo} has a quote of ${formatUsd(num(d.quote))}. Deposit to pay now: ${formatUsd(num(d.deposit))}. Pay by Lumicash ${d.lumicash} or bank transfer, then send us the reference.`,
   china_arrived: (d: Data) => `Green Drive Tech Garage: your China request ${d.requestNo} has arrived.`,
   china_ready: (d: Data) => `Green Drive Tech Garage: your China request ${d.requestNo} is ready for you.`,
 };

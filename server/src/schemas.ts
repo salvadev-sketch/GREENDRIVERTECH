@@ -8,7 +8,9 @@ const optMatch = (re: RegExp, msg: string) =>
 const name = z.string().trim().min(2, "Too short").max(100);
 const phone = z.string().trim().regex(/^\+?[\d\s-]{7,20}$/, "Invalid phone number");
 const objectId = z.string().regex(/^[0-9a-f]{24}$/i, "Invalid id");
-const money = z.number().int().min(0).max(1_000_000_000);
+const money = z.number().int().min(0).max(1_000_000_000); // whole RWF
+/** USD: cents allowed (at most 2 decimals). */
+const usd = z.number().min(0).max(1_000_000).refine((n) => Math.abs(n * 100 - Math.round(n * 100)) < 1e-6, { message: "At most 2 decimals" });
 const atLeastOne = (o: object) => Object.values(o).some((v) => v !== undefined);
 const NEED_ONE = "Nothing to update";
 
@@ -42,7 +44,7 @@ export const orderPatch = z.object({ status: z.enum(ORDER_STATUS) });
 export const chinaCreate = z.object({ partNo: opt(50), vehicle: opt(100), phone, notes: opt(1000) })
   .refine((c) => !!c.partNo || !!c.notes, { message: "A part number or description is required", path: ["partNo"] });
 
-export const chinaPatch = z.object({ quote: money.optional(), deposit: money.optional(), status: z.enum(CHINA_STATUS).optional() })
+export const chinaPatch = z.object({ quote: usd.optional(), deposit: usd.optional(), status: z.enum(CHINA_STATUS).optional() })
   .refine(atLeastOne, NEED_ONE);
 
 const partImage = z.string().max(500).refine(isOurImage, "Photo must be uploaded to our Cloudinary account");
@@ -53,7 +55,8 @@ const fit = z.object({
 const partFields = {
   name: z.string().trim().min(1).max(100), category: z.string().trim().min(1).max(50), partNo: z.string().trim().min(1).max(50),
   fits: z.array(fit).max(40), universal: z.boolean(),
-  price: money, stock: z.number().int().min(0).max(100_000),
+  price: z.union([money, usd]), // shop parts: whole RWF (checked below); China parts: USD with cents
+  stock: z.number().int().min(0).max(100_000),
   source: z.enum(SOURCES), leadTimeWeeks: z.number().int().min(0).max(104),
 };
 const partCreateBase = z.object({
@@ -62,13 +65,15 @@ const partCreateBase = z.object({
   leadTimeWeeks: partFields.leadTimeWeeks.optional(), imageUrl: partImage.optional(),
 });
 const needsCar = { message: "Add at least one car this part fits, or mark it as fitting all cars", path: ["fits"] };
-export const partCreate = partCreateBase.refine((p) => p.universal || p.fits.length > 0, needsCar);
+export const partCreate = partCreateBase.refine((p) => p.universal || p.fits.length > 0, needsCar)
+  .refine((p) => p.source === "china" || Number.isInteger(p.price), { message: "Shop prices are whole RWF", path: ["price"] });
 // "" on update means: remove the photo. `addStock` adds to the current stock (safe when orders arrive at the same time).
 export const partPatch = z.object({ ...partFields, imageUrl: z.union([z.literal(""), partImage]), addStock: z.number().int().min(1).max(100_000) })
-  .partial().refine(atLeastOne, NEED_ONE).refine((p) => p.stock === undefined || p.addStock === undefined, { message: "Send either stock or addStock, not both", path: ["addStock"] });
+  .partial().refine(atLeastOne, NEED_ONE).refine((p) => p.stock === undefined || p.addStock === undefined, { message: "Send either stock or addStock, not both", path: ["addStock"] })
+  .refine((p) => p.price === undefined || p.source === "china" || p.source === undefined || Number.isInteger(p.price), { message: "Shop prices are whole RWF", path: ["price"] });
 /** What a marketplace seller may set: their parts are always shop parts (no China lead time). */
-export const sellerPartCreate = partCreateBase.omit({ source: true, leadTimeWeeks: true }).refine((p) => p.universal || p.fits.length > 0, needsCar);
-export const sellerPartPatch = z.object({ ...partFields, imageUrl: z.union([z.literal(""), partImage]), addStock: z.number().int().min(1).max(100_000) })
+export const sellerPartCreate = partCreateBase.omit({ source: true, leadTimeWeeks: true }).extend({ price: money }).refine((p) => p.universal || p.fits.length > 0, needsCar);
+export const sellerPartPatch = z.object({ ...partFields, price: money, imageUrl: z.union([z.literal(""), partImage]), addStock: z.number().int().min(1).max(100_000) })
   .omit({ source: true, leadTimeWeeks: true }).partial().refine(atLeastOne, NEED_ONE)
   .refine((p) => p.stock === undefined || p.addStock === undefined, { message: "Send either stock or addStock, not both", path: ["addStock"] });
 

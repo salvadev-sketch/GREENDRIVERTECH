@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useState } from "react";
 import { AdminCtx } from "../../components/AdminGate";
 import { api, ApiError } from "../../api";
-import { bif } from "../../format";
 import type { Fulfilment } from "../../../../shared/types";
+import { rwf } from "../../format";
 
 interface SellerOrder {
   _id: string; orderNo: string; status: "pending" | "paid" | "done" | "cancelled"; createdAt?: string;
@@ -34,9 +34,9 @@ export default function SellerOrders({ admin }: { admin: AdminCtx }) {
     <>
       {earn && (
         <div className="dash-cards" style={{ marginBottom: 24 }}>
-          <div className="dash-card"><h2>{bif(earn.owed)}</h2><p>Waiting for our payout (handed over)</p></div>
-          <div className="dash-card"><h2>{bif(earn.waiting)}</h2><p>Paid by customers, not handed over yet</p></div>
-          <div className="dash-card"><h2>{bif(earn.paidOut)}</h2><p>Already paid to you</p></div>
+          <div className="dash-card"><h2>{rwf(earn.owed)}</h2><p>Waiting for our payout (handed over)</p></div>
+          <div className="dash-card"><h2>{rwf(earn.waiting)}</h2><p>Paid by customers, not handed over yet</p></div>
+          <div className="dash-card"><h2>{rwf(earn.paidOut)}</h2><p>Already paid to you</p></div>
         </div>
       )}
       <div className="qwrap">
@@ -52,7 +52,7 @@ export default function SellerOrders({ admin }: { admin: AdminCtx }) {
                   <td><b>{o.orderNo}</b></td>
                   <td>{o.items.map((i) => `${i.name} × ${i.qty}`).join(", ")}</td>
                   <td>{o.customer ? <>{o.customer.name}<br /><span className="muted">{o.customer.phone}</span><br /><span className="muted">{o.customer.delivery === "delivery" ? `Deliver: ${o.customer.address ?? ""}` : "Pick up"}</span></> : <span className="muted">Shown after payment</span>}</td>
-                  <td>{o.split ? <>{bif(o.split.net)}<br /><span className="muted" style={{ fontSize: 12 }}>{bif(o.split.gross)} − {o.split.commissionPercent}% commission</span></> : "—"}</td>
+                  <td>{o.split ? <>{rwf(o.split.net)}<br /><span className="muted" style={{ fontSize: 12 }}>{rwf(o.split.gross)} − {o.split.commissionPercent}% commission</span></> : "—"}</td>
                   <td>{paid ? <span className={`badge ${f === "handed_over" ? "stock" : "conf"}`}>{step[f]}</span> : <span className="badge wait">Awaiting payment</span>}{o.split?.payout === "paid" && <><br /><span className="muted" style={{ fontSize: 12 }}>Paid out</span></>}</td>
                   <td>
                     {paid && f === "pending" && <button className="btn btn-outline btn-sm" onClick={() => mark(o, "ready")}>Mark ready</button>}

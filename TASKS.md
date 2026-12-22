@@ -64,8 +64,13 @@ Do not use the name "Auto Safe Garage" anywhere.
 - Verified: server tests 27/27, client type-check, build, line-limit check; browser check at 360 and 1280 px, no sideways scroll.
 
 ### T4. Currency: RWF and USD
-- [ ] Replace BIF with RWF across client, server, shared types, seed data and SMS texts. China quote and deposit in USD.
-- [ ] Tests for formatting and for the RWF/USD split.
+- [x] BIF replaced by RWF across client, server, shared types, seed data and SMS texts. Shop parts, delivery, seller earnings and payouts are RWF (whole francs). China part prices, China quotes and China deposits are USD (cents allowed).
+- [x] Tests: `shared/money.test.ts`, `shared/pricing.test.ts`, `client/src/format.test.ts` (formatting and the RWF/USD split). Server tests 36/36; client and server type-check, build and line limit pass.
+- How it works: the two currencies are never converted or added. `computeTotals` returns `dueNowRwf` (shop parts + delivery) and `dueNowUsd` (China deposit). A cart with both shows "93,000 RWF + $175.00". Orders store `subtotal`, `deliveryFee`, `total` in RWF and `chinaSubtotalUsd`, `depositUsd` in USD. Shop prices must be whole RWF (server rejects decimals); only China parts accept cents.
+- Seed China parts now have sample USD prices (250, 90, 100).
+- OPEN (needed for T5): how a customer pays a USD deposit when MoMo, Airtel and BK take RWF. Options: (a) fixed exchange rate set by the company, shown as an RWF amount to pay; (b) company quotes the RWF amount by phone at the time. Not decided, so nothing is converted yet.
+- Existing orders and parts saved before this change (old `deposit` field, China prices in francs) are not migrated; the project has only sample data so far.
+- Not checked in a browser: the cart and checkout need the server and a database running; the formatting is covered by tests.
 
 ### T5. Payments and checkout (MoMo, Airtel, BK)
 - [ ] Replace Lumicash and generic bank with MTN MoMo, Airtel Money and BK. Numbers and account details come from config (placeholders until the owner provides them).

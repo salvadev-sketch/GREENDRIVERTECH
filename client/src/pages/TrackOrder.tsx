@@ -1,8 +1,8 @@
 import { FormEvent, useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { api } from "../api";
-import { bif } from "../format";
 import type { OrderTrack } from "../../../shared/types";
+import { dueNowText } from "../format";
 
 const flow = [
   { id: "pending", text: "Order received, awaiting payment confirmation" },
@@ -38,7 +38,7 @@ export default function TrackOrder() {
       {found && found !== "none" && (
         <div className="card-gray">
           <b style={{ fontSize: 20 }}>{found.orderNo}</b>
-          <span className="muted">Total due now {bif(found.total)} · {found.payment === "lumicash" ? "Lumicash" : "Bank transfer"} · {found.delivery === "delivery" ? "Delivery" : "Pick up"}</span>
+          <span className="muted">Total due now {dueNowText({ dueNowRwf: found.total, dueNowUsd: found.depositUsd ?? 0 })} · {found.payment === "lumicash" ? "Lumicash" : "Bank transfer"} · {found.delivery === "delivery" ? "Delivery" : "Pick up"}</span>
           {found.status === "cancelled"
             ? <p className="msg-err" style={{ margin: 0 }}>This order was cancelled. Contact us if you think this is a mistake.</p>
             : <ol className="steps">{flow.map((s, i) => <li key={s.id} className={i < idx ? "done" : i === idx ? "now" : ""}>{s.text}</li>)}</ol>}

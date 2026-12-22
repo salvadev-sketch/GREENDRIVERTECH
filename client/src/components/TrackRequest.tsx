@@ -1,8 +1,8 @@
 import { FormEvent, useState } from "react";
 import { api } from "../api";
-import { bif } from "../format";
 import { site } from "../siteInfo";
 import type { ChinaStatus, ChinaTrack } from "../../../shared/types";
+import { usd } from "../format";
 
 const flow: { id: ChinaStatus; text: string }[] = [
   { id: "requested", text: "Request received" },
@@ -39,7 +39,7 @@ export default function TrackRequest({ initial = "" }: { initial?: string }) {
           <span className="muted">{[found.partNo, found.vehicle].filter(Boolean).join(" · ")}</span>
           {found.quote !== undefined && (
             <p className="msg-ok" style={{ margin: 0 }}>
-              Quote: {bif(found.quote)}{found.deposit !== undefined ? ` · Deposit to pay now: ${bif(found.deposit)}` : ""}.
+              Quote: {usd(found.quote)}{found.deposit !== undefined ? ` · Deposit to pay now: ${usd(found.deposit)}` : ""}.
               Pay by Lumicash or bank transfer and send us the reference on WhatsApp {site.whatsappDisplay}.
             </p>
           )}
