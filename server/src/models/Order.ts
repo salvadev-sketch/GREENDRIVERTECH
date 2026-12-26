@@ -9,6 +9,7 @@ export const Order = model("Order", new Schema({
     gross: Number, commissionPercent: Number, commission: Number, net: Number,
     fulfilment: { type: String, enum: ["pending", "ready", "handed_over"], default: "pending" },
     payout: { type: String, enum: ["unpaid", "paid"], default: "unpaid" }, paidOutAt: Date,
+    handedOverAt: Date, confirmedAt: Date, confirmedBy: { type: String, enum: ["customer", "staff", "auto"] }, disputedAt: Date, disputeNote: String,
   }],
   customerName: String, phone: String,
   delivery: { type: String, enum: ["pickup", "delivery"] }, address: String,

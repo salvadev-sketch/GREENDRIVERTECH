@@ -85,6 +85,8 @@ export const sellerPatch = z.object({
 }).refine(atLeastOne, NEED_ONE);
 export const fulfilPatch = z.object({ fulfilment: z.enum(["ready", "handed_over"]) });
 export const payoutBody = z.object({ reference: opt(100) });
+export const confirmBody = z.object({ phone });
+export const disputeBody = z.object({ phone, note: z.string().trim().min(3).max(500) });
 
 const text50 = z.string().max(50).optional();
 export const partsQuery = z.object({ source: z.enum(SOURCES).optional(), make: text50, model: text50, category: text50 });

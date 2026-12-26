@@ -34,6 +34,12 @@ services:
         sync: false
       - key: USD_RWF_RATE
         sync: false
+      - key: AUTO_CONFIRM_DAYS
+        sync: false
+      - key: DISPUTES_ENABLED
+        sync: false
+      - key: SELLERS_SEE_CUSTOMER
+        sync: false
       - key: PICKUP_ADDRESS
         sync: false
       - key: CLOUDINARY_CLOUD_NAME

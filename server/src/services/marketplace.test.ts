@@ -21,14 +21,24 @@ test("customer details stay hidden until the order is paid", () => {
   assert.equal(sellerOrderView(order("paid", [split("a", 90, "pending")]), "a").customer?.phone, "+25779000000");
 });
 
-test("earnings: paid out, owed (handed over) and waiting (not handed over) are kept apart", () => {
+test("earnings: each money step is kept apart, and a seller is owed only after the customer confirmed", () => {
+  const confirmed = { confirmedAt: "2026-12-02T10:00:00Z" };
   const e = sellerEarnings([
     order("paid", [split("a", 100, "pending")]),
+    order("paid", [split("a", 50, "ready")]),
     order("paid", [split("a", 200, "handed_over")]),
-    order("done", [split("a", 400, "handed_over", "paid")]),
+    order("paid", [{ ...split("a", 30, "handed_over"), disputedAt: "2026-12-02T10:00:00Z" } as never]),
+    order("paid", [{ ...split("a", 300, "handed_over"), ...confirmed } as never]),
+    order("done", [{ ...split("a", 400, "handed_over", "paid"), ...confirmed } as never]),
+    order("pending", [split("a", 7, "pending")]),
     order("paid", [split("b", 999, "handed_over")]),
   ], "a");
-  assert.deepEqual(e, { waiting: 100, owed: 200, paidOut: 400, sales: 700 });
+  assert.deepEqual(e, { waiting: 150, awaitingConfirmation: 230, owed: 300, paidOut: 400, sales: 1087 });
+});
+
+test("the owner can hide customer details from sellers even after payment", () => {
+  assert.equal(sellerOrderView(order("paid", [split("a", 90, "pending")]), "a", false).customer, undefined);
+  assert.equal(sellerOrderView(order("paid", [split("a", 90, "pending")]), "a", true)?.customer?.name, "Ange");
 });
 
 test("addStock becomes an increment and never an overwrite of stock", () => {

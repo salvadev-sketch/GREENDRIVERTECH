@@ -5,6 +5,7 @@ import { ownerOnly, StaffRequest } from "../middleware/admin.js";
 import { checkId, validateBody } from "../middleware/validate.js";
 import { payoutBody, sellerPatch } from "../schemas.js";
 import type { PayoutSummary, Split } from "../../../shared/types.js";
+import { canPayOut } from "../../../shared/orderState.js";
 
 const r = Router();
 r.param("id", checkId);
@@ -41,18 +42,18 @@ r.patch("/admin/sellers/:id", ownerOnly, validateBody(sellerPatch), async (req, 
 
 const eligible = (sellerId: string) => ({
   status: { $in: ["paid", "done"] },
-  splits: { $elemMatch: { sellerId, fulfilment: "handed_over", payout: "unpaid" } },
+  splits: { $elemMatch: { sellerId, fulfilment: "handed_over", payout: "unpaid", confirmedAt: { $exists: true }, disputedAt: { $exists: false } } },
 });
 
-/** Owner: what each seller is owed (handed over, not yet paid out) and what has been paid. */
+/** Owner: what each seller is owed (the customer confirmed receipt, not yet paid out) and what has been paid. */
 r.get("/admin/payouts", ownerOnly, async (_req, res) => {
   const [sellers, orders] = await Promise.all([Seller.find(), Order.find({ status: { $in: ["paid", "done"] }, "splits.0": { $exists: true } })]);
-  const by = new Map<string, PayoutSummary>(sellers.map((s) => [String(s._id), { sellerId: String(s._id), businessName: s.businessName ?? "", phone: s.phone ?? "", orders: 0, owed: 0, paid: 0 }]));
+  const by = new Map<string, PayoutSummary>(sellers.map((s) => [String(s._id), { sellerId: String(s._id), businessName: s.businessName ?? "", phone: s.phone ?? "", orders: 0, owed: 0, paid: 0, payoutMethod: s.payoutMethod ?? undefined, payoutNumber: s.payoutNumber || s.phone || "" }]));
   for (const o of orders) for (const sp of o.splits as unknown as Split[]) {
     const row = by.get(sp.sellerId);
     if (!row) continue;
     if (sp.payout === "paid") row.paid += sp.net;
-    else if (sp.fulfilment === "handed_over") { row.owed += sp.net; row.orders++; }
+    else if (canPayOut(o.status, sp)) { row.owed += sp.net; row.orders++; }
   }
   res.json([...by.values()].sort((a, b) => b.owed - a.owed));
 });
@@ -65,12 +66,12 @@ r.post("/admin/payouts/:id", ownerOnly, validateBody(payoutBody), async (req: St
   let amount = 0;
   const orderNos: string[] = [];
   for (const o of await Order.find(eligible(sellerId))) {
-    const sp = (o.splits as unknown as Split[]).find((x) => x.sellerId === sellerId && x.fulfilment === "handed_over" && x.payout === "unpaid");
+    const sp = (o.splits as unknown as Split[]).find((x) => x.sellerId === sellerId && canPayOut(o.status, x));
     if (!sp) continue;
     const done = await Order.updateOne(
       { _id: o._id, ...eligible(sellerId) },
       { $set: { "splits.$[s].payout": "paid", "splits.$[s].paidOutAt": new Date() } },
-      { arrayFilters: [{ "s.sellerId": sellerId, "s.fulfilment": "handed_over", "s.payout": "unpaid" }] },
+      { arrayFilters: [{ "s.sellerId": sellerId, "s.fulfilment": "handed_over", "s.payout": "unpaid", "s.confirmedAt": { $exists: true }, "s.disputedAt": { $exists: false } }] },
     );
     if (done.modifiedCount === 1) { amount += sp.net; orderNos.push(o.orderNo ?? ""); }
   }

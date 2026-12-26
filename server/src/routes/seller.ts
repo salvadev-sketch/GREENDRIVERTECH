@@ -5,6 +5,7 @@ import { SellerRequest, SignedInRequest, sellerOnly, signedIn } from "../middlew
 import { partFields, removePart, toPart, updatePart } from "../services/partEdit.js";
 import { fulfilPatch, sellerApply, sellerPartCreate, sellerPartPatch } from "../schemas.js";
 import { sellerEarnings, sellerOrderView } from "../services/sellerOrders.js";
+import { shopConfig } from "../config.js";
 
 const r = Router();
 r.param("id", checkId);
@@ -48,7 +49,7 @@ r.delete("/seller/parts/:id", sellerOnly, async (req: SellerRequest, res) => {
 r.get("/seller/orders", sellerOnly, async (req: SellerRequest, res) => {
   const id = req.seller!.id;
   const orders = await Order.find({ "splits.sellerId": id, status: { $ne: "cancelled" } }).sort({ createdAt: -1 }).limit(200);
-  res.json(orders.map((o) => sellerOrderView(o, id)));
+  res.json(orders.map((o) => sellerOrderView(o, id, shopConfig().sellersSeeCustomer)));
 });
 
 // ready -> handed_over, never backwards, and only after the payment is confirmed.
@@ -57,7 +58,7 @@ r.patch("/seller/orders/:id", sellerOnly, validateBody(fulfilPatch), async (req:
   const from = req.body.fulfilment === "ready" ? ["pending"] : ["pending", "ready"];
   const done = await Order.updateOne(
     { _id: req.params.id, status: { $in: ["paid", "done"] }, splits: { $elemMatch: { sellerId: id, fulfilment: { $in: from } } } },
-    { $set: { "splits.$[s].fulfilment": req.body.fulfilment } },
+    { $set: { "splits.$[s].fulfilment": req.body.fulfilment, ...(req.body.fulfilment === "handed_over" ? { "splits.$[s].handedOverAt": new Date() } : {}) } },
     { arrayFilters: [{ "s.sellerId": id, "s.fulfilment": { $in: from } }] },
   );
   if (done.modifiedCount !== 1) return res.status(409).json({ error: "This order is not paid yet, or already at that step" });

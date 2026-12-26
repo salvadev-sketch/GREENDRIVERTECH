@@ -26,6 +26,10 @@ export type Fulfilment = "pending" | "ready" | "handed_over";
 export interface Split {
   sellerId: string; sellerName: string; gross: number; commissionPercent: number; commission: number; net: number;
   fulfilment: Fulfilment; payout: "unpaid" | "paid"; paidOutAt?: string;
+  /** When the seller marked it handed over (starts the optional auto-confirm clock) */ handedOverAt?: string;
+  /** The customer (or staff, or the auto-confirm timer) confirmed receipt: only now can the seller be paid */ confirmedAt?: string;
+  confirmedBy?: "customer" | "staff" | "auto";
+  /** The customer reported a problem instead of confirming (only when disputes are switched on) */ disputedAt?: string; disputeNote?: string;
 }
 export interface Order {
   _id: string; orderNo: string; items: OrderItem[]; customerName: string; phone: string;
@@ -38,7 +42,8 @@ export interface Order {
 }
 export type OrderStatus = "pending" | "paid" | "done" | "cancelled";
 /** Public view of an order (no personal data). */
-export interface OrderTrack { orderNo: string; status: OrderStatus; /** RWF due now */ total: number; /** USD deposit due now (China parts) */ depositUsd: number; delivery: "pickup" | "delivery"; payment: PaymentMethod }
+export interface OrderTrack { orderNo: string; status: OrderStatus; /** RWF due now */ total: number; /** USD deposit due now (China parts) */ depositUsd: number; delivery: "pickup" | "delivery"; payment: PaymentMethod;
+  /** The seller handed something over and the customer can now confirm */ canConfirm?: boolean; canReportProblem?: boolean; problemReported?: boolean; confirmed?: boolean }
 /** Business settings and where customers send payments / pick up parts (set in server/.env). */
 export interface ShopConfig {
   chinaDepositPercent: number; deliveryFee: number;
@@ -72,4 +77,5 @@ export interface Seller {
 /** What the company owes one seller for orders that are paid and handed over. */
 export interface PayoutSummary {
   sellerId: string; businessName: string; phone: string; orders: number; owed: number; paid: number;
+  /** Where to send the money */ payoutMethod?: "mtn_momo" | "airtel_money"; payoutNumber?: string;
 }

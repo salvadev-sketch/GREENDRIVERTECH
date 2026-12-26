@@ -4,6 +4,7 @@ import { api, ApiError } from "../../api";
 import type { Order } from "../../../../shared/types";
 import { dueNowText } from "../../format";
 import { PAYMENT_LABEL } from "../../../../shared/payments";
+import { SPLIT_STATE_LABEL, canStaffConfirm, splitState } from "../../../../shared/orderState";
 
 const next: Partial<Record<Order["status"], { label: string; to: Order["status"] }>> = {
   pending: { label: "Confirm payment", to: "paid" },
@@ -36,6 +37,14 @@ export default function ShopOrders({ admin }: { admin: AdminCtx }) {
     load();
   };
 
+  // Staff can confirm receipt for a customer (for example after a phone call); this also closes a reported problem.
+  const confirmReceipt = async (o: Order) => {
+    if (!window.confirm(`Confirm that the customer received ${o.orderNo}? The seller then becomes payable.`)) return;
+    try { await api(`/orders/${o._id}/confirm`, { method: "POST", headers: admin.headers }); }
+    catch (e) { window.alert(e instanceof ApiError ? e.message : "Could not confirm."); }
+    load();
+  };
+
   const list = orders.filter((o) => (tab === "open" ? o.status === "pending" || o.status === "paid" : o.status === "done" || o.status === "cancelled"));
 
   return (
@@ -57,8 +66,8 @@ export default function ShopOrders({ admin }: { admin: AdminCtx }) {
                 <td>{o.delivery === "delivery" ? `Delivery: ${o.address ?? ""}` : "Pick up"}</td>
                 <td>{PAYMENT_LABEL[o.payment]}{o.paymentProof ? <><br /><span className="muted">Ref: {o.paymentProof}</span></> : null}</td>
                 <td>{dueNowText({ dueNowRwf: o.total, dueNowUsd: o.depositUsd ?? 0 })}</td>
-                <td><span className={`badge ${ui[o.status].cls}`}>{ui[o.status].text}</span>{o.confirmedBy ? <><br /><span className="muted">By {o.confirmedBy}</span></> : null}</td>
-                <td>{next[o.status] && <button className="btn btn-primary btn-sm" onClick={() => setStatus(o, next[o.status]!.to)}>{next[o.status]!.label}</button>}{canCancel.includes(o.status) && <button className="btn btn-outline btn-sm" style={{ marginLeft: 8 }} onClick={() => setStatus(o, "cancelled")}>Cancel</button>}</td>
+                <td><span className={`badge ${ui[o.status].cls}`}>{ui[o.status].text}</span>{o.confirmedBy ? <><br /><span className="muted">By {o.confirmedBy}</span></> : null}{(o.splits ?? []).map((s) => <div key={s.sellerId} className="muted" style={{ fontSize: 12 }}>{s.sellerName}: {SPLIT_STATE_LABEL[splitState(o.status, s)]}{s.disputeNote ? ` (${s.disputeNote})` : ""}</div>)}</td>
+                <td>{(o.splits ?? []).some((s) => canStaffConfirm(o.status, s)) && <button className="btn btn-light btn-sm" style={{ marginRight: 8 }} onClick={() => confirmReceipt(o)}>Confirm receipt</button>}{next[o.status] && <button className="btn btn-primary btn-sm" onClick={() => setStatus(o, next[o.status]!.to)}>{next[o.status]!.label}</button>}{canCancel.includes(o.status) && <button className="btn btn-outline btn-sm" style={{ marginLeft: 8 }} onClick={() => setStatus(o, "cancelled")}>Cancel</button>}</td>
               </tr>
             ))}
           </tbody>

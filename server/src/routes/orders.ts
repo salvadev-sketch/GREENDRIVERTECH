@@ -2,6 +2,7 @@ import { Router } from "express";
 import { Order, Part, Seller, nextOrderNo } from "../models/index.js";
 import { shopAdmin, StaffRequest } from "../middleware/admin.js";
 import { defaultCommissionPercent, shopConfig } from "../config.js";
+import { splitState, type SplitLike } from "../../../shared/orderState.js";
 import { computeTotals } from "../../../shared/pricing.js";
 import { computeSplits } from "../../../shared/splits.js";
 import { checkId, validateBody } from "../middleware/validate.js";
@@ -62,7 +63,13 @@ r.post("/orders", validateBody(orderCreate), async (req, res) => {
 r.get("/orders/track/:orderNo", async (req, res) => {
   const o = await Order.findOne({ orderNo: req.params.orderNo.trim().toUpperCase() });
   if (!o) return res.status(404).json({ error: "Order not found" });
-  res.json({ orderNo: o.orderNo, status: o.status, total: o.total, depositUsd: o.depositUsd ?? 0, delivery: o.delivery, payment: o.payment });
+  const parts = (o.splits as unknown as SplitLike[]).map((s) => splitState(o.status, s));
+  res.json({
+    orderNo: o.orderNo, status: o.status, total: o.total, depositUsd: o.depositUsd ?? 0, delivery: o.delivery, payment: o.payment,
+    // The customer can confirm once something was handed over and nothing is decided yet; no seller names or amounts are shown.
+    canConfirm: parts.includes("handed_over"), problemReported: parts.includes("disputed"), confirmed: parts.length > 0 && parts.every((p) => p === "customer_confirmed" || p === "paid_out"),
+    canReportProblem: shopConfig().disputesEnabled && parts.includes("handed_over"),
+  });
 });
 
 r.get("/orders", shopAdmin, async (_req, res) => res.json(await Order.find().sort({ createdAt: -1 })));

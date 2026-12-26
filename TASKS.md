@@ -81,11 +81,15 @@ Do not use the name "Auto Safe Garage" anywhere.
 - Existing orders saved with `lumicash` or `bank` are not migrated (only sample data so far).
 
 ### T6. Order states and payouts
-- [ ] Implement the order states above, per seller.
-- [ ] Seller sets `Handed over`; the customer confirms receipt; only then does the order become payable to the seller.
-- [ ] Owner Payouts view: seller, amount (net), MoMo or Airtel number, mark `Paid out` with a reference.
-- [ ] Configurable (not hard-coded): auto-confirm after N days; optional dispute before confirming; whether sellers see customer contact details.
-- [ ] Tests for commission, net and "payout only after confirmation".
+- [x] States per seller (`shared/orderState.ts`): Awaiting payment → Paid → Handed over → Customer confirmed → Paid out (plus Problem reported and Cancelled). One pure function (`splitState`) decides the state everywhere.
+- [x] Seller marks Ready / Handed over (handover time is stored). The customer confirms with the order number and the phone used for the order (`POST /api/orders/track/:orderNo/confirm`; Track order page has "I received my order"). Staff can confirm for the customer ("Confirm receipt" in the Shop dashboard). Only a confirmed part becomes payable.
+- [x] Owner Payouts: seller, pay-to (MoMo or Airtel number; falls back to the seller's phone), amount owed (net), orders, "Record payout" with a reference. A payout can only include confirmed, undisputed parts; pressing twice cannot pay twice.
+- [x] Settings (environment, all off or safe by default): `AUTO_CONFIRM_DAYS` (0 = never; otherwise confirms N days after handover, checked hourly, also `POST /api/admin/orders/auto-confirm`), `DISPUTES_ENABLED` (false; when true the customer can report a problem, which blocks the payout until staff confirm), `SELLERS_SEE_CUSTOMER` (true; false hides customer contact from sellers).
+- [x] Seller earnings split into: waiting (not handed over), awaiting confirmation, owed (confirmed), paid out.
+- [x] Tests (`shared/orderState.test.ts`, `marketplace.test.ts`): state order, payout only after confirmation, dispute blocks payout, who can confirm, auto-confirm timing, commission + net = sale with per-seller rates. Server tests 49/49; type-check, build and line limit pass.
+- NOT TESTED: the MongoDB updates in `services/orderConfirm.ts` and `routes/sellersAdmin.ts` (they use array filters) because no database is available here. Run the flow once against a real or test database before going live: order → confirm payment → seller marks handed over → customer confirms → owner records payout.
+- Not built yet: sellers register their MoMo/Airtel payout number (fields exist on the seller, form is T8); customer dashboard (T7).
+- Open decisions kept configurable: auto-confirm days (off until the owner sets N), disputes (off), commission default 10% (`COMMISSION_PERCENT`) and per-seller override (exists). Customer cancels after payment: not handled.
 
 ### T7. Customer dashboard
 - [ ] Sign in; my orders and states; pay an order and submit the reference; confirm receipt; China requests; my Car ID and waiting-list position.
