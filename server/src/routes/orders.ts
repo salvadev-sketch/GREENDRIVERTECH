@@ -2,7 +2,8 @@ import { Router } from "express";
 import { Order, Part, Seller, nextOrderNo } from "../models/index.js";
 import { shopAdmin, StaffRequest } from "../middleware/admin.js";
 import { defaultCommissionPercent, shopConfig } from "../config.js";
-import { splitState, type SplitLike } from "../../../shared/orderState.js";
+import { orderFlags, type SplitLike } from "../../../shared/orderState.js";
+import { optionalUser, type SignedInRequest } from "../middleware/seller.js";
 import { computeTotals } from "../../../shared/pricing.js";
 import { computeSplits } from "../../../shared/splits.js";
 import { checkId, validateBody } from "../middleware/validate.js";
@@ -17,7 +18,7 @@ r.get("/config", (_req, res) => res.json(shopConfig()));
 
 // Prices and totals are always recomputed here, never trusted from the client.
 // Stock for shop parts is reserved at order time and put back if the order is cancelled.
-r.post("/orders", validateBody(orderCreate), async (req, res) => {
+r.post("/orders", optionalUser, validateBody(orderCreate), async (req: SignedInRequest, res) => {
   const { items, customerName, phone, delivery, address, payment, paymentProof } = req.body;
 
   const wanted = new Map<string, number>(); // the same part twice counts once, with the quantities added
@@ -45,7 +46,7 @@ r.post("/orders", validateBody(orderCreate), async (req, res) => {
     const sellerIds = [...new Set(lines.flatMap((l) => (l.sellerId ? [l.sellerId] : [])))];
     const rates = Object.fromEntries((await Seller.find({ _id: { $in: sellerIds } })).map((x) => [String(x._id), x.commissionPercent ?? undefined]));
     const order = await Order.create({
-      orderNo: await nextOrderNo(), items: lines.map(({ partId, name, qty, price, source, sellerId, sellerName }) => ({ partId, name, qty, price, source, sellerId, sellerName })),
+      customerUid: req.user?.uid, orderNo: await nextOrderNo(), items: lines.map(({ partId, name, qty, price, source, sellerId, sellerName }) => ({ partId, name, qty, price, source, sellerId, sellerName })),
       splits: computeSplits(lines, defaultCommissionPercent(), rates),
       customerName, phone, delivery, address, payment, paymentProof,
       subtotal: t.shopSubtotalRwf, chinaSubtotalUsd: t.chinaSubtotalUsd, depositUsd: t.depositUsd, deliveryFee: t.deliveryFeeRwf, total: t.dueNowRwf,
@@ -63,13 +64,12 @@ r.post("/orders", validateBody(orderCreate), async (req, res) => {
 r.get("/orders/track/:orderNo", async (req, res) => {
   const o = await Order.findOne({ orderNo: req.params.orderNo.trim().toUpperCase() });
   if (!o) return res.status(404).json({ error: "Order not found" });
-  const parts = (o.splits as unknown as SplitLike[]).map((s) => splitState(o.status, s));
   res.json({
     orderNo: o.orderNo, status: o.status, total: o.total, depositUsd: o.depositUsd ?? 0, delivery: o.delivery, payment: o.payment,
     // The customer can confirm once something was handed over and nothing is decided yet; no seller names or amounts are shown.
-    canConfirm: parts.includes("handed_over"), problemReported: parts.includes("disputed"), confirmed: parts.length > 0 && parts.every((p) => p === "customer_confirmed" || p === "paid_out"),
-    canReportProblem: shopConfig().disputesEnabled && parts.includes("handed_over"),
+    ...orderFlags(o.status, o.splits as unknown as SplitLike[], shopConfig().disputesEnabled),
   });
+
 });
 
 r.get("/orders", shopAdmin, async (_req, res) => res.json(await Order.find().sort({ createdAt: -1 })));

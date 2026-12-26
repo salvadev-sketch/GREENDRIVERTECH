@@ -8,6 +8,15 @@ export type SellerRequest = SignedInRequest & { seller?: { id: string; name: str
 
 const bearer = (req: Request) => req.header("authorization")?.match(/^Bearer (.+)$/i)?.[1];
 
+/** Like signedIn, but never refuses: guests continue without `req.user`. Used so a signed-in customer's orders are linked to them. */
+export async function optionalUser(req: SignedInRequest, _res: Response, next: NextFunction) {
+  const token = bearer(req);
+  if (token) {
+    try { const d = await firebaseAuth().verifyIdToken(token); req.user = { uid: d.uid, email: d.email }; } catch { /* a bad token is treated as a guest */ }
+  }
+  next();
+}
+
 /** Any signed-in Firebase user (used when someone applies to become a seller). */
 export async function signedIn(req: SignedInRequest, res: Response, next: NextFunction) {
   const token = bearer(req);

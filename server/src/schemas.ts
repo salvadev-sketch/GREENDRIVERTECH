@@ -86,6 +86,9 @@ export const sellerPatch = z.object({
 export const fulfilPatch = z.object({ fulfilment: z.enum(["ready", "handed_over"]) });
 export const payoutBody = z.object({ reference: opt(100) });
 export const confirmBody = z.object({ phone });
+export const claimBody = z.object({ kind: z.enum(["order", "china", "car"]), number: z.string().trim().min(3).max(30), phone });
+export const referenceBody = z.object({ payment: z.enum(PAYMENT_METHODS), paymentProof: z.string().trim().min(3).max(100) });
+export const disputeNote = z.object({ note: z.string().trim().min(3).max(500) });
 export const disputeBody = z.object({ phone, note: z.string().trim().min(3).max(500) });
 
 const text50 = z.string().max(50).optional();

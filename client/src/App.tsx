@@ -23,6 +23,7 @@ import GarageDashboard from "./pages/dashboard/GarageDashboard";
 import ShopDashboard from "./pages/dashboard/ShopDashboard";
 import SellerDashboard from "./pages/dashboard/SellerDashboard";
 import BecomeSeller from "./pages/BecomeSeller";
+import Account from "./pages/account/Account";
 
 export default function App() {
   return (
@@ -47,6 +48,7 @@ export default function App() {
         <Route path="/checkout" element={<Checkout />} />
         <Route path="/order" element={<Order />} />
         <Route path="/track-order" element={<TrackOrder />} />
+        <Route path="/account" element={<Account />} />
         <Route path="/dashboard" element={<DashboardHome />} />
         <Route path="/dashboard/shop" element={<ShopDashboard />} />
         <Route path="/dashboard/garage" element={<GarageDashboard />} />

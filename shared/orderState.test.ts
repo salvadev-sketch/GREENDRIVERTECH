@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { autoConfirmDue, canCustomerConfirm, canPayOut, canStaffConfirm, splitState, type SplitLike } from "./orderState.js";
+import { autoConfirmDue, customerStage, canCustomerConfirm, orderFlags, canPayOut, canStaffConfirm, splitState, type SplitLike } from "./orderState.js";
 import { computeSplits } from "./splits.js";
 
 const sp = (o: Partial<SplitLike> = {}): SplitLike => ({ fulfilment: "pending", payout: "unpaid", ...o });
@@ -65,4 +65,24 @@ test("commission and net are stored per seller and always add up to the sale", (
   const b = s.find((x) => x.sellerId === "b")!;
   assert.deepEqual([b.gross, b.commissionPercent, b.commission, b.net], [999, 15, 150, 849]);
   for (const x of s) { assert.equal(x.commission + x.net, x.gross); assert.equal(x.payout, "unpaid"); }
+});
+
+test("what the customer can do with an order", () => {
+  const handed = sp({ fulfilment: "handed_over" });
+  assert.deepEqual(orderFlags("paid", [handed], true), { canConfirm: true, canReportProblem: true, problemReported: false, confirmed: false });
+  assert.equal(orderFlags("paid", [handed], false).canReportProblem, false, "problems are off by default");
+  assert.equal(orderFlags("paid", [{ ...handed, confirmedAt: T0 }], true).confirmed, true);
+  assert.equal(orderFlags("paid", [{ ...handed, confirmedAt: T0 }, sp()], true).confirmed, false, "one seller has not handed over");
+  assert.equal(orderFlags("paid", [{ ...handed, disputedAt: T0 }], true).problemReported, true);
+  assert.equal(orderFlags("paid", [], true).confirmed, false, "an order with no marketplace seller has nothing to confirm");
+});
+
+test("customer steps: received, paid, handed over, received", () => {
+  assert.equal(customerStage("pending", {}), 0);
+  assert.equal(customerStage("paid", {}), 1);
+  assert.equal(customerStage("paid", { canConfirm: true }), 2);
+  assert.equal(customerStage("paid", { problemReported: true }), 2);
+  assert.equal(customerStage("paid", { confirmed: true }), 3);
+  assert.equal(customerStage("done", {}), 3, "an order made only of company parts is complete when staff close it");
+  assert.equal(customerStage("cancelled", { canConfirm: true }), "cancelled");
 });

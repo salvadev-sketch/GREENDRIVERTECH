@@ -92,8 +92,12 @@ Do not use the name "Auto Safe Garage" anywhere.
 - Open decisions kept configurable: auto-confirm days (off until the owner sets N), disputes (off), commission default 10% (`COMMISSION_PERCENT`) and per-seller override (exists). Customer cancels after payment: not handled.
 
 ### T7. Customer dashboard
-- [ ] Sign in; my orders and states; pay an order and submit the reference; confirm receipt; China requests; my Car ID and waiting-list position.
-- Open question: is an account required to buy, or can guests buy and later claim orders? Default: guest checkout allowed.
+- [x] `/account`: sign in or make an account (Firebase email and password, like sellers). The navbar "Sign in" now goes here; staff use "Staff dashboard" in the footer.
+- [x] Tabs: **My orders** (four customer steps: Order received, Paid, Handed over, Received; pay an order and save the reference; "I received my order"; optional "There is a problem"), **China requests** (status, USD quote and deposit), **My cars** (Car ID and place in the waiting list), **Link an order**.
+- [x] Guest checkout stays allowed (default decision). A signed-in customer's new orders, China requests and bookings are linked to the account automatically. Guest items can be linked later with the number and the phone used (`POST /api/me/claim`; an item already linked to another account cannot be taken).
+- [x] Server: `routes/me.ts` (all filtered by the signed-in uid). Tests added to `shared/orderState.test.ts` (customer steps and what the customer can do). Server tests 51/51; type-check, build and line limit pass. Signed-out account page checked on a 390 px screen.
+- NOT TESTED: the signed-in screens and the database queries (no Firebase project or MongoDB here). Try it once with a real account: order while signed in, check it appears, pay, confirm.
+- Not built: sign in with phone number (needs an SMS provider), password reset link, deleting an account.
 
 ### T8. Seller dashboard updates
 - [ ] RWF, MoMo/Airtel number field, order states, earnings (gross, commission, net, paid out, waiting for customer confirmation).

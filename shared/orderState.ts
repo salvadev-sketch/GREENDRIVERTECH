@@ -40,3 +40,24 @@ export function autoConfirmDue(orderStatus: OrderStatus, s: SplitLike, now: Date
   if (!(days > 0) || splitState(orderStatus, s) !== "handed_over" || !s.handedOverAt) return false;
   return now.getTime() - new Date(s.handedOverAt).getTime() >= days * 86_400_000;
 }
+
+/** What a customer can do with an order, from the state of each seller's part (no seller names or amounts). */
+export function orderFlags(orderStatus: OrderStatus, splits: SplitLike[], disputesEnabled: boolean) {
+  const states = splits.map((s) => splitState(orderStatus, s));
+  return {
+    canConfirm: states.includes("handed_over"),
+    canReportProblem: disputesEnabled && states.includes("handed_over"),
+    problemReported: states.includes("disputed"),
+    confirmed: states.length > 0 && states.every((p) => p === "customer_confirmed" || p === "paid_out"),
+  };
+}
+
+export const CUSTOMER_STEPS = ["Order received", "Paid", "Handed over", "Received"] as const;
+
+/** Which of the four customer-facing steps an order is at (0 to 3), or "cancelled". */
+export function customerStage(status: OrderStatus, f: { canConfirm?: boolean; problemReported?: boolean; confirmed?: boolean }): number | "cancelled" {
+  if (status === "cancelled") return "cancelled";
+  if (f.confirmed || status === "done") return 3;
+  if (f.canConfirm || f.problemReported) return 2;
+  return isPaid(status) ? 1 : 0;
+}

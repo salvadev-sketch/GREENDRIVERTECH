@@ -20,9 +20,10 @@ export default function Navbar() {
           <NavLink to="/garage" className={cls}>Garage</NavLink>
           {signedIn
             ? <button type="button" className="nav-btn" onClick={() => { signOut?.(); navigate("/"); }}>Sign out</button>
-            : <NavLink to="/dashboard" className={cls}>Sign in</NavLink>}
+            : <NavLink to="/account" className={cls}>Sign in</NavLink>}
         </nav>
         <div className="tools">
+          {signedIn && <Link to="/account">My account</Link>}
           <Link to="/cart" aria-label={count > 0 ? `Cart, ${count} items` : "Cart"}>
             <svg {...icon} aria-hidden="true"><path d="M5 8h14l-1 12H6z" /><path d="M9 8a3 3 0 0 1 6 0" /></svg>Cart{count > 0 ? ` (${count})` : ""}
           </Link>

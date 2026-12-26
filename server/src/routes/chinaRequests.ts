@@ -1,3 +1,4 @@
+import { optionalUser, type SignedInRequest } from "../middleware/seller.js";
 import { usdToRwf } from "../../../shared/money.js";
 import { Router } from "express";
 import { ChinaRequest, nextRequestNo } from "../models/index.js";
@@ -11,9 +12,9 @@ const r = Router();
 r.param("id", checkId);
 
 // Customer asks for a part that is not in the catalogue.
-r.post("/china-requests", validateBody(chinaCreate), async (req, res) => {
+r.post("/china-requests", optionalUser, validateBody(chinaCreate), async (req: SignedInRequest, res) => {
   const { partNo, vehicle, phone, notes } = req.body;
-  const c = await ChinaRequest.create({ requestNo: await nextRequestNo(), partNo, vehicle, phone, notes, status: "requested" });
+  const c = await ChinaRequest.create({ customerUid: req.user?.uid, requestNo: await nextRequestNo(), partNo, vehicle, phone, notes, status: "requested" });
   res.status(201).json({ requestNo: c.requestNo });
 });
 

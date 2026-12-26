@@ -15,7 +15,7 @@ export default function Layout() {
               <p style={{ maxWidth: 380 }}>BEV and HEV garage services and spare parts in Kigali, Rwanda.</p>
             </div>
             <div><b>Company</b><p><Link to="/">Home</Link><br /><Link to="/about">About us</Link><br /><Link to="/contact">Contact us</Link></p></div>
-            <div><b>Sellers and staff</b><p><Link to="/sell">Sell with us</Link><br /><Link to="/dashboard">Dashboard</Link></p></div>
+            <div><b>Sellers and staff</b><p><Link to="/sell">Sell with us</Link><br /><Link to="/account">My account</Link><br /><Link to="/dashboard">Staff dashboard</Link></p></div>
             <div><b>Get in touch</b><p><a href={site.whatsappLink} target="_blank" rel="noopener noreferrer">WhatsApp {site.whatsappDisplay}</a><br />Kigali City, Rwanda</p></div>
           </div>
           <p className="copy">© {new Date().getFullYear()} {site.name}. All rights reserved.</p>

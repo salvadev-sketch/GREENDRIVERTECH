@@ -44,6 +44,12 @@ export type OrderStatus = "pending" | "paid" | "done" | "cancelled";
 /** Public view of an order (no personal data). */
 export interface OrderTrack { orderNo: string; status: OrderStatus; /** RWF due now */ total: number; /** USD deposit due now (China parts) */ depositUsd: number; delivery: "pickup" | "delivery"; payment: PaymentMethod;
   /** The seller handed something over and the customer can now confirm */ canConfirm?: boolean; canReportProblem?: boolean; problemReported?: boolean; confirmed?: boolean }
+
+/** One order in a signed-in customer's account. */
+export interface MyOrder extends OrderTrack {
+  _id: string; createdAt?: string; items: { name: string; qty: number; price: number; source: "shop" | "china" }[]; paymentProof?: string;
+}
+export interface MyBooking { carId: string; make?: string; model?: string; year?: number; service: string; status: BookingStatus; valid: boolean; position: number | null }
 /** Business settings and where customers send payments / pick up parts (set in server/.env). */
 export interface ShopConfig {
   chinaDepositPercent: number; deliveryFee: number;

@@ -1,3 +1,4 @@
+import { optionalUser, type SignedInRequest } from "../middleware/seller.js";
 import { Router } from "express";
 import { Booking, nextCarId } from "../models/index.js";
 import { garageAdmin } from "../middleware/admin.js";
@@ -9,10 +10,10 @@ import { bookingCreate, bookingPatch } from "../schemas.js";
 const r = Router();
 r.param("id", checkId);
 
-r.post("/bookings", validateBody(bookingCreate), async (req, res) => {
+r.post("/bookings", optionalUser, validateBody(bookingCreate), async (req: SignedInRequest, res) => {
   const { customerName, phone, make, model, year, chassisNo, service, date, time, notes } = req.body;
   const b = await Booking.create({
-    customerName, phone, make, model, year, chassisNo, service, date, time, notes,
+    customerUid: req.user?.uid, customerName, phone, make, model, year, chassisNo, service, date, time, notes,
     status: "pending", carId: await nextCarId(),
   });
   const position = (await activeBookings()).findIndex((x) => x.carId === b.carId) + 1;

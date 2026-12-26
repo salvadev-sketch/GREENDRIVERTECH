@@ -11,7 +11,7 @@ export const Order = model("Order", new Schema({
     payout: { type: String, enum: ["unpaid", "paid"], default: "unpaid" }, paidOutAt: Date,
     handedOverAt: Date, confirmedAt: Date, confirmedBy: { type: String, enum: ["customer", "staff", "auto"] }, disputedAt: Date, disputeNote: String,
   }],
-  customerName: String, phone: String,
+  customerName: String, phone: String, customerUid: { type: String, index: true }, // customerUid: set when a signed-in customer ordered or later linked the order
   delivery: { type: String, enum: ["pickup", "delivery"] }, address: String,
   payment: { type: String, enum: [...PAYMENT_METHODS] }, paymentProof: String,
   subtotal: Number, chinaSubtotalUsd: Number, depositUsd: Number, deliveryFee: Number, total: Number, // subtotal, deliveryFee, total: RWF. chinaSubtotalUsd, depositUsd: USD
