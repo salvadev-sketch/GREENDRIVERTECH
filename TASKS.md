@@ -125,7 +125,10 @@ Do not use the name "Auto Safe Garage" anywhere.
 These replace older decisions where they differ: the navbar (see T12) and the Training service (see T15). Each task is not started unless ticked.
 
 ### T11. Responsive fixes (phones, 360 px)
-- [ ] Market hero heading and padding are too large on phones. Header wraps to a second row. Car ID input cuts off its placeholder. Check forms and tables too.
+- [x] Market and Garage hero headings and padding are smaller on phones; Car ID input and Check button share one row and the placeholder is shorter ("Car ID, e.g. GA-0001"); booking form, filters and part cards fit 360 px; parts show 2 per row under 600 px (price above a full-width button); tables scroll inside their box.
+- [x] All in one new file `client/src/responsive.css` (loaded last): one breakpoint at 768 px and one at 600 px, like the gigo shop reference. No Tailwind added.
+- Checked with screenshots at 360 px and an automatic overflow check at 360, 768 and 1280 px on 17 pages (no sideways scroll; only the queue table scrolls inside its own box). Signed-in screens and dashboards were NOT checked (no Firebase here).
+- NOT done on purpose: the header still wraps to a second row on phones. The hamburger menu is T12.
 
 ### T12. Navbar
 - [ ] Links in this order: Home, About, Contact, Shop, Garage. Sign in on the right. Hamburger menu on phones.

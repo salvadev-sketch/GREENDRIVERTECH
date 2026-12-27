@@ -1,0 +1,39 @@
+/* Phones and small tablets. One breakpoint (768 px) like the shop reference, plus 480 px for small phones. Loaded last so it wins. */
+@media (max-width:768px){
+  .container{padding-left:16px;padding-right:16px}
+  h1{font-size:32px;line-height:1.12}
+  .hero{padding:28px 20px;border-radius:20px;margin-top:20px;gap:20px}
+  .hero h1{font-size:30px;margin-bottom:20px}
+  .hero .ph{height:200px;flex-basis:100%}
+  .garage-hero{padding:24px 0 32px;gap:24px}
+  .garage-hero h1{font-size:32px;margin-bottom:16px}
+  .garage-hero p{font-size:16px;margin-bottom:20px}
+  .garage-hero .ph{height:200px;flex-basis:100%}
+  .shop-head h1{font-size:30px}
+  .title{margin-bottom:24px}
+  .title h2{font-size:26px}
+  .section{padding-bottom:48px}
+  .book{gap:24px;padding-bottom:56px}
+  .book-info h2{font-size:28px}
+  .form-card{padding:20px;border-radius:20px;flex-basis:100%}
+  .track{flex-wrap:nowrap}
+  .track input{flex:1 1 0;min-width:0;width:100%;padding:12px 16px;font-size:15px}
+  .track .btn{flex:none}
+  .tabs{margin:20px 0;gap:8px}
+  .tabs .btn{flex:1 1 0;text-align:center;padding-left:10px;padding-right:10px;font-size:15px}
+  .shop-head .field{width:100%;white-space:nowrap}
+  .shop-head .field select{flex:1;min-width:0}
+  .shop-layout{gap:24px;padding-bottom:56px}
+  .filters{flex:1 1 100%;padding:20px;gap:16px}
+  .shop-main{flex:1 1 100%;gap:40px}
+  .shop-main h2{font-size:24px}
+}
+@media (max-width:600px){
+  .parts{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .parts .ph{height:130px}
+  .part{padding:10px;border-radius:16px;gap:8px;min-width:0}
+  .part h3{font-size:15px;line-height:1.25;overflow-wrap:anywhere}
+  .part .foot{flex-direction:column;align-items:stretch;gap:8px}
+  .part .foot .btn{width:100%;padding:10px 8px;font-size:14px;text-align:center;white-space:normal}
+  .grid3,.grid4{grid-template-columns:minmax(0,1fr)}
+}

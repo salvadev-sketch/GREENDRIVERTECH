@@ -136,7 +136,7 @@ export default function Garage() {
         <div className="title"><h2>Cars in the garage</h2><div /></div>
         <form className="track" onSubmit={track}>
           <label><span style={{ position: "absolute", left: -9999 }}>Car ID</span>
-            <input placeholder="Check your Car ID, e.g. GA-0001" value={trackId} onChange={(e) => setTrackId(e.target.value)} />
+            <input placeholder="Car ID, e.g. GA-0001" value={trackId} onChange={(e) => setTrackId(e.target.value)} />
           </label>
           <button className="btn btn-light" type="submit">Check</button>
         </form>
