@@ -46,7 +46,7 @@ Do not use the name "Auto Safe Garage" anywhere.
 
 ### T2. Landing page, hero slider and navbar
 - [x] New landing page at `/` with three choice cards (Association `/association`, Spare parts market `/market`, Garage `/garage`). The old home page moved to `/market` (`MarketHome.tsx`).
-- [x] Hero slider with 6 placeholder images (`client/public/hero/hero-1..6.svg`), 3 s auto-advance, dots, previous/next and a pause button. It pauses on hover, on focus, when the tab is hidden, and under `prefers-reduced-motion`. Timing rules are in `components/hero/heroTiming.ts` with tests.
+- [x] Hero slider with 6 images (`client/public/hero/hero-1..6.jpg`, real photos; crops not checked on a device), 3 s auto-advance, dots, previous/next and a pause button. It pauses on hover, on focus, when the tab is hidden, and under `prefers-reduced-motion`. Timing rules are in `components/hero/heroTiming.ts` with tests.
 - [x] Navbar with Market, Garage and Sign in / Sign out (plus Cart). Phones (<768 px): buttons on the right, second row. Tablet and desktop: buttons on the left, next to the logo, in the header.
 - Reading chosen: "left" means left side of the header, not a side menu. Tell me if you meant a side menu.
 - Old links (About us, Contact us, Sell with us, Dashboard) are not deleted: they are in the footer. `/association` is a "coming soon" placeholder until T3.

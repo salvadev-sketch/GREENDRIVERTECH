@@ -169,7 +169,7 @@ Users must sign in again after a role change.
 | POST | /api/admin/payouts/:sellerId (owner) | Record that a seller was paid everything owed |
 
 ## Landing page and hero images
-`/` is the landing page (Association, Market, Garage). The parts shop is at `/market`. The hero slider shows the six placeholder images in `client/public/hero/hero-1.svg` to `hero-6.svg`; replace them with real photos (keep the 6 slots, 16:9 works best) or edit `client/src/data/hero.ts`. Interval is 3 s (`HERO_INTERVAL_MS`).
+`/` is the landing page (Association, Market, Garage). The parts shop is at `/market`. The hero slider shows the six photos in `client/public/hero/hero-1.jpg` to `hero-6.jpg`; to change them, replace the files (16:9 works best) or edit `client/src/data/hero.ts`. Interval is 3 s (`HERO_INTERVAL_MS`).
 
 ## Roadmap
 1. Enter the real parts catalogue (import tool is ready, needs your data)

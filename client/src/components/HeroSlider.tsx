@@ -67,7 +67,7 @@ export default function HeroSlider({ children }: { children?: React.ReactNode })
             aria-label={`${k + 1} of ${n}`}
             aria-hidden={k === i ? undefined : true}
           >
-            <img src={s.src} alt={s.alt} loading={k === 0 ? "eager" : "lazy"} width={1600} height={900} />
+            <img style={{ objectPosition: s.position }} src={s.src} alt={s.alt} loading={k === 0 ? "eager" : "lazy"} width={1600} height={900} />
             {s.caption && <p className="hero-caption">{s.caption}</p>}
           </div>
         ))}

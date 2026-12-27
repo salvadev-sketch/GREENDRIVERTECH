@@ -67,7 +67,7 @@ export default function Garage() {
           <p>Book a time for your car. We use the right parts from our shop, or order them from China for you. {membersStatement}</p>
           <a href="#book" className="btn btn-primary">Book a service</a>
         </div>
-        <div className="ph">[PHOTO OF THE GARAGE]</div>
+        <img className="ph" src="/garage/garage.jpg" alt="Electric cars in the workshop" style={{ objectFit: "cover", padding: 0, width: "100%" }} />
       </section>
 
       <section className="section">
