@@ -1,0 +1,7 @@
+/* Section backgrounds: a dark overlay keeps the text readable. */
+.choices,.garage-hero,.hero.hero-bg{border-radius:28px;background-size:cover;background-position:center;color:#fff}
+.choices{background-image:linear-gradient(rgba(15,27,30,.65),rgba(15,27,30,.65)),url(/bg/home.jpg);padding-top:40px;padding-bottom:40px}
+.garage-hero{background-image:linear-gradient(rgba(15,27,30,.72),rgba(15,27,30,.72)),url(/bg/garage.jpg);padding:40px 20px;margin-top:20px}
+.hero.hero-bg{background-image:linear-gradient(rgba(15,27,30,.68),rgba(15,27,30,.68)),url(/bg/market.jpg)}
+.choices .title h2,.garage-hero h1,.garage-hero p,.hero-bg h1,.garage-hero .eyebrow,.hero-bg .eyebrow{color:#fff}
+.choices .choice{color:var(--ink)}

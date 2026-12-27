@@ -32,7 +32,7 @@ export default function MarketHome() {
   return (
     <main>
       <section className="container">
-        <div className="hero">
+        <div className="hero hero-bg">
           <div className="hero-text">
             <p className="eyebrow">Limited time offer · [XX]% off</p>
             <h1>Hybrid battery modules, tested and ready to fit.</h1>
