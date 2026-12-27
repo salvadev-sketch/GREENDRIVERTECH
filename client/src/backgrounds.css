@@ -7,3 +7,7 @@
 .choices .choice{color:var(--ink)}
 /* Script accent: the name on the home slider only. */
 .hero-overlay .eyebrow{font-family:"Playwrite FR Trad",cursive;font-size:20px;line-height:1.8;text-transform:none;letter-spacing:0}
+/* Home slider runs edge to edge: no side gaps or rounded corners. */
+section.container:has(> .hero-slider){max-width:none;width:100%;margin:0;padding:0}
+.hero-slider{margin-top:0;border-radius:0}
+.hero-slider + *,section:has(> .hero-slider) + .choices{border-radius:0;margin-top:0}
