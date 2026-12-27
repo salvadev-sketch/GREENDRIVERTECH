@@ -33,7 +33,8 @@ function Bookings({ admin }: { admin: AdminCtx }) {
     load();
   };
 
-  const list = bookings.filter((b) => (tab === "active" ? isActive(b) : !isActive(b)));
+  // Waiting list: oldest booking first, so the top car is next. Closed list: newest first.
+  const list = tab === "active" ? bookings.filter(isActive).reverse() : bookings.filter((b) => !isActive(b));
 
   return (
     <main className="container" style={{ paddingBottom: 96 }}>
@@ -47,15 +48,16 @@ function Bookings({ admin }: { admin: AdminCtx }) {
       </div>
       <div className="qwrap">
         <table className="qtable" style={{ minWidth: 820 }}>
-          <thead><tr><th>Car ID</th><th>Customer</th><th>Car</th><th>Service</th><th>Date &amp; time</th><th>Status</th><th>Action</th></tr></thead>
+          <thead><tr>{tab === "active" && <th>#</th>}<th>Car ID</th><th>Customer</th><th>Car</th><th>Service &amp; issue</th><th>Date &amp; time</th><th>Status</th><th>Action</th></tr></thead>
           <tbody>
-            {list.length === 0 && <tr><td colSpan={7} className="empty">No bookings here.</td></tr>}
-            {list.map((b) => (
+            {list.length === 0 && <tr><td colSpan={8} className="empty">No bookings here.</td></tr>}
+            {list.map((b, i) => (
               <tr key={b._id}>
+                {tab === "active" && <td>{i + 1}</td>}
                 <td><b>{b.carId}</b></td>
                 <td>{b.customerName}<br /><span className="muted">{b.phone}</span></td>
-                <td>{[b.make, b.model, b.year].filter(Boolean).join(" ")}</td>
-                <td>{b.service}</td>
+                <td>{b.vehicleType && <b>{b.vehicleType} </b>}{[b.make, b.model, b.year].filter(Boolean).join(" ")}</td>
+                <td>{b.service}{b.issue && <><br /><span className="muted">{b.issue}</span></>}</td>
                 <td>{[b.date, b.time].filter(Boolean).join(" · ")}</td>
                 <td><span className={`badge ${statusUi[b.status].cls}`}>{statusUi[b.status].text}</span></td>
                 <td>

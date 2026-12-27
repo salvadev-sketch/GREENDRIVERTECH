@@ -109,10 +109,12 @@ Do not use the name "Auto Safe Garage" anywhere.
 - Not built: a warning if the number does not match the network (for example an Airtel number chosen as MTN), and an alert to the owner when a seller changes their payout number. Both would help against mistakes and fraud; ask if you want them.
 
 ### T9. Garage
-- [ ] Booking with service type (BEV, HEV, diagnostics, maintenance, consulting, training), vehicle type, make and model, issue.
-- [ ] Garage dashboard: bookings, waiting list, start repair, "Car fixed" invalidates the Car ID and removes the car from the list.
-- [ ] Notifications (SMS or WhatsApp): booking received, confirmed, fixed, cancelled; wording uses Green Drive Tech Garage.
-- Open question: are services priced, or quoted after inspection?
+- [x] Booking with service type (BEV service, HEV service, Diagnostics, Maintenance, Consulting, Training), vehicle type (BEV/HEV), make, model, year and issue. Consulting and Training do not ask for a vehicle. The server accepts only these six services (`shared/garage.ts`).
+- [x] Garage dashboard: waiting list in order (#1 is next), "Confirm", "Start repair", "Car fixed" (invalidates the Car ID and removes the car from the public list), Cancel. Shows vehicle type and issue.
+- [x] SMS wording says "Green Drive Tech Garage" for booking received (now names the service), confirmed, fixed, cancelled.
+- Decision made, owner can change: no prices are shown; the page says "Prices are quoted after inspection".
+- Not tested here: SMS sending, and the garage dashboard signed in (no Firebase or MongoDB in the build container). Not built: SMS when repair starts; WhatsApp channel.
+- Still placeholders: opening hours, address, garage photo.
 
 ### T10. Docs and deploy
 - [ ] README: run locally, environment variables, placeholders list, who can do what.

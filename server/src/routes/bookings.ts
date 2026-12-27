@@ -11,13 +11,13 @@ const r = Router();
 r.param("id", checkId);
 
 r.post("/bookings", optionalUser, validateBody(bookingCreate), async (req: SignedInRequest, res) => {
-  const { customerName, phone, make, model, year, chassisNo, service, date, time, notes } = req.body;
+  const { customerName, phone, make, model, year, chassisNo, service, vehicleType, issue, date, time, notes } = req.body;
   const b = await Booking.create({
-    customerUid: req.user?.uid, customerName, phone, make, model, year, chassisNo, service, date, time, notes,
+    customerUid: req.user?.uid, customerName, phone, make, model, year, chassisNo, service, vehicleType, issue, date, time, notes,
     status: "pending", carId: await nextCarId(),
   });
   const position = (await activeBookings()).findIndex((x) => x.carId === b.carId) + 1;
-  void notify("booking_received", b.phone, { carId: b.carId ?? "", position });
+  void notify("booking_received", b.phone, { carId: b.carId ?? "", position, service });
   res.status(201).json({ carId: b.carId, position });
 });
 

@@ -1,3 +1,4 @@
+import { GARAGE_SERVICES, VEHICLE_TYPES } from "../../shared/garage.js";
 import { PAYMENT_METHODS } from "../../shared/payments.js";
 import { z } from "zod";
 import { isOurImage } from "./services/cloudinary.js";
@@ -23,7 +24,7 @@ export const SOURCES = ["shop", "china"] as const;
 export const bookingCreate = z.object({
   customerName: name, phone,
   make: opt(50), model: opt(50), year: z.number().int().min(1980).max(new Date().getFullYear() + 1).optional(),
-  chassisNo: opt(40), service: z.string().trim().min(2).max(100),
+  chassisNo: opt(40), service: z.enum(GARAGE_SERVICES), vehicleType: z.preprocess((v) => (v === "" ? undefined : v), z.enum(VEHICLE_TYPES).optional()), issue: opt(500),
   date: optMatch(/^\d{4}-\d{2}-\d{2}$/, "Use YYYY-MM-DD"), time: optMatch(/^\d{2}:\d{2}$/, "Use HH:MM"),
   notes: opt(500),
 });

@@ -6,7 +6,7 @@ const num = (v: string | number | undefined) => Number(v ?? 0);
 
 // All customer messages live here, so the wording is easy to change.
 const TEXT = {
-  booking_received: (d: Data) => `Green Drive Tech Garage: we received your booking. Car ID ${d.carId}, position ${d.position} in the queue. We will confirm shortly.`,
+  booking_received: (d: Data) => `Green Drive Tech Garage: we received your booking for ${d.service ?? "your car"}. Car ID ${d.carId}, position ${d.position} in the queue. We will confirm shortly.`,
   booking_confirmed: (d: Data) => `Green Drive Tech Garage: your booking ${d.carId} is confirmed.`,
   booking_done: (d: Data) => `Green Drive Tech Garage: your car (${d.carId}) is fixed and ready for pick-up.`,
   booking_cancelled: (d: Data) => `Green Drive Tech Garage: your booking ${d.carId} was cancelled. Contact us if this is a mistake.`,

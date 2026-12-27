@@ -18,7 +18,7 @@ export interface Part {
 export interface Booking {
   _id: string; carId: string; valid: boolean; completedAt?: string; customerName: string; phone: string;
   make: string; model: string; year: number; chassisNo?: string;
-  service: string; date: string; time: string; notes?: string; status: BookingStatus;
+  service: string; vehicleType?: "BEV" | "HEV"; issue?: string; date: string; time: string; notes?: string; status: BookingStatus;
 }
 export interface OrderItem { partId: string; name: string; qty: number; price: number; source: PartSource; sellerId?: string; sellerName?: string }
 export type Fulfilment = "pending" | "ready" | "handed_over";
