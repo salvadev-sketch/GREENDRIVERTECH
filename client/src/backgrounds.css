@@ -11,3 +11,4 @@
 section.container:has(> .hero-slider){max-width:none;width:100%;margin:0;padding:0}
 .hero-slider{margin-top:0;border-radius:0}
 .hero-slider + *,section:has(> .hero-slider) + .choices{border-radius:0;margin-top:0}
+.hero-overlay .eyebrow{color:#3DF07A;text-shadow:0 2px 6px rgba(0,0,0,.7)}
