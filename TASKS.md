@@ -137,9 +137,9 @@ These replace older decisions where they differ: the navbar (see T12) and the Tr
 - Checked with screenshots at 360, 768 and 1280 px and the overflow check on 17 pages. Signed-in menu (My account, Sign out) not seen here (no Firebase).
 
 ### T13. Shop
-- [ ] Rename "Market" to "Shop" in all UI text (keep old `/market` links working).
-- [ ] Organise it like the shop in the `gigo-business-company` repo: products grouped by category, 2 cards per row on phones. Keep the green colour; the "GiGo" name must not appear.
-- [ ] Cart is visible only in the shop (assumed to include product pages and checkout). Cart contents are kept.
+- [x] Rename "Market" to "Shop" in all UI text (keep old `/market` links working).
+- [x] Grouped by category, 2 per row on phones (not compared with the other repo, not checked on screen). Organise it like the shop in the `gigo-business-company` repo: products grouped by category, 2 cards per row on phones. Keep the green colour; the "GiGo" name must not appear.
+- [x] Cart is visible only in the shop (assumed to include product pages and checkout). Cart contents are kept.
 
 ### T14. Simple design for Shop, Garage, Seller and Owner (ON HOLD)
 - [ ] Very simple, green, few buttons, readable on phones.

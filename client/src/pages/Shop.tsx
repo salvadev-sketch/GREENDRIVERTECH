@@ -66,8 +66,15 @@ export default function Shop() {
   const vehicle = [make, model, year].filter(Boolean).join(" · ");
 
   const group = (list: Part[]) =>
-    list.length ? <div className="parts">{list.map((p) => <PartCard key={p._id} part={p} />)}</div>
-      : <p className="empty">{loading ? "Loading parts..." : "No parts match your filters."}</p>;
+    list.length ? categories.map((c) => {
+      const items = list.filter((p) => p.category === c);
+      return items.length ? (
+        <div key={c}>
+          <h3>{c}</h3>
+          <div className="parts">{items.map((p) => <PartCard key={p._id} part={p} />)}</div>
+        </div>
+      ) : null;
+    }) : <p className="empty">{loading ? "Loading parts..." : "No parts match your filters."}</p>;
 
   return (
     <main className="container">
