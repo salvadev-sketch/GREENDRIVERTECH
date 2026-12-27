@@ -5,3 +5,5 @@
 .hero.hero-bg{background-image:linear-gradient(rgba(15,27,30,.68),rgba(15,27,30,.68)),url(/bg/market.jpg)}
 .choices .title h2,.garage-hero h1,.garage-hero p,.hero-bg h1,.garage-hero .eyebrow,.hero-bg .eyebrow{color:#fff}
 .choices .choice{color:var(--ink)}
+/* Script accent: the name on the home slider only. */
+.hero-overlay .eyebrow{font-family:"Playwrite FR Trad",cursive;font-size:20px;line-height:1.8;text-transform:none;letter-spacing:0}
