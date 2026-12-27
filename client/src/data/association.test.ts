@@ -18,3 +18,11 @@ test("leaders: 8 people, names and roles only, no phone numbers", () => {
 test("official association name", () => {
   assert.equal(association.name, "GREEN DRIVE TECH NETWORK ASSOCIATION");
 });
+
+test("hours and the members statement; no school name, no academy", async () => {
+  const { membersStatement } = await import("./association");
+  assert.equal(association.openingHours, "Every day, 8:30 AM to 9:00 PM");
+  assert.ok(/RTB/.test(membersStatement));
+  assert.ok(!/auto safe|academy/i.test(membersStatement));
+  assert.ok(!activities.some((a) => /training/i.test(a.title)));
+});

@@ -142,10 +142,12 @@ These replace older decisions where they differ: the navbar (see T12) and the Tr
 - [ ] Very simple, green, few buttons, readable on phones.
 
 ### T15. Content
-- [ ] Opening hours: every day, 8:30 AM to 9:00 PM.
-- [ ] Address stays "Kigali City, Rwanda".
-- [ ] Services: add Car paint and body, and AC (owner to confirm both are offered). Write descriptions in our own words.
-- [ ] No teaching academy: remove "Training" from the services, the booking form, `shared/garage.ts` and the association activities.
+- [x] Opening hours: every day, 8:30 AM to 9:00 PM (`association.openingHours`, shown on Garage and Contact). Address "Kigali City, Rwanda" replaces the address placeholder on those two pages. The pickup address for shop orders (`PICKUP_ADDRESS`) is a different thing and is still a placeholder.
+- [x] Garage services (7): BEV service, HEV service, Diagnostics, Maintenance, Car paint & body, AC, Consulting. Owner confirmed car paint and AC are offered. Descriptions are in our own words. Consulting is the only service that does not ask for a vehicle.
+- [x] No academy or school (the owner says the one near us is a government-registered school): "Training" is removed from the services, the booking form, `shared/garage.ts` and the association activities. Activity 2 is now "Technical guidance". Tests check that no service or activity says training, academy or school.
+- [x] Members statement (`client/src/data/association.ts`, one switch `MEMBERS_CERTIFIED`): true = "Our members are RTB-certified EV and hybrid technicians." Shown on the Association page and the Garage hero. The owner chose true while the repo is private and unfinished.
+- **BEFORE SHARING THE SITE LINK: the last exam is 29 Dec 2026. If certificates are not issued yet, set `MEMBERS_CERTIFIED = false`** (then it says "completing their training at an RTB-registered school"). The Vercel address is reachable by anyone who has the link. The school's name is not used anywhere.
+- Tests: server 57/57, type-check, build and line limit pass; garage page checked at 390 px.
 
 ### T16. Hero images
 - [ ] The owner sent screenshots from videos (own material). Use 4 and leave out the one in front of a training centre sign; 2 slots stay as placeholders. Original landscape files (1600 px or wider) are preferred. Get consent from people shown.

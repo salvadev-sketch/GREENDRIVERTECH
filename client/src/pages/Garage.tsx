@@ -3,6 +3,7 @@ import { api } from "../api";
 import type { BookingStatus, QueueItem } from "../../../shared/types";
 import { GARAGE_SERVICES, VEHICLE_TYPES, needsVehicle } from "../../../shared/garage";
 import { services, icon } from "./garageServices";
+import { association, membersStatement } from "../data/association";
 
 
 const statusLabel: Record<string, { text: string; cls: string }> = {
@@ -63,7 +64,7 @@ export default function Garage() {
         <div>
           <p className="eyebrow">EV &amp; hybrid garage</p>
           <h1>Repair and maintenance for electric and hybrid cars.</h1>
-          <p>Book a time for your car. We use the right parts from our shop, or order them from China for you.</p>
+          <p>Book a time for your car. We use the right parts from our shop, or order them from China for you. {membersStatement}</p>
           <a href="#book" className="btn btn-primary">Book a service</a>
         </div>
         <div className="ph">[PHOTO OF THE GARAGE]</div>
@@ -87,7 +88,7 @@ export default function Garage() {
           <h2>Book a service</h2>
           <p>Choose a service and the time that suits you. We confirm by SMS or WhatsApp. Prices are quoted after inspection.</p>
           <p style={{ lineHeight: 1.9, color: "var(--ink)", fontSize: 16 }}>
-            <b>Opening hours</b><br />[OPENING HOURS]<br /><br /><b>Location</b><br />[YOUR ADDRESS]
+            <b>Opening hours</b><br />{association.openingHours}<br /><br /><b>Location</b><br />{association.address}
           </p>
         </div>
         <form className="form-card" onSubmit={submit}>

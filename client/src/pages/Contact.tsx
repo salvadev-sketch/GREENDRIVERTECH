@@ -1,5 +1,6 @@
 import { FormEvent, useState } from "react";
 import { site } from "../siteInfo";
+import { association } from "../data/association";
 
 const icon = { width: 24, height: 24, viewBox: "0 0 24 24", fill: "none", stroke: "#0B6B4F", strokeWidth: 1.8, strokeLinecap: "round", strokeLinejoin: "round" } as const;
 
@@ -38,7 +39,7 @@ export default function Contact() {
             </a>
           </div>
           <p style={{ lineHeight: 1.9, color: "var(--ink)", fontSize: 16, marginTop: 24 }}>
-            <b>Opening hours</b><br />[OPENING HOURS]<br /><br /><b>Location</b><br />[YOUR ADDRESS]
+            <b>Opening hours</b><br />{association.openingHours}<br /><br /><b>Location</b><br />{association.address}
           </p>
         </div>
         <form className="form-card" onSubmit={submit}>

@@ -9,13 +9,20 @@ export const association = {
   vision: "[VISION: to be written by the association]",
   mission: "[MISSION: to be written by the association]",
   address: "Kigali City, Rwanda",
+  openingHours: "Every day, 8:30 AM to 9:00 PM",
 };
+
+/** Switch before sharing the site: true once every member holds the RTB certificate (last exam 29 Dec 2026). */
+export const MEMBERS_CERTIFIED = true;
+export const membersStatement = MEMBERS_CERTIFIED
+  ? "Our members are RTB-certified EV and hybrid technicians."
+  : "Our members are EV and hybrid technicians completing their training at an RTB-registered school.";
 
 export interface Activity { title: string; text: string }
 
 export const activities: Activity[] = [
   { title: "Advice", text: "We explain how HEV and BEV vehicles work, to car owners and to technicians who work on converted cars." },
-  { title: "Training", text: "We train technicians and enthusiasts in working safely and correctly on BEV and HEV vehicles." },
+  { title: "Technical guidance", text: "We guide technicians and enthusiasts on working safely and correctly on BEV and HEV vehicles." },
   { title: "Research", text: "These vehicles are new in Rwanda, so we study how they behave here and share what we learn." },
   { title: "Protecting buyers", text: "We help buyers avoid tampered cars, for example cars with boosters or a rolled-back odometer." },
   { title: "Parts sourcing", text: "We look for cheap spare-parts markets and connect people who need parts with those who hold them." },

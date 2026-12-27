@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import HeroSlider from "../components/HeroSlider";
 
 const parts = [
-  { title: "Association", text: "Advice, training and research on BEV and HEV vehicles.", to: "/association", cta: "Visit the association" },
+  { title: "Association", text: "Advice, technical guidance and research on BEV and HEV vehicles.", to: "/association", cta: "Visit the association" },
   { title: "Spare parts market", text: "Spare parts from many sellers, matched to your car.", to: "/market", cta: "Open the market" },
   { title: "Garage", text: "Book a service for your BEV or HEV and follow your Car ID.", to: "/garage", cta: "Book a service" },
 ];
