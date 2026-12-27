@@ -2,8 +2,9 @@ import { useState } from "react";
 import AdminGate from "../../components/AdminGate";
 import ShopParts from "./ShopParts";
 import SellerOrders from "./SellerOrders";
+import SellerPayout from "./SellerPayout";
 
-type Tab = "orders" | "parts";
+type Tab = "orders" | "parts" | "payout";
 
 export default function SellerDashboard() {
   const [tab, setTab] = useState<Tab>("orders");
@@ -18,9 +19,11 @@ export default function SellerDashboard() {
           <div className="tabs">
             <button className={`btn ${tab === "orders" ? "btn-primary" : "btn-light"}`} onClick={() => setTab("orders")}>Orders &amp; earnings</button>
             <button className={`btn ${tab === "parts" ? "btn-primary" : "btn-light"}`} onClick={() => setTab("parts")}>My parts</button>
+            <button className={`btn ${tab === "payout" ? "btn-primary" : "btn-light"}`} onClick={() => setTab("payout")}>Payout details</button>
           </div>
           {tab === "orders" && <SellerOrders admin={admin} />}
           {tab === "parts" && <ShopParts admin={admin} base="/seller/parts" seller />}
+          {tab === "payout" && <SellerPayout admin={admin} />}
         </main>
       )}
     </AdminGate>

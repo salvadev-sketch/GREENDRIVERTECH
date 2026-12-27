@@ -79,6 +79,7 @@ export type SellerStatus = "pending" | "approved" | "suspended";
 export interface Seller {
   _id: string; uid: string; email: string; businessName: string; phone: string;
   status: SellerStatus; /** Overrides the default commission when set */ commissionPercent?: number; createdAt?: string;
+  /** Where the company sends this seller's money */ payoutMethod?: "mtn_momo" | "airtel_money"; payoutNumber?: string;
 }
 /** What the company owes one seller for orders that are paid and handed over. */
 export interface PayoutSummary {

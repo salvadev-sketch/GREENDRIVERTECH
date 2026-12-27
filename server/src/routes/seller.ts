@@ -3,9 +3,9 @@ import { Order, Part, Seller } from "../models/index.js";
 import { checkId, validateBody } from "../middleware/validate.js";
 import { SellerRequest, SignedInRequest, sellerOnly, signedIn } from "../middleware/seller.js";
 import { partFields, removePart, toPart, updatePart } from "../services/partEdit.js";
-import { fulfilPatch, sellerApply, sellerPartCreate, sellerPartPatch } from "../schemas.js";
+import { fulfilPatch, payoutPatch, sellerApply, sellerPartCreate, sellerPartPatch } from "../schemas.js";
 import { sellerEarnings, sellerOrderView } from "../services/sellerOrders.js";
-import { shopConfig } from "../config.js";
+import { defaultCommissionPercent, shopConfig } from "../config.js";
 
 const r = Router();
 r.param("id", checkId);
@@ -14,7 +14,8 @@ r.param("id", checkId);
 r.post("/sellers/apply", signedIn, validateBody(sellerApply), async (req: SignedInRequest, res) => {
   const { uid, email } = req.user!;
   if (await Seller.exists({ uid })) return res.status(409).json({ error: "You have already applied" });
-  const s = await Seller.create({ uid, email, businessName: req.body.businessName, phone: req.body.phone, status: "pending" });
+  const { businessName, phone, payoutMethod, payoutNumber } = req.body;
+  const s = await Seller.create({ uid, email, businessName, phone, payoutMethod, payoutNumber, status: "pending" }); // the owner still has to approve
   res.status(201).json({ status: s.status });
 });
 
@@ -22,6 +23,17 @@ r.get("/sellers/me", signedIn, async (req: SignedInRequest, res) => {
   const s = await Seller.findOne({ uid: req.user!.uid });
   if (!s) return res.status(404).json({ error: "Not a seller" });
   res.json({ businessName: s.businessName, status: s.status });
+});
+
+// ---- The seller's own profile: status, commission rate that applies to them, and where their money is sent.
+r.get("/seller/me", sellerOnly, async (req: SellerRequest, res) => {
+  const s = await Seller.findById(req.seller!.id);
+  res.json({ businessName: s?.businessName, status: s?.status, phone: s?.phone, commissionPercent: s?.commissionPercent ?? defaultCommissionPercent(), payoutMethod: s?.payoutMethod, payoutNumber: s?.payoutNumber || s?.phone });
+});
+
+r.patch("/seller/payout", sellerOnly, validateBody(payoutPatch), async (req: SellerRequest, res) => {
+  await Seller.updateOne({ _id: req.seller!.id }, { payoutMethod: req.body.payoutMethod, payoutNumber: req.body.payoutNumber });
+  res.json({ ok: true });
 });
 
 // ---- A seller's own parts. Every query is limited to sellerId, so one seller can never touch another's.

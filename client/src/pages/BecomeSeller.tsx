@@ -18,7 +18,7 @@ export default function BecomeSeller() {
   const [user, setUser] = useState<User | null | "loading">("loading");
   const [mine, setMine] = useState<Mine>("loading");
   const [mode, setMode] = useState<"new" | "login">("new");
-  const [f, setF] = useState({ email: "", password: "", businessName: "", phone: "" });
+  const [f, setF] = useState({ email: "", password: "", businessName: "", phone: "", payoutMethod: "mtn_momo", payoutNumber: "" });
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const set = (k: keyof typeof f) => (e: { target: { value: string } }) => setF((p) => ({ ...p, [k]: e.target.value }));
@@ -43,7 +43,7 @@ export default function BecomeSeller() {
     e.preventDefault(); setError(""); setBusy(true);
     try {
       const token = await (user as User).getIdToken();
-      await api("/sellers/apply", { method: "POST", headers: { Authorization: `Bearer ${token}` }, body: JSON.stringify({ businessName: f.businessName, phone: f.phone }) });
+      await api("/sellers/apply", { method: "POST", headers: { Authorization: `Bearer ${token}` }, body: JSON.stringify({ businessName: f.businessName, phone: f.phone, payoutMethod: f.payoutMethod, payoutNumber: f.payoutNumber }) });
       setMine({ businessName: f.businessName, status: "pending" });
     } catch (err) { setError(err instanceof ApiError ? err.message : "Could not send your application."); }
     setBusy(false);
@@ -79,7 +79,12 @@ export default function BecomeSeller() {
         ) : (
           <form className="card-gray" onSubmit={apply}>
             <label className="field">Business or shop name<input required minLength={2} value={f.businessName} onChange={set("businessName")} /></label>
-            <label className="field">Phone (WhatsApp, MTN MoMo or Airtel Money)<input type="tel" required value={f.phone} onChange={set("phone")} /></label>
+            <label className="field">Phone (WhatsApp)<input type="tel" required value={f.phone} onChange={set("phone")} /></label>
+            <label className="field">We pay you by
+              <select value={f.payoutMethod} onChange={set("payoutMethod")}><option value="mtn_momo">MTN MoMo</option><option value="airtel_money">Airtel Money</option></select>
+            </label>
+            <label className="field">Your MoMo or Airtel Money number<input type="tel" required value={f.payoutNumber} onChange={set("payoutNumber")} /></label>
+            <p className="muted" style={{ margin: 0, fontSize: 13 }}>We send your money to this number after the customer confirms the order. The owner approves every seller before they can list parts.</p>
             <button className="btn btn-primary" type="submit" disabled={busy}>Send application</button>
             {error && <p className="msg-err" role="alert">{error}</p>}
           </form>

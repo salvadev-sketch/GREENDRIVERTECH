@@ -100,8 +100,13 @@ Do not use the name "Auto Safe Garage" anywhere.
 - Not built: sign in with phone number (needs an SMS provider), password reset link, deleting an account.
 
 ### T8. Seller dashboard updates
-- [ ] RWF, MoMo/Airtel number field, order states, earnings (gross, commission, net, paid out, waiting for customer confirmation).
-- [ ] Seller approval stays with the owner.
+- [x] Everything in the seller dashboard is RWF (sellers sell in RWF only; the server rejects decimals for shop parts).
+- [x] Payout number: the seller application asks for MTN MoMo or Airtel Money and the number; new "Payout details" tab to change them (`GET /api/seller/me`, `PATCH /api/seller/payout`). The owner's Payouts page shows this number (falls back to the seller's phone for older sellers).
+- [x] Order states for each order (Awaiting payment, Paid, Handed over, Customer confirmed, Paid out) come from T6. Earnings cards: gross sales, our commission, net earnings (these three always add up), waiting for the customer to confirm, owed (customer confirmed), waiting for handover, already paid out. The tab also shows the commission rate that applies to the seller.
+- [x] Approval stays with the owner: an application is always "pending"; only the owner's Sellers page can approve, suspend or set a commission (unchanged, and unchanged by this task).
+- [x] Tests: server 52/52 (new test: sales = commission + net, only the seller's own share counts); type-check, build and line limit pass.
+- NOT TESTED in a browser or database (no Firebase or MongoDB here): applying, saving the payout number, the new cards.
+- Not built: a warning if the number does not match the network (for example an Airtel number chosen as MTN), and an alert to the owner when a seller changes their payout number. Both would help against mistakes and fraud; ask if you want them.
 
 ### T9. Garage
 - [ ] Booking with service type (BEV, HEV, diagnostics, maintenance, consulting, training), vehicle type, make and model, issue.

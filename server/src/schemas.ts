@@ -79,7 +79,10 @@ export const sellerPartPatch = z.object({ ...partFields, price: money, imageUrl:
   .refine((p) => p.stock === undefined || p.addStock === undefined, { message: "Send either stock or addStock, not both", path: ["addStock"] });
 
 export const SELLER_STATUS = ["pending", "approved", "suspended"] as const;
-export const sellerApply = z.object({ businessName: name, phone });
+const payoutMethod = z.enum(["mtn_momo", "airtel_money"]);
+export const sellerApply = z.object({ businessName: name, phone, payoutMethod, payoutNumber: phone });
+/** A seller changes where the company sends their money. */
+export const payoutPatch = z.object({ payoutMethod, payoutNumber: phone });
 export const sellerPatch = z.object({
   status: z.enum(SELLER_STATUS).optional(), commissionPercent: z.number().min(0).max(100).nullable().optional(), businessName: name.optional(),
 }).refine(atLeastOne, NEED_ONE);

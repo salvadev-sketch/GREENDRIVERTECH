@@ -25,15 +25,16 @@ export function sellerOrderView(o: OrderDoc, sellerId: string, showCustomer = tr
 }
 
 /**
- * Where a seller's money is. `waiting`: paid by the customer, not handed over. `awaitingConfirmation`: handed over,
+ * What a seller earned on paid orders, and where the money is. `waiting`: paid by the customer, not handed over. `awaitingConfirmation`: handed over,
  * the customer has not confirmed yet (or reported a problem). `owed`: confirmed, the company still has to pay.
  */
 export function sellerEarnings(orders: OrderDoc[], sellerId: string) {
-  const t = { waiting: 0, awaitingConfirmation: 0, owed: 0, paidOut: 0, sales: 0 };
+  // sales = gross of paid orders, commission = what the company keeps, net = sales - commission (always adds up).
+  const t = { waiting: 0, awaitingConfirmation: 0, owed: 0, paidOut: 0, sales: 0, commission: 0, net: 0 };
   for (const o of orders) {
     const s = splitOf(o, sellerId);
     if (!s) continue;
-    t.sales += s.gross;
+    t.sales += s.gross; t.commission += s.commission; t.net += s.net;
     const st = splitState(o.status, s);
     if (st === "paid_out") t.paidOut += s.net;
     else if (st === "customer_confirmed") t.owed += s.net;

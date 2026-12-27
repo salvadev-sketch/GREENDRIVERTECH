@@ -11,7 +11,7 @@ interface SellerOrder {
   split?: { gross: number; commissionPercent: number; commission: number; net: number; fulfilment: Fulfilment; payout: "unpaid" | "paid"; state: SplitState };
   customer?: { name: string; phone: string; delivery: "pickup" | "delivery"; address?: string };
 }
-interface Earnings { waiting: number; awaitingConfirmation: number; owed: number; paidOut: number; sales: number }
+interface Earnings { waiting: number; awaitingConfirmation: number; owed: number; paidOut: number; sales: number; commission: number; net: number }
 
 const step: Record<Fulfilment, string> = { pending: "To prepare", ready: "Ready", handed_over: "Handed over" };
 
@@ -34,12 +34,19 @@ export default function SellerOrders({ admin }: { admin: AdminCtx }) {
   return (
     <>
       {earn && (
+        <>
+        <div className="dash-cards" style={{ marginBottom: 16 }}>
+          <div className="dash-card"><h2>{rwf(earn.sales)}</h2><p>Sales on paid orders (gross)</p></div>
+          <div className="dash-card"><h2>{rwf(earn.commission)}</h2><p>Our commission</p></div>
+          <div className="dash-card"><h2>{rwf(earn.net)}</h2><p>Your earnings (net)</p></div>
+        </div>
         <div className="dash-cards" style={{ marginBottom: 24 }}>
           <div className="dash-card"><h2>{rwf(earn.owed)}</h2><p>Waiting for our payout (customer confirmed)</p></div>
           <div className="dash-card"><h2>{rwf(earn.awaitingConfirmation)}</h2><p>Handed over, waiting for the customer to confirm</p></div>
           <div className="dash-card"><h2>{rwf(earn.waiting)}</h2><p>Paid by customers, not handed over yet</p></div>
           <div className="dash-card"><h2>{rwf(earn.paidOut)}</h2><p>Already paid to you</p></div>
         </div>
+        </>
       )}
       <div className="qwrap">
         <table className="qtable" style={{ minWidth: 860 }}>

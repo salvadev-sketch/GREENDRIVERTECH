@@ -33,7 +33,7 @@ test("earnings: each money step is kept apart, and a seller is owed only after t
     order("pending", [split("a", 7, "pending")]),
     order("paid", [split("b", 999, "handed_over")]),
   ], "a");
-  assert.deepEqual(e, { waiting: 150, awaitingConfirmation: 230, owed: 300, paidOut: 400, sales: 1087 });
+  assert.deepEqual(e, { waiting: 150, awaitingConfirmation: 230, owed: 300, paidOut: 400, sales: 1087, commission: 0, net: 1087 });
 });
 
 test("the owner can hide customer details from sellers even after payment", () => {
@@ -60,4 +60,11 @@ test("an old single-car part is shown with a fits list, and internal fields are 
   assert.equal(p.universal, false);
   assert.equal("hidden" in p, false);
   assert.equal("make" in p, false);
+});
+
+test("earnings: sales = commission + net, and only the seller's own share counts", () => {
+  const withCommission = (sellerId: string, gross: number, commission: number) => ({ ...split(sellerId, gross - commission, "pending"), gross, commission });
+  const e = sellerEarnings([order("paid", [withCommission("a", 45000, 4500)]), order("done", [withCommission("a", 18000, 1800), withCommission("b", 99999, 9999)])], "a");
+  assert.deepEqual([e.sales, e.commission, e.net], [63000, 6300, 56700]);
+  assert.equal(e.sales, e.commission + e.net);
 });
