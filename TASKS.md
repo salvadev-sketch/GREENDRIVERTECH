@@ -119,6 +119,44 @@ Do not use the name "Auto Safe Garage" anywhere.
 ### T10. Docs and deploy
 - [x] README: run locally, environment variables, placeholders list (`node scripts/check-placeholders.mjs`), who can do what, deploy steps.
 - [ ] Actually deploy to Vercel, Render and MongoDB Atlas. Needs the owner's accounts and the real values; NOT done. README "Deploy" has the steps.
+- Update (December 2026): the owner reports the client on Vercel (`green-drive-tech.vercel.app`) and the API on Render; `/health` returned `{"ok":true}` (pasted by the owner). Database, sign-in, the Vercel to Render link and the full smoke test are NOT verified.
+
+### New requests (December 2026)
+These replace older decisions where they differ: the navbar (see T12) and the Training service (see T15). Each task is not started unless ticked.
+
+### T11. Responsive fixes (phones, 360 px)
+- [ ] Market hero heading and padding are too large on phones. Header wraps to a second row. Car ID input cuts off its placeholder. Check forms and tables too.
+
+### T12. Navbar
+- [ ] Links in this order: Home, About, Contact, Shop, Garage. Sign in on the right. Hamburger menu on phones.
+
+### T13. Shop
+- [ ] Rename "Market" to "Shop" in all UI text (keep old `/market` links working).
+- [ ] Organise it like the shop in the `gigo-business-company` repo: products grouped by category, 2 cards per row on phones. Keep the green colour; the "GiGo" name must not appear.
+- [ ] Cart is visible only in the shop (assumed to include product pages and checkout). Cart contents are kept.
+
+### T14. Simple design for Shop, Garage, Seller and Owner (ON HOLD)
+- [ ] Very simple, green, few buttons, readable on phones.
+
+### T15. Content
+- [ ] Opening hours: every day, 8:30 AM to 9:00 PM.
+- [ ] Address stays "Kigali City, Rwanda".
+- [ ] Services: add Car paint and body, and AC (owner to confirm both are offered). Write descriptions in our own words.
+- [ ] No teaching academy: remove "Training" from the services, the booking form, `shared/garage.ts` and the association activities.
+
+### T16. Hero images
+- [ ] The owner sent screenshots from videos (own material). Use 4 and leave out the one in front of a training centre sign; 2 slots stay as placeholders. Original landscape files (1600 px or wider) are preferred. Get consent from people shown.
+
+### T17. Phone number required for client accounts (ON HOLD)
+- [ ] Required on "New account", validated on client and server, one account per number. Guest checkout is unchanged.
+
+### T18. Staff sign-in with Staff ID
+- [ ] Two sign-in tabs: Client (email and password) and Staff (Staff ID and password).
+- [ ] Only the owner creates staff accounts and sets the role; the owner resets passwords; staff change the password at first sign-in.
+- [ ] Access comes from the role claim, not from the tab chosen.
+
+### Open question
+- Association member phone numbers: show them publicly (with each member's consent) or only in a dashboard? Do not commit personal numbers to the repo (rule 5).
 
 ## Placeholders waiting for the owner
 MTN MoMo number or merchant code; Airtel Money number; BK account name and number; opening hours; logo and brand colours (default green); 6 hero images; vision and mission text; commission % and payout timing; the answers to the open questions in T6, T7 and T9.
