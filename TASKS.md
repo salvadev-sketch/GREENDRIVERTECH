@@ -117,8 +117,8 @@ Do not use the name "Auto Safe Garage" anywhere.
 - Still placeholders: opening hours, address, garage photo.
 
 ### T10. Docs and deploy
-- [ ] README: run locally, environment variables, placeholders list, who can do what.
-- [ ] Client on Vercel, server on Render, MongoDB Atlas. Do not deploy with placeholders on public pages.
+- [x] README: run locally, environment variables, placeholders list (`node scripts/check-placeholders.mjs`), who can do what, deploy steps.
+- [ ] Actually deploy to Vercel, Render and MongoDB Atlas. Needs the owner's accounts and the real values; NOT done. README "Deploy" has the steps.
 
 ## Placeholders waiting for the owner
 MTN MoMo number or merchant code; Airtel Money number; BK account name and number; opening hours; logo and brand colours (default green); 6 hero images; vision and mission text; commission % and payout timing; the answers to the open questions in T6, T7 and T9.
