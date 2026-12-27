@@ -5,6 +5,7 @@ import App from "./App";
 import "./styles.css";
 import "./landing.css";
 import "./association.css";
+import "./navbar.css";
 import "./responsive.css";
 import { CartProvider } from "./components/CartContext";
 

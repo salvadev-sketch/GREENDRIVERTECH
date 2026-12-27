@@ -20,20 +20,12 @@
 .choice h3{margin:0;font-size:26px}
 .choice p{margin:0;color:var(--muted);line-height:1.5}
 .choice .btn{align-self:flex-start;margin-top:8px}
-/* Navbar: phones (<768px) buttons on the right, second row; tablet and desktop (>=768px) buttons on the left next to the logo */
-.topbar{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px}
-.topbar .logo{order:1}
-.topbar .tools{order:2;margin-left:auto}
-.main-nav{order:3;width:100%;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px}
 .nav-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-weight:500;cursor:pointer}
 .nav-btn.active{background:var(--accent);border-color:var(--accent);color:#fff}
-.tools a{min-height:44px}
 @media (min-width:768px){
   .hero-slider{aspect-ratio:16/9;max-height:none}
   .hero-overlay{padding:40px 48px}
   .hero-overlay h1{font-size:52px}
-  .main-nav{order:2;width:auto;justify-content:flex-start;gap:12px}
-  .topbar .tools{order:3}
 }
 @media (prefers-reduced-motion:reduce){.hero-slide{transition:none!important}}
 @media (max-width:420px){.hero-controls{padding:12px;gap:6px}.hero-btn{width:40px;height:40px}.hero-dot{width:24px}.hero-dot.on::after{width:22px;margin-left:-11px}}

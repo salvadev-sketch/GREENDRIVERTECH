@@ -24,7 +24,7 @@ Do not use the name "Auto Safe Garage" anywhere.
 - Address: Kigali City, Rwanda. Public contact phone: +250 788 433 076 (the Chairperson).
 - Leadership shown on the public site (names and roles only): Chairperson MBARUBUKEYE Saidi; Vice Chairperson BIZIMANA Omer; Secretary AHISHAKIYE Salvator; Treasurer Moise; Advisors Claude Nsana Bakata, Niyonkuru Hadjati, Julien, Aime (social media).
 - Hero: slider of **6 images**, auto-advance every **3 seconds**.
-- Navbar: three buttons, **Market**, **Garage**, **Sign out** (Sign in when logged out). Placement: on **phones the navbar is on the right**; on **tablet and desktop it is on the left**. If it is meant as a side menu, build it as a responsive side navigation and say which reading you chose.
+- Navbar: replaced in December 2026 by T12 (Home, About, Contact, Shop, Garage, Sign in on the right, hamburger on phones). The old three-button rule no longer applies.
 
 ## Rules
 1. Never invent numbers, account details, hours, addresses or specifications. Use clearly marked placeholders and list them in the README.
@@ -131,7 +131,10 @@ These replace older decisions where they differ: the navbar (see T12) and the Tr
 - NOT done on purpose: the header still wraps to a second row on phones. The hamburger menu is T12.
 
 ### T12. Navbar
-- [ ] Links in this order: Home, About, Contact, Shop, Garage. Sign in on the right. Hamburger menu on phones.
+- [x] Links in this order: Home, About, Contact, Shop, Garage. Cart and Sign in (or My account and Sign out) on the right. Under 768 px: logo, cart and a hamburger (menu panel with the five links and Sign in; closes on a link, on Escape or on the button). Files: `components/Navbar.tsx`, `navbar.css`.
+- Readings I chose (tell me if wrong): **About** goes to `/association` (the association's About page); **Contact** goes to `/contact` (the site contact page with hours and the message form); **Shop** goes to `/market` until T13 renames it. The cart stays in the header on every page; T13 will limit it to the shop.
+- This replaces the old decision "three buttons Market, Garage, Sign in; right on phones, left on desktop" (see the line in Decisions).
+- Checked with screenshots at 360, 768 and 1280 px and the overflow check on 17 pages. Signed-in menu (My account, Sign out) not seen here (no Firebase).
 
 ### T13. Shop
 - [ ] Rename "Market" to "Shop" in all UI text (keep old `/market` links working).
