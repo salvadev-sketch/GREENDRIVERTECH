@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { heroSlides, HERO_FADE_MS, HERO_INTERVAL_MS } from "../data/hero";
-import { nextIndex, prevIndex, shouldAutoplay } from "./hero/heroTiming";
+import { nextIndex, shouldAutoplay } from "./hero/heroTiming";
 
 const useReducedMotion = () => {
   const [reduced, setReduced] = useState(() => typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches);
@@ -30,13 +30,12 @@ export default function HeroSlider({ children }: { children?: React.ReactNode })
   const [i, setI] = useState(0);
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
-  const [userPaused, setUserPaused] = useState(false);
   const [manual, setManual] = useState(false);
   const reducedMotion = useReducedMotion();
   const tabHidden = useTabHidden();
   const root = useRef<HTMLElement>(null);
 
-  const playing = shouldAutoplay({ reducedMotion, hovered, focused, tabHidden, userPaused, slides: n });
+  const playing = shouldAutoplay({ reducedMotion, hovered, focused, tabHidden, userPaused: false, slides: n });
   useEffect(() => {
     if (!playing) return;
     const t = window.setTimeout(() => setI((x) => nextIndex(x, n)), HERO_INTERVAL_MS);
@@ -74,9 +73,6 @@ export default function HeroSlider({ children }: { children?: React.ReactNode })
       </div>
       <div className="hero-overlay">{children}</div>
       <div className="hero-controls">
-        <button type="button" className="hero-btn" onClick={() => go(prevIndex(i, n))} aria-label="Previous slide">‹</button>
-        <button type="button" className="hero-btn" onClick={() => go(nextIndex(i, n))} aria-label="Next slide">›</button>
-        <button type="button" className="hero-btn" onClick={() => setUserPaused((p) => !p)} aria-label={userPaused ? "Start slideshow" : "Pause slideshow"}>{userPaused ? "▶" : "❚❚"}</button>
         <div className="hero-dots">
           {heroSlides.map((_, k) => (
             <button key={k} type="button" className={`hero-dot${k === i ? " on" : ""}`} onClick={() => go(k)} aria-label={`Go to slide ${k + 1} of ${n}`} aria-current={k === i ? "true" : undefined} />
