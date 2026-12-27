@@ -12,3 +12,12 @@ section.container:has(> .hero-slider){max-width:none;width:100%;margin:0;padding
 .hero-slider{margin-top:0;border-radius:0}
 .hero-slider + *,section:has(> .hero-slider) + .choices{border-radius:0;margin-top:0}
 .hero-overlay .eyebrow{color:#3DF07A;text-shadow:0 2px 6px rgba(0,0,0,.7)}
+/* Short footer on phones: links sit in rows, tagline hidden. */
+@media (max-width:700px){
+.site-footer{padding:20px 0 12px;font-size:14px}
+.site-footer .cols{display:block}
+.site-footer .cols>div{margin-bottom:8px}
+.site-footer .cols>div:first-child p,.site-footer .cols>div:not(:first-child)>b,.site-footer p br{display:none}
+.site-footer p{display:flex;flex-wrap:wrap;column-gap:18px;margin:0;line-height:2.2}
+.site-footer .copy{display:block;margin-top:8px;padding-top:10px;line-height:1.5}
+}
