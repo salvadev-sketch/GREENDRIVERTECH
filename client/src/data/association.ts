@@ -36,9 +36,9 @@ export const leaders: Leader[] = [
   { name: "MBARUBUKEYE Saidi", role: "Chairperson" },
   { name: "BIZIMANA Omer", role: "Vice Chairperson" },
   { name: "AHISHAKIYE Salvator", role: "Secretary" },
-  { name: "Moise", role: "Treasurer" },
-  { name: "Claude Nsana Bakata", role: "Advisor" },
+  { name: "Moise NIYOMUGABO", role: "Treasurer" },
+  { name: "NSANA BAKATA Claude", role: "Advisor" },
   { name: "Niyonkuru Hadjati", role: "Advisor" },
-  { name: "Julien", role: "Advisor" },
-  { name: "Aime", role: "Advisor, social media" },
+  { name: "IRAGUHA Julien", role: "Advisor" },
+  { name: "MUGABE Jean Aime", role: "Advisor, social media" },
 ];
