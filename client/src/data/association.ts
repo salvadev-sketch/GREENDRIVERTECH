@@ -34,7 +34,7 @@ export interface Leader { name: string; role: string }
 /** Names and roles only. Do not add phone numbers here: this list is public. */
 export const leaders: Leader[] = [
   { name: "MBARUBUKEYE Saidi", role: "Chairperson" },
-  { name: "BIZIMANA Omer", role: "Vice Chairperson" },
+  { name: "NTEZIMANA Omer", role: "Vice Chairperson" },
   { name: "AHISHAKIYE Salvator", role: "Secretary and Developer" },
   { name: "Moise NIYOMUGABO", role: "Treasurer" },
   { name: "NSANA BAKATA Claude", role: "Advisor" },

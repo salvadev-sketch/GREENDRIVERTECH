@@ -22,7 +22,7 @@ Do not use the name "Auto Safe Garage" anywhere.
 - Commission default 10%, configurable per seller. Gross, commission and net are stored at order time.
 - Sellers register a MoMo or Airtel number to be paid on.
 - Address: Kigali City, Rwanda. Public contact phone: +250 788 433 076 (the Chairperson).
-- Leadership shown on the public site (names and roles only): Chairperson MBARUBUKEYE Saidi; Vice Chairperson BIZIMANA Omer; Secretary AHISHAKIYE Salvator; Treasurer Moise; Advisors Claude Nsana Bakata, Niyonkuru Hadjati, Julien, Aime (social media).
+- Leadership shown on the public site (names and roles only): Chairperson MBARUBUKEYE Saidi; Vice Chairperson NTEZIMANA Omer; Secretary AHISHAKIYE Salvator; Treasurer Moise; Advisors Claude Nsana Bakata, Niyonkuru Hadjati, Julien, Aime (social media).
 - Hero: slider of **6 images**, auto-advance every **3 seconds**.
 - Navbar: replaced in December 2026 by T12 (Home, About, Contact, Shop, Garage, Sign in on the right, hamburger on phones). The old three-button rule no longer applies.
 
