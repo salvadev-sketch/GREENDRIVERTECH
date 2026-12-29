@@ -21,3 +21,7 @@ section.container:has(> .hero-slider){max-width:none;width:100%;margin:0;padding
 .site-footer p{display:flex;flex-wrap:wrap;column-gap:18px;margin:0;line-height:2.2}
 .site-footer .copy{display:block;margin-top:8px;padding-top:10px;line-height:1.5}
 }
+/* Group photos: show everyone, and keep the heading small so it clears faces. */
+.hero-slider{aspect-ratio:4/3;max-height:none}
+@media (max-width:700px){.hero-overlay{padding:10px 14px}.hero-overlay h1{font-size:20px}.hero-overlay .eyebrow{font-size:14px;margin:0}}
+@media (min-width:701px){.hero-slider{aspect-ratio:16/9;max-height:85vh}}
