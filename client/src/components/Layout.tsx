@@ -1,8 +1,14 @@
-import { Link, Outlet } from "react-router-dom";
+import { useLayoutEffect } from "react";
+import { Link, Outlet, useLocation, useNavigationType } from "react-router-dom";
 import Navbar from "./Navbar";
 import { site } from "../siteInfo";
 
 export default function Layout() {
+  const { key, hash } = useLocation();
+  const type = useNavigationType();
+  // A clicked link starts at the top, where the navbar is. Back/forward and #anchors keep their own position.
+  useLayoutEffect(() => { if (type !== "POP" && !hash) window.scrollTo(0, 0); }, [key, hash, type]);
+
   return (
     <>
       <Navbar />
