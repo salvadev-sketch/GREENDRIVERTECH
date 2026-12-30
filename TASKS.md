@@ -159,9 +159,20 @@ These replace older decisions where they differ: the navbar (see T12) and the Tr
 - [ ] Required on "New account", validated on client and server, one account per number. Guest checkout is unchanged.
 
 ### T18. Staff sign-in with Staff ID
-- [ ] Two sign-in tabs: Client (email and password) and Staff (Staff ID and password).
-- [ ] Only the owner creates staff accounts and sets the role; the owner resets passwords; staff change the password at first sign-in.
-- [ ] Access comes from the role claim, not from the tab chosen.
+Status: plan agreed with the owner. Not built. Wait for the owner to say "build T18".
+- [ ] Opening a dashboard asks for Staff ID (for example `GD-001`) and password, even if a customer is signed in. Staff sign-in replaces the customer sign-in in that browser.
+- [ ] Only the owner creates staff (full name, role, phone number, temporary password) and resets passwords. Staff change the password at first sign-in.
+- [ ] The first owner Staff ID is created once with a command.
+- [ ] Access comes from the role claim and is checked on the server. Sellers and customers keep email sign-in.
+- Later, after sign-in works: printed staff card with full name, role, phone number, a card number (not the Staff ID) and a QR code. The QR page shows name, role and active or not; no phone number, Staff ID or password.
+
+### T19. Part categories and vehicle filter
+Status: proposed. Not built. Wait for the owner to say "build parts".
+- [ ] Shop filter: vehicle type (BEV or HEV), make, model, year. Make, model and year already work; vehicle type is new.
+- [ ] Add-part form (shop staff and sellers): drop-downs for vehicle type, make, model and years instead of typed lines, several cars per part, keep "Fits all cars".
+- [ ] Category drop-down instead of free text, checked on the server and in CSV import. Proposed list, in shop order: Hybrid & EV battery, 12V battery, Motor & inverter, Charging, Electrical & sensors, AC & cooling, Brakes, Suspension & steering, Filters & fluids, Body & lights, Tyres & wheels, Tools & accessories, Other.
+- [ ] Old parts: unknown category shows as Other; no vehicle type shows under both BEV and HEV.
+- To confirm: the category list; whether PHEV counts as HEV (suggested) or is a third type.
 
 ### Open question
 - Association member phone numbers: show them publicly (with each member's consent) or only in a dashboard? Do not commit personal numbers to the repo (rule 5).
