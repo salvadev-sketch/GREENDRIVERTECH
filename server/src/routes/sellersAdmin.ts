@@ -1,7 +1,7 @@
 import { Router } from "express";
 import { firebaseAuth } from "../firebase.js";
 import { Order, Part, Payout, Seller } from "../models/index.js";
-import { ownerOnly, StaffRequest } from "../middleware/admin.js";
+import { ownerOnly, shopAdmin, StaffRequest } from "../middleware/admin.js";
 import { checkId, validateBody } from "../middleware/validate.js";
 import { payoutBody, sellerPatch } from "../schemas.js";
 import type { PayoutSummary, Split } from "../../../shared/types.js";
@@ -11,6 +11,9 @@ const r = Router();
 r.param("id", checkId);
 
 r.get("/admin/sellers", ownerOnly, async (_req, res) => res.json(await Seller.find().sort({ createdAt: -1 })));
+
+// Shop staff (and the owner): a read-only list. Only these fields leave the database, so no email or payout details.
+r.get("/shop/sellers", shopAdmin, async (_req, res) => res.json(await Seller.find({}, "businessName phone status").sort({ businessName: 1 })));
 
 /**
  * Owner: approve, suspend or edit a seller. Approving gives the Firebase role "seller" (a staff account is never

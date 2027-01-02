@@ -4,6 +4,7 @@ import OwnerToday from "./OwnerToday";
 import ShopOrders from "./ShopOrders";
 import ShopChina from "./ShopChina";
 import ShopParts from "./ShopParts";
+import ShopSellers from "./ShopSellers";
 import OwnerSellers from "./OwnerSellers";
 import OwnerPayouts from "./OwnerPayouts";
 import OwnerStaff from "./OwnerStaff";
@@ -28,7 +29,7 @@ export default function ShopDashboard() {
             <button className="btn btn-outline" onClick={admin.signOut}>Sign out</button>
           </div>
           <div className="tabs">
-            {(admin.role === "owner" ? [{ id: "today" as Tab, label: "Today" }, ...tabs, ...ownerTabs] : tabs).map((t) => (
+            {(admin.role === "owner" ? [{ id: "today" as Tab, label: "Today" }, ...tabs, ...ownerTabs] : [...tabs, { id: "sellers" as Tab, label: "Sellers" }]).map((t) => (
               <button key={t.id} className={`btn ${current === t.id ? "btn-primary" : "btn-light"}`} onClick={() => setTab(t.id)}>{t.label}</button>
             ))}
           </div>
@@ -37,6 +38,7 @@ export default function ShopDashboard() {
           {current === "china" && <ShopChina admin={admin} />}
           {current === "parts" && <ShopParts admin={admin} />}
           {current === "sellers" && admin.role === "owner" && <OwnerSellers admin={admin} />}
+          {current === "sellers" && admin.role !== "owner" && <ShopSellers admin={admin} />}
           {current === "payouts" && admin.role === "owner" && <OwnerPayouts admin={admin} />}
           {current === "staff" && admin.role === "owner" && <OwnerStaff admin={admin} />}
         </main>
