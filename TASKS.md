@@ -190,6 +190,11 @@ Roles and access
 - Shop staff: parts, orders, China requests, payment checks for the shop's own sales. Marketing: website and social media.
 - The shop is not owned by the association: keep the money separate.
 
+Printed staff card (not built)
+- Card: full name, role, phone number, card number (not the Staff ID) and QR code.
+- The QR page shows only name, role and active or not.
+- Proposed: only the owner prints cards, and someone with several roles gets one card listing them.
+
 Sellers
 - A seller is staff with a Staff ID, created only by the owner, with full name, phone and a unique shop name. The `/sell` application goes away.
 - Sellers collect their own money (no payouts). Sellers confirm payment for their own parts.
