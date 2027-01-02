@@ -34,7 +34,7 @@ export function parseParts(csv: string): { rows: PartRow[]; errors: CsvError[] }
     const line = i + 2; // line 1 is the header
     const parsed = partCreate.safeParse({
       name: r.name, category: r.category, partNo: r.partNo,
-      fits: r.make && r.model ? [{ make: r.make, model: r.model, years: parseYears(r.years) }] : [],
+      fits: r.make && r.model ? [{ make: r.make, model: r.model, years: parseYears(r.years), vehicleType: r.vehicleType?.toUpperCase() || undefined }] : [],
       universal: /^(yes|true|1)$/i.test(r.universal ?? ""), price: num(r.price), stock: num(r.stock), source: r.source || undefined, leadTimeWeeks: num(r.leadTimeWeeks),
       imageUrl: r.imageUrl || undefined, // optional column
     });

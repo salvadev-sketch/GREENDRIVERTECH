@@ -3,12 +3,13 @@ import { AdminCtx } from "../../components/AdminGate";
 import { api } from "../../api";
 import { uploadPartPhoto } from "../../cloudinary";
 import PartImage from "../../components/PartImage";
-import { fitLabel, formatFits, parseFits } from "../../../../shared/fit";
+import { fitLabel } from "../../../../shared/fit";
+import CarsEditor, { emptyCar, fromRows, toRows } from "../../components/CarsEditor";
+import { PART_CATEGORIES } from "../../../../shared/categories";
 import type { Part } from "../../../../shared/types";
 import { partPrice } from "../../format";
 
-const blank = { name: "", category: "", partNo: "", fitsText: "", universal: false, price: "", stock: "0", source: "shop", leadTimeWeeks: "" };
-const FITS_HELP = "One car per line: Make | Model | Years (years optional). Example: Toyota | Prius | 2010-2013, 2015";
+const blank = { name: "", category: "", partNo: "", universal: false, price: "", stock: "0", source: "shop", leadTimeWeeks: "" };
 
 /** `base` is "/parts" for shop staff (all parts) or "/seller/parts" for a marketplace seller (own parts only). */
 interface Props { admin: AdminCtx; base?: string; seller?: boolean }
@@ -17,7 +18,7 @@ function PartRow({ p, admin, base, seller, reload }: { p: Part; admin: AdminCtx;
   const [price, setPrice] = useState(String(p.price));
   const [stock, setStock] = useState(String(p.stock));
   const [editCars, setEditCars] = useState(false);
-  const [fitsText, setFitsText] = useState(formatFits(p.fits));
+  const [cars, setCars] = useState(p.fits.length ? toRows(p.fits) : [emptyCar]);
   const [universal, setUniversal] = useState(p.universal);
   const patch = async (body: object) => {
     try { await api(`${base}/${p._id}`, { method: "PATCH", headers: admin.headers, body: JSON.stringify(body) }); }
@@ -31,7 +32,7 @@ function PartRow({ p, admin, base, seller, reload }: { p: Part; admin: AdminCtx;
     if (Number.isInteger(n) && n > 0) void patch({ addStock: n });
   };
   const saveCars = () => {
-    const parsed = parseFits(fitsText);
+    const parsed = fromRows(cars, p.fits);
     if (parsed.error) return window.alert(parsed.error);
     void patch({ fits: parsed.fits, universal }).then(() => setEditCars(false));
   };
@@ -69,7 +70,7 @@ function PartRow({ p, admin, base, seller, reload }: { p: Part; admin: AdminCtx;
       <td>
         {editCars ? (
           <div className="stack" style={{ gap: 6 }}>
-            <textarea rows={3} value={fitsText} onChange={(e) => setFitsText(e.target.value)} aria-label={`Cars for ${p.name}`} title={FITS_HELP} />
+            <CarsEditor rows={cars} onChange={setCars} />
             <label className="check"><input type="checkbox" checked={universal} onChange={(e) => setUniversal(e.target.checked)} /> Fits all cars</label>
             <div className="actions"><button className="btn btn-primary btn-sm" onClick={saveCars}>Save cars</button><button className="btn btn-outline btn-sm" onClick={() => setEditCars(false)}>Cancel</button></div>
           </div>
@@ -77,7 +78,7 @@ function PartRow({ p, admin, base, seller, reload }: { p: Part; admin: AdminCtx;
           <>{fitLabel(p, 3)}<br /><button className="muted" style={{ fontSize: 12, background: "none", border: 0, textDecoration: "underline", cursor: "pointer", padding: 0 }} onClick={() => setEditCars(true)}>Edit cars</button></>
         )}
       </td>
-      <td>{p.category}</td>
+      <td><select value={p.category} aria-label={`Category of ${p.name}`} onChange={(e) => void patch({ category: e.target.value })}>{PART_CATEGORIES.map((c) => <option key={c}>{c}</option>)}</select></td>
       {!seller && <td><span className={`badge ${p.source === "china" ? "china" : "stock"}`}>{p.source === "china" ? "China" : "Shop"}</span>{p.sellerName && <><br /><span className="muted" style={{ fontSize: 12 }}>Seller: {p.sellerName}</span></>}</td>}
       <td>
         <div className="actions">
@@ -94,6 +95,7 @@ function PartRow({ p, admin, base, seller, reload }: { p: Part; admin: AdminCtx;
 export default function ShopParts({ admin, base = "/parts", seller = false }: Props) {
   const [parts, setParts] = useState<Part[]>([]);
   const [f, setF] = useState(blank);
+  const [cars, setCars] = useState([emptyCar]);
   const [photo, setPhoto] = useState("");
   const [uploading, setUploading] = useState(false);
   const [photoErr, setPhotoErr] = useState("");
@@ -117,11 +119,11 @@ export default function ShopParts({ admin, base = "/parts", seller = false }: Pr
   const [formErr, setFormErr] = useState("");
   const add = async (e: FormEvent) => {
     e.preventDefault();
-    const { fits, error } = parseFits(f.fitsText);
+    const { fits, error } = fromRows(cars);
     if (error) return setFormErr(error);
     if (!f.universal && fits.length === 0) return setFormErr("Add at least one car, or tick 'Fits all cars'.");
     setFormErr("");
-    const { fitsText: _t, source, leadTimeWeeks, ...rest } = f;
+    const { source, leadTimeWeeks, ...rest } = f;
     try {
       await api(base, {
         method: "POST", headers: admin.headers,
@@ -132,6 +134,7 @@ export default function ShopParts({ admin, base = "/parts", seller = false }: Pr
       });
     } catch (err) { return setFormErr(err instanceof Error ? err.message : "Could not add the part."); }
     setF(blank);
+    setCars([emptyCar]);
     setPhoto("");
     load();
   };
@@ -142,13 +145,15 @@ export default function ShopParts({ admin, base = "/parts", seller = false }: Pr
         <h2>Add a part</h2>
         <div className="fields3">
           <label className="field">Name<input required value={f.name} onChange={set("name")} /></label>
-          <label className="field">Category<input required value={f.category} onChange={set("category")} /></label>
+          <label className="field">Category
+            <select required value={f.category} onChange={set("category")}>
+              <option value="">Select a category</option>{PART_CATEGORIES.map((c) => <option key={c}>{c}</option>)}
+            </select>
+          </label>
           <label className="field">Part number<input required value={f.partNo} onChange={set("partNo")} /></label>
         </div>
-        <label className="field">Cars this part fits
-          <textarea rows={3} value={f.fitsText} onChange={set("fitsText")} placeholder={"Toyota | Prius | 2010-2013\nToyota | Aqua | 2012-2016"} />
-          <span className="muted" style={{ fontSize: 13 }}>{FITS_HELP}</span>
-        </label>
+        <b>Cars this part fits</b>
+        <CarsEditor rows={cars} onChange={setCars} />
         <label className="check"><input type="checkbox" checked={f.universal} onChange={(e) => setF((p) => ({ ...p, universal: e.target.checked }))} /> Fits all cars (oil, bulbs, tools...)</label>
         <div className="fields3">
           <label className="field">Price ({f.source === "china" ? "USD" : "RWF"})<input required type="number" min="0" step={f.source === "china" ? "0.01" : "1"} value={f.price} onChange={set("price")} /></label>

@@ -1,18 +1,20 @@
 import type { Fit, Part } from "./types.js";
 
 /** The car a customer is shopping for. Empty strings mean "not chosen yet". */
-export interface CarChoice { make: string; model: string; year: string }
+export interface CarChoice { make: string; model: string; year: string; vehicleType?: string }
 
 /** A part as stored before `fits` existed: one make, one model, one list of years. */
 interface LegacyPart { make?: string; model?: string; years?: number[] }
 
 /** Does this part fit the chosen car? Universal parts fit every car; a fit with no years means all years. */
 export function fitsCar(part: Pick<Part, "fits" | "universal">, car: CarChoice): boolean {
-  if (!car.make) return true;
+  if (!car.make && !car.vehicleType) return true;
   if (part.universal) return true;
   const year = Number(car.year);
   return (part.fits ?? []).some((f) =>
-    f.make === car.make && (!car.model || f.model === car.model) &&
+    // A fit saved without a vehicle type shows under both BEV and HEV.
+    (!car.vehicleType || !f.vehicleType || f.vehicleType === car.vehicleType) &&
+    (!car.make || f.make === car.make) && (!car.model || f.model === car.model) &&
     (!car.year || f.years.length === 0 || f.years.includes(year)));
 }
 
@@ -99,9 +101,9 @@ export function cleanFits(input: unknown): Fit[] {
   if (!Array.isArray(input)) return [];
   return input.flatMap((f): Fit[] => {
     if (!f || typeof f !== "object") return [];
-    const { make, model, years } = f as Record<string, unknown>;
+    const { make, model, years, vehicleType } = f as Record<string, unknown>;
     if (typeof make !== "string" || typeof model !== "string" || !make.trim() || !model.trim()) return [];
     const ys = Array.isArray(years) ? years.map(Number).filter((y) => Number.isInteger(y) && y > 1900 && y < 2100) : [];
-    return [{ make: make.trim(), model: model.trim(), years: [...new Set(ys)].sort((a, b) => a - b) }];
+    return [{ ...(vehicleType === "BEV" || vehicleType === "HEV" ? { vehicleType } : {}), make: make.trim(), model: model.trim(), years: [...new Set(ys)].sort((a, b) => a - b) }];
   });
 }

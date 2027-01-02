@@ -5,7 +5,7 @@ export type { PaymentMethod } from "./payments.js";
 import type { PaymentMethod } from "./payments.js";
 
 /** One car a part fits. An empty `years` list means every year of that model. */
-export interface Fit { make: string; model: string; years: number[] }
+export interface Fit { vehicleType?: "BEV" | "HEV"; make: string; model: string; years: number[] }
 export interface Part {
   _id: string; name: string; category: string; partNo: string;
   /** Cars this part fits (several allowed) */ fits: Fit[];

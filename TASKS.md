@@ -167,12 +167,11 @@ Status: sign-in built on branch `feat/t18-staff-id` (January 2027). Tested with 
 - Later, after sign-in works: printed staff card with full name, role, phone number, a card number (not the Staff ID) and a QR code. The QR page shows name, role and active or not; no phone number, Staff ID or password.
 
 ### T19. Part categories and vehicle filter
-Status: proposed. Not built. Wait for the owner to say "build parts".
-- [ ] Shop filter: vehicle type (BEV or HEV), make, model, year. Make, model and year already work; vehicle type is new.
-- [ ] Add-part form (shop staff and sellers): drop-downs for vehicle type, make, model and years instead of typed lines, several cars per part, keep "Fits all cars".
-- [ ] Category drop-down instead of free text, checked on the server and in CSV import. Proposed list, in shop order: Hybrid & EV battery, 12V battery, Motor & inverter, Charging, Electrical & sensors, AC & cooling, Brakes, Suspension & steering, Filters & fluids, Body & lights, Tyres & wheels, Tools & accessories, Other.
-- [ ] Old parts: unknown category shows as Other; no vehicle type shows under both BEV and HEV.
-- To confirm: the category list; whether PHEV counts as HEV (suggested) or is a third type.
+Status: built on branch `t19-parts`; not merged or deployed, not tested in a browser. PHEV counts as HEV.
+- [x] Shop filter: vehicle type (BEV or HEV), make, model, year. Make, model and year already work; vehicle type is new.
+- [x] Add-part form (shop staff and sellers): drop-downs for vehicle type, make, model and years instead of typed lines, several cars per part, keep "Fits all cars".
+- [x] Category drop-down instead of free text, checked on the server and in CSV import. Proposed list, in shop order: Hybrid & EV battery, 12V battery, Motor & inverter, Charging, Electrical & sensors, AC & cooling, Brakes, Suspension & steering, Filters & fluids, Body & lights, Tyres & wheels, Tools & accessories, Other.
+- [x] Old parts: unknown category shows as Other; no vehicle type shows under both BEV and HEV.
 
 ### Open question
 - Association member phone numbers: show them publicly (with each member's consent) or only in a dashboard? Do not commit personal numbers to the repo (rule 5).

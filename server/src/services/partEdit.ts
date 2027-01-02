@@ -3,6 +3,8 @@ import { toFits } from "../../../shared/fit.js";
 import type { Part as PartDto } from "../../../shared/types.js";
 import { dropImage } from "./partImages.js";
 
+import { findCategory } from "../../../shared/categories.js";
+
 type Body = Record<string, unknown>;
 
 /** The fields a part form may set. */
@@ -16,7 +18,7 @@ export function toPart(doc: { toObject(): Record<string, unknown> }): PartDto {
   const { make, model, years, hidden: _h, __v: _v, createdAt: _c, updatedAt: _u, ...rest } = doc.toObject() as Record<string, unknown> & {
     make?: string; model?: string; years?: number[]; hidden?: boolean; __v?: number; createdAt?: Date; updatedAt?: Date; fits?: PartDto["fits"];
   };
-  return { ...rest, _id: String(rest._id), universal: !!rest.universal, fits: toFits({ fits: rest.fits as PartDto["fits"], make, model, years }) } as unknown as PartDto;
+  return { ...rest, _id: String(rest._id), universal: !!rest.universal, category: findCategory(String(rest.category ?? "")) ?? "Other", fits: toFits({ fits: rest.fits as PartDto["fits"], make, model, years }) } as unknown as PartDto;
 }
 
 /** Builds the Mongo update for an edit: normal fields, a photo removal, and `addStock` as an increment. */

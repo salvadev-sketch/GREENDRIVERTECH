@@ -4,6 +4,8 @@ import { api } from "../api";
 import { useCart } from "../components/CartContext";
 import PartImage from "../components/PartImage";
 import { catalogue, fitLabel, fitsCar } from "../../../shared/fit";
+import { PART_CATEGORIES } from "../../../shared/categories";
+import { VEHICLE_TYPES } from "../../../shared/garage";
 import type { Part } from "../../../shared/types";
 import { partPrice } from "../format";
 
@@ -35,6 +37,7 @@ function PartCard({ part }: { part: Part }) {
 export default function Shop() {
   const [parts, setParts] = useState<Part[]>([]);
   const [loading, setLoading] = useState(true);
+  const [vehicleType, setVehicleType] = useState("");
   const [make, setMake] = useState("");
   const [model, setModel] = useState("");
   const [year, setYear] = useState("");
@@ -46,24 +49,24 @@ export default function Shop() {
   }, []);
 
   // The car lists come from the cars our parts fit (universal parts have none and fit every car).
-  const cars = useMemo(() => catalogue(parts), [parts]);
+  const cars = useMemo(() => catalogue(parts.map((p) => ({ fits: p.fits.filter((f) => !vehicleType || !f.vehicleType || f.vehicleType === vehicleType) }))), [parts, vehicleType]);
   const makes = useMemo(() => [...new Set(cars.map((c) => c.make))].sort(), [cars]);
   const models = useMemo(() => [...new Set(cars.filter((c) => !make || c.make === make).map((c) => c.model))].sort(), [cars, make]);
   const years = useMemo(() => [...new Set(cars.filter((c) => (!make || c.make === make) && (!model || c.model === model)).flatMap((c) => c.years))].sort((a, b) => b - a), [cars, make, model]);
-  const categories = useMemo(() => [...new Set(parts.map((p) => p.category))].sort(), [parts]);
+  const categories = useMemo(() => PART_CATEGORIES.filter((c) => parts.some((p) => p.category === c)), [parts]);
 
   const visible = useMemo(() => {
     const list = parts.filter((p) =>
-      fitsCar(p, { make, model, year }) && (!cats.length || cats.includes(p.category)));
+      fitsCar(p, { vehicleType, make, model, year }) && (!cats.length || cats.includes(p.category)));
     if (sort === "asc") return [...list].sort((a, b) => a.price - b.price);
     if (sort === "desc") return [...list].sort((a, b) => b.price - a.price);
     return list;
-  }, [parts, make, model, year, cats, sort]);
+  }, [parts, vehicleType, make, model, year, cats, sort]);
 
   const toggleCat = (c: string) => setCats((prev) => (prev.includes(c) ? prev.filter((x) => x !== c) : [...prev, c]));
   const shop = visible.filter((p) => p.source === "shop");
   const china = visible.filter((p) => p.source === "china");
-  const vehicle = [make, model, year].filter(Boolean).join(" · ");
+  const vehicle = [vehicleType, make, model, year].filter(Boolean).join(" · ");
 
   const group = (list: Part[]) =>
     list.length ? categories.map((c) => {
@@ -101,6 +104,11 @@ export default function Shop() {
       <div className="shop-layout">
         <aside className="filters">
           <h2>Filters</h2>
+          <label className="field">Vehicle type
+            <select value={vehicleType} onChange={(e) => { setVehicleType(e.target.value); setMake(""); setModel(""); setYear(""); }}>
+              <option value="">All types</option>{VEHICLE_TYPES.map((t) => <option key={t}>{t}</option>)}
+            </select>
+          </label>
           <label className="field">Make
             <select value={make} onChange={(e) => { setMake(e.target.value); setModel(""); setYear(""); }}>
               <option value="">All makes</option>{makes.map((m) => <option key={m}>{m}</option>)}

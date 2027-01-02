@@ -1,3 +1,4 @@
+import { PART_CATEGORIES, findCategory } from "../../shared/categories.js";
 import { GARAGE_SERVICES, VEHICLE_TYPES } from "../../shared/garage.js";
 import { PAYMENT_METHODS } from "../../shared/payments.js";
 import { MIN_STAFF_PASSWORD, STAFF_ROLES } from "../../shared/staff.js";
@@ -52,11 +53,11 @@ export const chinaPatch = z.object({ quote: usd.optional(), deposit: usd.optiona
 
 const partImage = z.string().max(500).refine(isOurImage, "Photo must be uploaded to our Cloudinary account");
 const fit = z.object({
-  make: z.string().trim().min(1).max(50), model: z.string().trim().min(1).max(50),
+  make: z.string().trim().min(1).max(50), model: z.string().trim().min(1).max(50), vehicleType: z.enum(VEHICLE_TYPES).optional(),
   years: z.array(z.number().int().min(1950).max(2100)).max(60),
 });
 const partFields = {
-  name: z.string().trim().min(1).max(100), category: z.string().trim().min(1).max(50), partNo: z.string().trim().min(1).max(50),
+  name: z.string().trim().min(1).max(100), category: z.preprocess((v) => (typeof v === "string" ? findCategory(v) ?? v : v), z.enum(PART_CATEGORIES)), partNo: z.string().trim().min(1).max(50),
   fits: z.array(fit).max(40), universal: z.boolean(),
   price: z.union([money, usd]), // shop parts: whole RWF (checked below); China parts: USD with cents
   stock: z.number().int().min(0).max(100_000),

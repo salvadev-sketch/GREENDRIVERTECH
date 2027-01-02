@@ -79,3 +79,10 @@ test("request bodies are cleaned", () => {
     [{ make: "Toyota", model: "Prius", years: [2011] }]);
   assert.deepEqual(cleanFits("nope"), []);
 });
+
+test("vehicle type filters, and a fit without a type shows under both", () => {
+  const p = part({ fits: [{ ...prius, vehicleType: "HEV" }] });
+  assert.equal(fitsCar(p, { ...car(), vehicleType: "BEV" }), false);
+  assert.equal(fitsCar(p, { ...car("Toyota", "Prius"), vehicleType: "HEV" }), true);
+  assert.equal(fitsCar(part({ fits: [prius] }), { ...car(), vehicleType: "BEV" }), true);
+});
