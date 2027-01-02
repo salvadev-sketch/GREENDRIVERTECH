@@ -67,7 +67,7 @@ export default function MarketHome() {
 
       <section className="container section">
         <SectionTitle>Featured products</SectionTitle>
-        <div className="grid3">
+        <div className="grid3 feat-grid">
           {featured.map((f) => (
             <div className="feature" key={f.title}>
               <span className="muted" style={{ fontSize: 14 }}>[PHOTO]</span>
