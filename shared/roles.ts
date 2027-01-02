@@ -10,3 +10,7 @@ export const DASHBOARD_ROLES = {
 } as const satisfies Record<string, readonly StaffRole[]>;
 
 export const isStaffRole = (v: unknown): v is StaffRole => ROLES.includes(v as StaffRole);
+
+/** Where "My dashboard" goes for each role; no role means no dashboard link. */
+export const dashboardFor = (role?: string) =>
+  role === "owner" || role === "shop_staff" ? "/dashboard/shop" : role === "garage_staff" ? "/dashboard/garage" : role === "seller" ? "/dashboard/seller" : undefined;

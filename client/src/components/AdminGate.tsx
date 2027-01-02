@@ -2,6 +2,7 @@ import { FormEvent, ReactNode, useEffect, useMemo, useState } from "react";
 import { onIdTokenChanged, signInWithEmailAndPassword, signOut as fbSignOut } from "firebase/auth";
 import { Link } from "react-router-dom";
 import { auth } from "../firebase";
+import TableCards from "./TableCards";
 import StaffLogin from "./StaffLogin";
 import ChangePassword from "./ChangePassword";
 import { DASHBOARD_ROLES, isStaffRole, StaffRole } from "../../../shared/roles";
@@ -43,7 +44,7 @@ export default function AdminGate({ role, title, children }: { role: Dashboard; 
     catch { setError("Wrong email or password."); }
   };
 
-  if (admin) return <>{children(admin)}</>;
+  if (admin) return <TableCards>{children(admin)}</TableCards>;
   if (session === "loading") return <main className="container"><p className="empty" style={{ marginTop: 32 }}>Loading...</p></main>;
   if (session === "change") return <ChangePassword />;
   if (role !== "seller" && (session === "none" || session === "customer")) return <StaffLogin title={title} replaces={session === "customer"} />;

@@ -1,3 +1,4 @@
+import { onLoadError } from "../../loadError";
 import { useCallback, useEffect, useState } from "react";
 import AdminGate, { AdminCtx } from "../../components/AdminGate";
 import { api } from "../../api";
@@ -19,10 +20,10 @@ const isActive = (b: Booking) => b.status !== "done" && b.status !== "cancelled"
 
 function Bookings({ admin }: { admin: AdminCtx }) {
   const [bookings, setBookings] = useState<Booking[]>([]);
-  const [tab, setTab] = useState<"active" | "closed">("active");
+  const [tab, setTab] = useState<"waiting" | "repair" | "closed">("waiting");
 
   const load = useCallback(() => {
-    api<Booking[]>("/bookings", { headers: admin.headers }).then(setBookings).catch(() => admin.signOut());
+    api<Booking[]>("/bookings", { headers: admin.headers }).then(setBookings).catch((e) => onLoadError(e, admin.signOut));
   }, [admin]);
   useEffect(() => { load(); }, [load]);
 
@@ -34,7 +35,7 @@ function Bookings({ admin }: { admin: AdminCtx }) {
   };
 
   // Waiting list: oldest booking first, so the top car is next. Closed list: newest first.
-  const list = tab === "active" ? bookings.filter(isActive).reverse() : bookings.filter((b) => !isActive(b));
+  const list = tab === "closed" ? bookings.filter((b) => !isActive(b)) : bookings.filter((b) => isActive(b) && (b.status === "in_progress") === (tab === "repair")).reverse();
 
   return (
     <main className="container" style={{ paddingBottom: 96 }}>
@@ -43,17 +44,18 @@ function Bookings({ admin }: { admin: AdminCtx }) {
         <button className="btn btn-outline" onClick={admin.signOut}>Sign out</button>
       </div>
       <div className="tabs">
-        <button className={`btn ${tab === "active" ? "btn-primary" : "btn-light"}`} onClick={() => setTab("active")}>In the garage</button>
-        <button className={`btn ${tab === "closed" ? "btn-primary" : "btn-light"}`} onClick={() => setTab("closed")}>Closed</button>
+        {([["waiting", "Waiting"], ["repair", "In repair"], ["closed", "Closed"]] as const).map(([id, text]) => (
+          <button key={id} className={`btn ${tab === id ? "btn-primary" : "btn-light"}`} onClick={() => setTab(id)}>{text}</button>
+        ))}
       </div>
       <div className="qwrap">
         <table className="qtable" style={{ minWidth: 820 }}>
-          <thead><tr>{tab === "active" && <th>#</th>}<th>Car ID</th><th>Customer</th><th>Car</th><th>Service &amp; issue</th><th>Date &amp; time</th><th>Status</th><th>Action</th></tr></thead>
+          <thead><tr>{tab !== "closed" && <th>#</th>}<th>Car ID</th><th>Customer</th><th>Car</th><th>Service &amp; issue</th><th>Date &amp; time</th><th>Status</th><th>Action</th></tr></thead>
           <tbody>
             {list.length === 0 && <tr><td colSpan={8} className="empty">No bookings here.</td></tr>}
             {list.map((b, i) => (
               <tr key={b._id}>
-                {tab === "active" && <td>{i + 1}</td>}
+                {tab !== "closed" && <td>{i + 1}</td>}
                 <td><b>{b.carId}</b></td>
                 <td>{b.customerName}<br /><span className="muted">{b.phone}</span></td>
                 <td>{b.vehicleType && <b>{b.vehicleType} </b>}{[b.make, b.model, b.year].filter(Boolean).join(" ")}</td>

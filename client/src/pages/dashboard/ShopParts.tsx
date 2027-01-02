@@ -43,7 +43,7 @@ function PartRow({ p, admin, base, seller, reload }: { p: Part; admin: AdminCtx;
     e.target.value = "";
     if (!file) return;
     setBusy(true);
-    try { await setPhoto(await uploadPartPhoto(file, admin.headers)); }
+    try { await setPhoto(await uploadPartPhoto(file, admin.headers, admin.role === "seller")); }
     catch (err) { window.alert(err instanceof Error ? err.message : "Could not upload the photo."); }
     setBusy(false);
   };
@@ -111,7 +111,7 @@ export default function ShopParts({ admin, base = "/parts", seller = false }: Pr
     e.target.value = "";
     if (!file) return;
     setUploading(true); setPhotoErr("");
-    try { setPhoto(await uploadPartPhoto(file, admin.headers)); }
+    try { setPhoto(await uploadPartPhoto(file, admin.headers, admin.role === "seller")); }
     catch (err) { setPhotoErr(err instanceof Error ? err.message : "Could not upload the photo."); }
     setUploading(false);
   };

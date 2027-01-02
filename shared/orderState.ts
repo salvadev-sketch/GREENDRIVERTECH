@@ -61,3 +61,7 @@ export function customerStage(status: OrderStatus, f: { canConfirm?: boolean; pr
   if (f.canConfirm || f.problemReported) return 2;
   return isPaid(status) ? 1 : 0;
 }
+
+/** The only status changes staff may make. Done and cancelled orders are final. */
+const ORDER_STEPS: Record<string, string[]> = { pending: ["paid", "cancelled"], paid: ["done", "cancelled"] };
+export const canMoveOrder = (from: string, to: string) => ORDER_STEPS[from]?.includes(to) ?? false;

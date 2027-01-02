@@ -25,9 +25,13 @@ r.patch("/admin/sellers/:id", ownerOnly, validateBody(sellerPatch), async (req, 
     const auth = firebaseAuth();
     const user = await auth.getUser(s.uid ?? "");
     const role = user.customClaims?.role;
-    if (role && role !== "seller") return res.status(409).json({ error: "This account already has a staff role" });
-    await auth.setCustomUserClaims(user.uid, { ...user.customClaims, role: status === "approved" ? "seller" : null });
-    await auth.revokeRefreshTokens(user.uid);
+    const isStaff = !!role && role !== "seller";
+    // A staff account is never given or stripped of a role here, but its shop can still be suspended.
+    if (isStaff && status === "approved") return res.status(409).json({ error: "This account already has a staff role" });
+    if (!isStaff) {
+      await auth.setCustomUserClaims(user.uid, { ...user.customClaims, role: status === "approved" ? "seller" : null });
+      await auth.revokeRefreshTokens(user.uid);
+    }
     s.status = status;
     await Part.updateMany({ sellerId: String(s._id) }, { hidden: status !== "approved" });
   }

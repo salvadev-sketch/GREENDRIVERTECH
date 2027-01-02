@@ -1,3 +1,4 @@
+import { canMoveOrder } from "../../../shared/orderState.js";
 import { Router } from "express";
 import { Order, Part, nextOrderNo } from "../models/index.js";
 import { shopAdmin, StaffRequest } from "../middleware/admin.js";
@@ -78,6 +79,7 @@ r.patch("/orders/:id", shopAdmin, validateBody(orderPatch), async (req: StaffReq
   const o = await Order.findById(req.params.id);
   if (!o) return res.status(404).json({ error: "Order not found" });
   if (o.status === "cancelled") return res.status(409).json({ error: "Order is cancelled" });
+  if (!canMoveOrder(o.status ?? "", status)) return res.status(409).json({ error: `A ${o.status} order cannot be changed to ${status}` });
   if (status === "cancelled" && o.splits.some((x) => x.payout === "paid")) return res.status(409).json({ error: "A seller was already paid for this order, so it cannot be cancelled here" });
 
   if (status === "paid" && o.paymentProof) {
@@ -86,9 +88,9 @@ r.patch("/orders/:id", shopAdmin, validateBody(orderPatch), async (req: StaffReq
   }
 
   const update = status === "paid" ? { status, paidAt: new Date(), confirmedBy: req.staff?.email }
-    : status === "pending" ? { status, $unset: { paidAt: 1, confirmedBy: 1 } } : { status };
-  const before = await Order.findOneAndUpdate({ _id: o._id, status: { $ne: "cancelled" } }, update, { new: false });
-  if (!before) return res.status(409).json({ error: "Order is cancelled" });
+    : { status };
+  const before = await Order.findOneAndUpdate({ _id: o._id, status: o.status }, update, { new: false });
+  if (!before) return res.status(409).json({ error: "The order just changed. Refresh and try again." });
   if (before.status !== status && (status === "paid" || status === "cancelled")) void notify(status === "paid" ? "order_paid" : "order_cancelled", o.phone, { orderNo: o.orderNo ?? "" });
   if (status === "cancelled") {
     await releaseStock(before.items.map((i) => ({ partId: i.partId ?? "", qty: i.qty ?? 0, source: (i.source ?? "shop") as "shop" | "china" })));

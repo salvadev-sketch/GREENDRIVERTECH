@@ -1,3 +1,4 @@
+import { onLoadError } from "../../loadError";
 import { useCallback, useEffect, useState } from "react";
 import { AdminCtx } from "../../components/AdminGate";
 import { api } from "../../api";
@@ -37,7 +38,7 @@ function Row({ r, admin, reload }: { r: ChinaRequest; admin: AdminCtx; reload: (
 export default function ShopChina({ admin }: { admin: AdminCtx }) {
   const [rows, setRows] = useState<ChinaRequest[]>([]);
   const load = useCallback(() => {
-    api<ChinaRequest[]>("/china-requests", { headers: admin.headers }).then(setRows).catch(() => admin.signOut());
+    api<ChinaRequest[]>("/china-requests", { headers: admin.headers }).then(setRows).catch((e) => onLoadError(e, admin.signOut));
   }, [admin]);
   useEffect(() => { load(); }, [load]);
 

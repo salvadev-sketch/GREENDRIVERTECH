@@ -43,3 +43,11 @@ export async function destroyImage(url: string): Promise<void> {
     console.error("Cloudinary delete failed:", e instanceof Error ? e.message : e);
   }
 }
+
+/** A short-lived signature so the browser can upload one part photo, or null when uploads are not set up. */
+export function signPartUpload() {
+  const c = cloudinaryConfig();
+  if (!c) return null;
+  const params = { allowed_formats: ALLOWED_FORMATS, folder: UPLOAD_FOLDER, timestamp: Math.floor(Date.now() / 1000) };
+  return { cloudName: c.cloudName, apiKey: c.apiKey, ...params, signature: sign(params, c.apiSecret) };
+}

@@ -1,3 +1,4 @@
+import { onLoadError } from "../../loadError";
 import { FormEvent, useEffect, useState } from "react";
 import { AdminCtx } from "../../components/AdminGate";
 import { api, ApiError } from "../../api";
@@ -12,7 +13,7 @@ export default function SellerPayout({ admin }: { admin: AdminCtx }) {
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
 
   useEffect(() => {
-    api<Me>("/seller/me", { headers: admin.headers }).then((m) => { setMe(m); setF({ payoutMethod: m.payoutMethod ?? "mtn_momo", payoutNumber: m.payoutNumber ?? "" }); }).catch(() => admin.signOut());
+    api<Me>("/seller/me", { headers: admin.headers }).then((m) => { setMe(m); setF({ payoutMethod: m.payoutMethod ?? "mtn_momo", payoutNumber: m.payoutNumber ?? "" }); }).catch((e) => onLoadError(e, admin.signOut));
   }, [admin]);
 
   const save = async (e: FormEvent) => {
