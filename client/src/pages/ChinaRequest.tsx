@@ -2,10 +2,9 @@ import { FormEvent, useState } from "react";
 import { api } from "../api";
 import TrackRequest from "../components/TrackRequest";
 import { site } from "../siteInfo";
-import { CAR_MAKES } from "../../../shared/makes";
+import MakeSelect from "../components/MakeSelect";
 
 const KEY = "gd-china-request";
-const makes = [...CAR_MAKES, "Other"];
 const blank = { partNo: "", make: "", model: "", year: "", notes: "", phone: "" };
 
 export default function ChinaRequest() {
@@ -46,7 +45,7 @@ export default function ChinaRequest() {
           <label className="field">Part number (if you have it)<input value={f.partNo} onChange={set("partNo")} /></label>
           <div className="fields3">
             <label className="field">Make
-              <select value={f.make} onChange={set("make")}><option value="">Select</option>{makes.map((m) => <option key={m}>{m}</option>)}</select>
+              <MakeSelect value={f.make} onChange={(make) => setF((p) => ({ ...p, make }))} />
             </label>
             <label className="field">Model<input value={f.model} onChange={set("model")} placeholder="e.g. Prius" /></label>
             <label className="field">Year<input type="number" min="1990" max="2100" value={f.year} onChange={set("year")} /></label>

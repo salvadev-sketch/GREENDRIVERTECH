@@ -1,10 +1,9 @@
 import { VEHICLE_TYPES } from "../../../shared/garage";
 import type { Fit } from "../../../shared/types";
-import { CAR_MAKES } from "../../../shared/makes";
+import MakeSelect from "./MakeSelect";
 
 export interface CarRow { vehicleType: string; make: string; model: string; from: string; to: string }
 export const emptyCar: CarRow = { vehicleType: "", make: "", model: "", from: "", to: "" };
-const MAKES = CAR_MAKES;
 const YEARS = Array.from({ length: new Date().getFullYear() - 1989 }, (_, i) => String(new Date().getFullYear() + 1 - i));
 
 export const toRows = (fits: Fit[]): CarRow[] =>
@@ -40,7 +39,7 @@ export default function CarsEditor({ rows, onChange }: { rows: CarRow[]; onChang
       {rows.map((r, i) => (
         <div key={i} className="fields3">
           {select(i, "vehicleType", "Vehicle type", VEHICLE_TYPES, "Select")}
-          {select(i, "make", "Make", MAKES, "Select")}
+          <label className="field">Make<MakeSelect value={r.make} onChange={(v) => set(i, "make", v)} /></label>
           <label className="field">Model<input value={r.model} placeholder="e.g. Prius" maxLength={50} onChange={(e) => set(i, "model", e.target.value)} /></label>
           {select(i, "from", "From year", YEARS, "All years")}
           {select(i, "to", "To year", YEARS, "Same")}

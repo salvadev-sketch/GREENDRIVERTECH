@@ -4,7 +4,7 @@ import type { BookingStatus, QueueItem } from "../../../shared/types";
 import { GARAGE_SERVICES, VEHICLE_TYPES, needsVehicle } from "../../../shared/garage";
 import { services, icon } from "./garageServices";
 import { association, membersStatement } from "../data/association";
-import { CAR_MAKES } from "../../../shared/makes";
+import MakeSelect from "../components/MakeSelect";
 
 
 const statusLabel: Record<string, { text: string; cls: string }> = {
@@ -15,7 +15,6 @@ const statusLabel: Record<string, { text: string; cls: string }> = {
 const labelFor = (s: BookingStatus) => statusLabel[s] ?? { text: s === "done" ? "Done" : "Cancelled", cls: "wait" };
 const ID_KEY = "gd-car-id";
 
-const makes = [...CAR_MAKES, "Other"];
 const thisYear = new Date().getFullYear();
 const years = Array.from({ length: thisYear - 1999 }, (_, i) => thisYear - i);
 
@@ -106,7 +105,7 @@ export default function Garage() {
             </label>
             <div className="fields3">
               <label className="field">Make
-                <select value={form.make} onChange={set("make")}><option value="">Select</option>{makes.map((m) => <option key={m}>{m}</option>)}</select>
+                <MakeSelect value={form.make} onChange={(make) => setForm((prev) => ({ ...prev, make }))} />
               </label>
               <label className="field">Model<input value={form.model} onChange={set("model")} placeholder="e.g. Prius" /></label>
               <label className="field">Year
