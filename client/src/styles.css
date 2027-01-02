@@ -38,7 +38,7 @@ a{color:inherit;text-decoration:none}
 .product small,.muted{color:var(--muted)}
 .product .foot{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .more{text-align:center;margin-top:40px}
-.feature{background:var(--surface);border-radius:20px;padding:32px;min-height:380px;display:flex;flex-direction:column;justify-content:flex-end;gap:10px}
+.feature{background:var(--surface);border-radius:20px;padding:32px;display:flex;flex-direction:column;gap:10px}
 .feature h3{margin:0;font-size:26px}
 .feature p{margin:0;color:var(--muted);line-height:1.5}
 .feature .btn{align-self:flex-start;padding:10px 22px;font-size:14px;margin-top:6px}

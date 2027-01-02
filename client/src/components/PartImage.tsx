@@ -5,7 +5,7 @@ import type { Part } from "../../../shared/types";
 export default function PartImage({ part, width, className = "" }: { part: Pick<Part, "name" | "imageUrl">; width: number; className?: string }) {
   return (
     <div className={`ph ${className}`}>
-      {part.imageUrl ? <img src={resized(part.imageUrl, width)} alt={part.name} loading="lazy" /> : "[PHOTO]"}
+      {part.imageUrl ? <img src={resized(part.imageUrl, width)} alt={part.name} loading="lazy" /> : "No photo yet"}
     </div>
   );
 }
