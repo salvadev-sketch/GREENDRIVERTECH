@@ -190,6 +190,10 @@ Roles and access
 - Shop staff: parts, orders, China requests, payment checks for the shop's own sales. Marketing: website and social media.
 - The shop is not owned by the association: keep the money separate.
 
+Who sees the list of people (not built)
+- The owner sees all staff.
+- Shop staff see only sellers. Proposed: view only (name, shop name, phone, status); no approving, suspending or editing, no payment numbers. Their Orders, China requests and Parts screens stay.
+
 Printed staff card: built for one role per account (see T18). When accounts can have several roles, one card lists them all (proposed).
 
 Sellers
@@ -205,6 +209,14 @@ Open
 - If the API is used: storing seller API keys encrypted.
 - Orders with parts from two sellers (suggested: one order per seller).
 - Refunds, and who steps in when a customer paid and the seller does not confirm.
+
+### T22. Colours and layout like GIGO Business Company
+Status: mockup shown to the owner. Not built. Wait for the owner to say "build it".
+- [ ] All colours and the arrangement of the home page and dashboards follow the `gigo-business-company` repo. The "GiGo" name must not appear.
+- [ ] Home: orange hero, large white title, round photo, three figures, white product cards with blue buttons, dark footer.
+- [ ] Dashboards: dark navy with orange highlights, menu on the left (behind a menu button on phones), number boxes, then lists.
+- This replaces "keep the green colour" in T13.
+- To confirm: keep the photo slider inside the hero or use one round photo; real figures for the three numbers, or remove them.
 
 ### Open question
 - Association member phone numbers: show them publicly (with each member's consent) or only in a dashboard? Do not commit personal numbers to the repo (rule 5).
