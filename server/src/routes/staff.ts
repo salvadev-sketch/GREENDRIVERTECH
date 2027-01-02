@@ -1,3 +1,4 @@
+import { randomInt } from "node:crypto";
 import { Router } from "express";
 import { firebaseAuth } from "../firebase.js";
 import { Staff } from "../models/index.js";
@@ -5,6 +6,7 @@ import { ownerOnly, StaffRequest } from "../middleware/admin.js";
 import { checkId, validateBody } from "../middleware/validate.js";
 import { staffCreate, staffPassword, staffPatch } from "../schemas.js";
 import { createStaff } from "../services/staff.js";
+import { CARD_NO, newCardNo } from "../../../shared/staff.js";
 
 const r = Router();
 r.param("id", checkId);
@@ -45,6 +47,23 @@ r.patch("/admin/staff/:id", ownerOnly, validateBody(staffPatch), async (req: Sta
   if (active !== undefined) s.active = active;
   await s.save();
   res.json(s);
+});
+
+// Owner: give a staff member a card number the first time their card is printed. It then stays the same.
+r.post("/admin/staff/:id/card", ownerOnly, async (req, res) => {
+  await Staff.updateOne({ _id: req.params.id, active: true, cardNo: { $exists: false } }, { cardNo: newCardNo(randomInt) });
+  const s = await Staff.findById(req.params.id);
+  if (!s) return res.status(404).json({ error: "Staff not found" });
+  if (!s.active) return res.status(409).json({ error: "This account is turned off" });
+  res.json(s);
+});
+
+// Public: what a scanned card shows. Only the name, role and whether the account is on.
+r.get("/card/:cardNo", async (req, res) => {
+  const cardNo = req.params.cardNo.toUpperCase();
+  const s = CARD_NO.test(cardNo) ? await Staff.findOne({ cardNo }) : null;
+  if (!s) return res.status(404).json({ error: "Card not found" });
+  res.json({ fullName: s.fullName, role: s.role, active: s.active });
 });
 
 export default r;

@@ -1,0 +1,15 @@
+/* Staff card: shown over the dashboard, and the only thing on the printed page. */
+.card-overlay { position: fixed; inset: 0; z-index: 1000; background: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; padding: 16px; }
+.staff-card { box-sizing: border-box; width: 85.6mm; height: 54mm; max-width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 3mm; padding: 4mm; border: 1px solid #0b6b4f; border-top: 4mm solid #0b6b4f; border-radius: 3mm; color: #10201b; }
+.staff-card p { margin: 0 0 1mm; font-size: 9pt; }
+.staff-card .staff-card-org { font-weight: 700; color: #0b6b4f; }
+.staff-card .staff-card-name { font-size: 12pt; font-weight: 700; overflow-wrap: anywhere; }
+.staff-card .staff-card-no { font-size: 8pt; }
+.staff-card img { width: 27mm; height: 27mm; }
+.staff-card-actions { display: flex; gap: 8px; }
+@media print {
+  body > *:not(.card-overlay) { display: none !important; }
+  .card-overlay { position: static; display: block; padding: 0; }
+  .staff-card { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .staff-card-actions { display: none; }
+}

@@ -153,12 +153,12 @@ These replace older decisions where they differ: the navbar (see T12) and the Tr
 - [ ] The owner sent screenshots from videos (own material). Use 4 and leave out the one in front of a training centre sign; 2 slots stay as placeholders. Original landscape files (1600 px or wider) are preferred. Get consent from people shown.
 
 ### T18. Staff sign-in with Staff ID
-Status: sign-in built (January 2027) and merged into `main`. Tested with mocks only, not against real Firebase or MongoDB. The printed staff card is not built.
+Status: sign-in built (January 2027) and merged into `main`. Tested with mocks only, not against real Firebase or MongoDB.
 - [x] Opening a dashboard asks for Staff ID (for example `GD-001`) and password, even if a customer is signed in. Staff sign-in replaces the customer sign-in in that browser.
 - [x] Only the owner creates staff (full name, role, phone number, temporary password) and resets passwords. Staff change the password at first sign-in.
 - [x] The first owner Staff ID is created once with a command.
 - [x] Access comes from the role claim and is checked on the server. Sellers and customers keep email sign-in.
-- Later, after sign-in works: printed staff card with full name, role, phone number, a card number (not the Staff ID) and a QR code. The QR page shows name, role and active or not; no phone number, Staff ID or password.
+- [x] Printed staff card (owner only): full name, role, phone number, a card number (not the Staff ID) and a QR code. The QR page (`/card/<number>`) shows name, role and active or not; no phone number, Staff ID or password. Not tried on a real printer.
 
 ### T19. Part categories and vehicle filter
 Status: merged into `main`; deployment not verified, not tested in a browser. PHEV counts as HEV.
@@ -190,10 +190,7 @@ Roles and access
 - Shop staff: parts, orders, China requests, payment checks for the shop's own sales. Marketing: website and social media.
 - The shop is not owned by the association: keep the money separate.
 
-Printed staff card (not built)
-- Card: full name, role, phone number, card number (not the Staff ID) and QR code.
-- The QR page shows only name, role and active or not.
-- Proposed: only the owner prints cards, and someone with several roles gets one card listing them.
+Printed staff card: built for one role per account (see T18). When accounts can have several roles, one card lists them all (proposed).
 
 Sellers
 - A seller is staff with a Staff ID, created only by the owner, with full name, phone and a unique shop name. The `/sell` application goes away.

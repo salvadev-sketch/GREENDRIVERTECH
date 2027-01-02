@@ -1,15 +1,16 @@
 import { FormEvent, useCallback, useEffect, useState } from "react";
 import { AdminCtx } from "../../components/AdminGate";
 import { api, ApiError } from "../../api";
-import { MIN_STAFF_PASSWORD, STAFF_ROLES, type StaffMember } from "../../../../shared/staff";
+import StaffCard from "../../components/StaffCard";
+import { MIN_STAFF_PASSWORD, ROLE_LABEL, STAFF_ROLES, type StaffMember } from "../../../../shared/staff";
 
-const ROLE_LABEL = { owner: "Owner", shop_staff: "Shop staff", garage_staff: "Garage staff" };
 const blank = { fullName: "", phone: "", role: "garage_staff", password: "" };
 
 /** Owner only: create staff, reset passwords and turn accounts off. Cards, so it fits a phone. */
 export default function OwnerStaff({ admin }: { admin: AdminCtx }) {
   const [list, setList] = useState<StaffMember[]>([]);
   const [f, setF] = useState(blank);
+  const [card, setCard] = useState<StaffMember | null>(null);
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
   const set = (k: keyof typeof blank) => (e: { target: { value: string } }) => setF((p) => ({ ...p, [k]: e.target.value }));
   const fail = (e: unknown) => setMsg({ ok: false, text: e instanceof ApiError ? e.message : "Something went wrong." });
@@ -28,6 +29,11 @@ export default function OwnerStaff({ admin }: { admin: AdminCtx }) {
   const patch = async (s: StaffMember, body: object, done: string) => {
     setMsg(null);
     try { await api(`/admin/staff/${s._id}`, { method: "PATCH", headers: admin.headers, body: JSON.stringify(body) }); setMsg({ ok: true, text: done }); load(); }
+    catch (err) { fail(err); }
+  };
+  const showCard = async (s: StaffMember) => {
+    setMsg(null);
+    try { setCard(await api<StaffMember>(`/admin/staff/${s._id}/card`, { method: "POST", headers: admin.headers })); load(); }
     catch (err) { fail(err); }
   };
   const reset = (s: StaffMember) => {
@@ -59,9 +65,11 @@ export default function OwnerStaff({ admin }: { admin: AdminCtx }) {
           <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
             <button type="button" className="btn btn-outline btn-sm" onClick={() => reset(s)}>Reset password</button>
             <button type="button" className="btn btn-outline btn-sm" onClick={() => toggle(s)}>{s.active ? "Turn off" : "Turn on"}</button>
+            {s.active && <button type="button" className="btn btn-outline btn-sm" onClick={() => showCard(s)}>Staff card</button>}
           </div>
         </div>
       ))}
+      {card && <StaffCard staff={card} onClose={() => setCard(null)} />}
     </div>
   );
 }

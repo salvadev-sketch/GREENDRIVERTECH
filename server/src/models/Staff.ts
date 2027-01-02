@@ -8,4 +8,5 @@ export const Staff = model("Staff", new Schema({
   fullName: { type: String, required: true }, phone: { type: String, required: true },
   role: { type: String, enum: [...STAFF_ROLES], required: true },
   active: { type: Boolean, default: true },
+  cardNo: { type: String, unique: true, sparse: true }, // printed on the staff card; set the first time it is printed
 }, { timestamps: true }));

@@ -24,6 +24,7 @@ import ShopDashboard from "./pages/dashboard/ShopDashboard";
 import SellerDashboard from "./pages/dashboard/SellerDashboard";
 import BecomeSeller from "./pages/BecomeSeller";
 import Account from "./pages/account/Account";
+import StaffCardCheck from "./pages/StaffCardCheck";
 
 export default function App() {
   return (
@@ -53,6 +54,7 @@ export default function App() {
         <Route path="/dashboard/shop" element={<ShopDashboard />} />
         <Route path="/dashboard/garage" element={<GarageDashboard />} />
         <Route path="/dashboard/seller" element={<SellerDashboard />} />
+        <Route path="/card/:cardNo" element={<StaffCardCheck />} />
         <Route path="/sell" element={<BecomeSeller />} />
       </Route>
     </Routes>
