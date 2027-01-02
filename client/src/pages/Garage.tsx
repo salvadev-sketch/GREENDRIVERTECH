@@ -4,6 +4,7 @@ import type { BookingStatus, QueueItem } from "../../../shared/types";
 import { GARAGE_SERVICES, VEHICLE_TYPES, needsVehicle } from "../../../shared/garage";
 import { services, icon } from "./garageServices";
 import { association, membersStatement } from "../data/association";
+import { CAR_MAKES } from "../../../shared/makes";
 
 
 const statusLabel: Record<string, { text: string; cls: string }> = {
@@ -14,7 +15,7 @@ const statusLabel: Record<string, { text: string; cls: string }> = {
 const labelFor = (s: BookingStatus) => statusLabel[s] ?? { text: s === "done" ? "Done" : "Cancelled", cls: "wait" };
 const ID_KEY = "gd-car-id";
 
-const makes = ["Toyota", "Nissan", "Honda", "Mitsubishi", "Suzuki", "Subaru", "Kia", "Neta", "Other"];
+const makes = [...CAR_MAKES, "Other"];
 const thisYear = new Date().getFullYear();
 const years = Array.from({ length: thisYear - 1999 }, (_, i) => thisYear - i);
 

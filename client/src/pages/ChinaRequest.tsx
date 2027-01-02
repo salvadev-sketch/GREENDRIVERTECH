@@ -2,9 +2,10 @@ import { FormEvent, useState } from "react";
 import { api } from "../api";
 import TrackRequest from "../components/TrackRequest";
 import { site } from "../siteInfo";
+import { CAR_MAKES } from "../../../shared/makes";
 
 const KEY = "gd-china-request";
-const makes = ["Toyota", "Nissan", "Honda", "Mitsubishi", "Suzuki", "Subaru", "Kia", "Neta", "Other"];
+const makes = [...CAR_MAKES, "Other"];
 const blank = { partNo: "", make: "", model: "", year: "", notes: "", phone: "" };
 
 export default function ChinaRequest() {

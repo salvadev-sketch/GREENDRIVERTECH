@@ -1,9 +1,10 @@
 import { VEHICLE_TYPES } from "../../../shared/garage";
 import type { Fit } from "../../../shared/types";
+import { CAR_MAKES } from "../../../shared/makes";
 
 export interface CarRow { vehicleType: string; make: string; model: string; from: string; to: string }
 export const emptyCar: CarRow = { vehicleType: "", make: "", model: "", from: "", to: "" };
-const MAKES = ["Toyota", "Nissan", "Honda", "Hyundai", "Kia", "Mitsubishi", "Lexus", "Mazda", "Subaru", "Suzuki", "BMW", "Mercedes-Benz", "Volkswagen", "BYD", "Tesla", "Neta"];
+const MAKES = CAR_MAKES;
 const YEARS = Array.from({ length: new Date().getFullYear() - 1989 }, (_, i) => String(new Date().getFullYear() + 1 - i));
 
 export const toRows = (fits: Fit[]): CarRow[] =>
