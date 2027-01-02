@@ -2,7 +2,7 @@
 export const site = {
   name: "Green Drive Tech",
   owner: "Salvator Ahishakiye",
-  email: "salvatorahishakiye@gmail.com",
+  email: "evtech.hybrid@gmail.com",
   whatsappDisplay: "+250 788 433 076",
   whatsappLink: "https://wa.me/250788433076",
   github: "https://github.com/salvadev-sketch",
