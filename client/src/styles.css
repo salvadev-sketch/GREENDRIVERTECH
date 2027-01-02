@@ -174,3 +174,8 @@ a{color:inherit;text-decoration:none}
 .product .ph,.part .ph{background:var(--bg)}
 /* Near-white pages (as in the GIGO layout): white cards need an edge to stand out. */
 .hero:not(.hero-bg),.feature,.assoc-card,.subscribe,.form-card,.about-hero + .grid3 > *{border:1px solid #E7ECEB}
+/* Product cards as in the GIGO shop: centred text and blue buttons. */
+.product,.part{text-align:center}
+.part .badge{align-self:center}
+.product .foot,.part .foot{flex-direction:column;align-items:stretch;gap:8px;margin-top:auto}
+.product .foot .btn,.part .foot .btn{align-self:stretch;width:100%;text-align:center;background:#1D4ED8;border-color:#1D4ED8;color:#fff;padding:10px 12px;font-size:14px}
