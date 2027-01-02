@@ -47,7 +47,7 @@ export default function Navbar() {
   return (
     <header className="site-header">
       <div className="container topbar">
-        <Link to="/" className="logo">{site.name}</Link>
+        <Link to="/" className="logo"><img src="/logo.svg" alt="" width="36" height="36" />{site.name}</Link>
         <nav id="main-menu" className={`main-nav${open ? " open" : ""}`} aria-label="Main">
           {NAV_LINKS.map((l) => <NavLink key={l.to} to={l.to} end={l.end} className={cls}>{l.label}</NavLink>)}
           <div className="menu-auth">{auth}</div>
