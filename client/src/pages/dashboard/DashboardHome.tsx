@@ -1,3 +1,4 @@
+import "../../dashboard.css";
 import { useAuthUser } from "../../components/useAuthUser";
 import { dashboardFor } from "../../../../shared/roles";
 import { Link } from "react-router-dom";
@@ -7,8 +8,8 @@ export default function DashboardHome() {
   // Signed out or a customer: show all, so people can reach the right sign-in. Staff and sellers see only theirs.
   const show = (path: string) => !dashboardFor(role) || role === "owner" ? !(role === "owner" && path === "/dashboard/seller") : dashboardFor(role) === path;
   return (
-    <main className="container">
-      <h1 style={{ margin: "32px 0", fontSize: 44 }}>Dashboard</h1>
+    <div className="dash"><main className="container dash-body">
+      <h1 style={{ margin: 0, padding: "32px 0", fontSize: 32 }}>Dashboard</h1>
       <div className="dash-cards">
         {show("/dashboard/shop") && (
         <div className="dash-card">
@@ -32,6 +33,6 @@ export default function DashboardHome() {
         </div>
         )}
       </div>
-    </main>
+    </main></div>
   );
 }

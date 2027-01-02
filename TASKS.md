@@ -211,10 +211,10 @@ Open
 - Refunds, and who steps in when a customer paid and the seller does not confirm.
 
 ### T22. Colours and layout like GIGO Business Company
-Status: mockup shown to the owner. Not built. Wait for the owner to say "build it".
+Status: owner asked for it (January 2027). Dashboards and near-white background done on `feat/t22-design`; home page not done. Not merged.
 - [ ] All colours and the arrangement of the home page and dashboards follow the `gigo-business-company` repo. The "GiGo" name must not appear.
 - [ ] Home: orange hero, large white title, round photo, three figures, white product cards with blue buttons, dark footer.
-- [ ] Dashboards: dark navy with orange highlights, menu on the left (behind a menu button on phones), number boxes, then lists.
+- [x] Dashboards: dark navy with orange highlights, menu on the left (behind a menu button on phones), number boxes, then lists. Shop, Garage and Seller dashboards; checked with a sign-in emulator and test data.
 - This replaces "keep the green colour" in T13.
 - To confirm: keep the photo slider inside the hero or use one round photo; real figures for the three numbers, or remove them.
 

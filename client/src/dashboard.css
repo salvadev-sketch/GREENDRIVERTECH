@@ -1,0 +1,32 @@
+/* Dashboards: dark navy with orange highlights. Only inside .dash, so the public pages are unchanged. */
+.dash{--ink:#F8F9FA;--muted:#8A9BB0;--bg:#0D1B2A;--surface:#1E2D3D;--line:rgba(255,255,255,.14);--accent:#F5A623;--tint:rgba(245,166,35,.15);background:var(--bg);color:var(--ink);min-height:75vh;padding:1px 0}
+.dash .btn-primary,.dash .badge.prog{background:var(--accent);color:#0D1B2A}
+.dash .btn-outline,.dash .btn-light,.dash .btn-green-outline{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.dash .field input,.dash .field select,.dash .field textarea,.dash .mini,.dash select{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+.dash .card-gray,.dash .dash-card,.dash .qwrap{background:var(--surface)}
+.dash .qtable th{background:#243547;color:var(--muted)}
+.dash .qtable td,.dash .qtable th{border-color:var(--line)}
+.dash .badge.wait,.dash .badge.china,.dash .msg-err{background:#243547;color:var(--ink)}
+
+.dash .dash-shell{display:grid;grid-template-columns:220px minmax(0,1fr);column-gap:24px;align-content:start;align-items:start;padding-top:24px;padding-bottom:64px}
+.dash-head{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}
+.dash-head h1{margin:0;font-size:32px}
+.dash .dash-toggle{display:none}
+.dash-side{background:var(--surface);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:4px;position:sticky;top:16px}
+.dash-side nav{display:flex;flex-direction:column;gap:4px}
+.dash-item{background:none;border:0;border-left:3px solid transparent;border-radius:8px;color:var(--muted);font:inherit;text-align:left;padding:12px;min-height:44px;cursor:pointer}
+.dash-item[aria-current]{background:var(--tint);border-left-color:var(--accent);color:var(--accent);font-weight:700}
+.dash-out{margin-top:12px;border-top:1px solid var(--line);border-radius:0}
+.dash-body{min-width:0}
+.dash-body .dash-cards{grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;padding-bottom:24px}
+.dash-body .dash-card{min-height:0;padding:20px;border-radius:16px;border-top:3px solid var(--accent);justify-content:flex-start}
+.dash-body .dash-card h2{font-size:28px;overflow-wrap:anywhere}
+
+@media (max-width:767px){
+  .dash .dash-shell{display:block}
+  .dash .dash-toggle{display:inline-block}
+  .dash .dash-body .dash-cards{grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:8px}
+  .dash .dash-body .dash-card{padding:12px}
+  .dash-side{display:none;position:static;margin-bottom:16px}
+  .dash-side.open{display:flex}
+}

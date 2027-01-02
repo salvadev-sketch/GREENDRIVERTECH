@@ -1,3 +1,4 @@
+import DashShell from "../../components/DashShell";
 import { useState } from "react";
 import AdminGate from "../../components/AdminGate";
 import OwnerToday from "./OwnerToday";
@@ -22,16 +23,8 @@ export default function ShopDashboard() {
       {(admin) => {
         const current: Tab = tab ?? (admin.role === "owner" ? "today" : "orders");
         return (
-        <main className="container" style={{ paddingBottom: 96 }}>
-          <div className="shop-head" style={{ marginTop: 32 }}>
-            <h1 style={{ margin: 0, fontSize: 44 }}>Shop dashboard</h1>
-            <button className="btn btn-outline" onClick={admin.signOut}>Sign out</button>
-          </div>
-          <div className="tabs">
-            {(admin.role === "owner" ? [{ id: "today" as Tab, label: "Today" }, ...tabs, ...ownerTabs] : tabs).map((t) => (
-              <button key={t.id} className={`btn ${current === t.id ? "btn-primary" : "btn-light"}`} onClick={() => setTab(t.id)}>{t.label}</button>
-            ))}
-          </div>
+        <DashShell title="Shop dashboard" current={current} onSelect={(id) => setTab(id as Tab)} onSignOut={admin.signOut}
+          items={admin.role === "owner" ? [{ id: "today", label: "Today" }, ...tabs, ...ownerTabs] : tabs}>
           {current === "today" && admin.role === "owner" && <OwnerToday admin={admin} open={setTab} />}
           {current === "orders" && <ShopOrders admin={admin} />}
           {current === "china" && <ShopChina admin={admin} />}
@@ -39,7 +32,7 @@ export default function ShopDashboard() {
           {current === "sellers" && admin.role === "owner" && <OwnerSellers admin={admin} />}
           {current === "payouts" && admin.role === "owner" && <OwnerPayouts admin={admin} />}
           {current === "staff" && admin.role === "owner" && <OwnerStaff admin={admin} />}
-        </main>
+        </DashShell>
         );
       }}
     </AdminGate>

@@ -1,3 +1,4 @@
+import DashShell from "../../components/DashShell";
 import { onLoadError } from "../../loadError";
 import { useCallback, useEffect, useState } from "react";
 import AdminGate, { AdminCtx } from "../../components/AdminGate";
@@ -38,15 +39,12 @@ function Bookings({ admin }: { admin: AdminCtx }) {
   const list = tab === "closed" ? bookings.filter((b) => !isActive(b)) : bookings.filter((b) => isActive(b) && (b.status === "in_progress") === (tab === "repair")).reverse();
 
   return (
-    <main className="container" style={{ paddingBottom: 96 }}>
-      <div className="shop-head" style={{ marginTop: 32 }}>
-        <h1 style={{ margin: 0, fontSize: 44 }}>Garage dashboard</h1>
-        <button className="btn btn-outline" onClick={admin.signOut}>Sign out</button>
-      </div>
-      <div className="tabs">
-        {([["waiting", "Waiting"], ["repair", "In repair"], ["closed", "Closed"]] as const).map(([id, text]) => (
-          <button key={id} className={`btn ${tab === id ? "btn-primary" : "btn-light"}`} onClick={() => setTab(id)}>{text}</button>
-        ))}
+    <DashShell title="Garage dashboard" current={tab} onSelect={(id) => setTab(id as typeof tab)} onSignOut={admin.signOut}
+      items={[{ id: "waiting", label: "Waiting" }, { id: "repair", label: "In repair" }, { id: "closed", label: "Closed" }]}>
+      <div className="dash-cards">
+        <div className="dash-card"><h2>{bookings.filter((b) => isActive(b) && b.status !== "in_progress").length}</h2><p>Waiting</p></div>
+        <div className="dash-card"><h2>{bookings.filter((b) => b.status === "in_progress").length}</h2><p>In repair</p></div>
+        <div className="dash-card"><h2>{bookings.filter((b) => !isActive(b)).length}</h2><p>Closed</p></div>
       </div>
       <div className="qwrap">
         <table className="qtable" style={{ minWidth: 820 }}>
@@ -75,7 +73,7 @@ function Bookings({ admin }: { admin: AdminCtx }) {
           </tbody>
         </table>
       </div>
-    </main>
+    </DashShell>
   );
 }
 
