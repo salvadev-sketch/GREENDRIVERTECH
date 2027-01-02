@@ -25,7 +25,7 @@ export default function Navbar() {
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
-  // The cart belongs to the shop only; its contents are kept elsewhere.
+  // The cart shows on shop pages only, and only when it has something in it.
   const inShop = /^\/(market|shop|cart|checkout)(\/|$)/.test(pathname);
 
   useEffect(() => { setOpen(false); }, [pathname]);
@@ -55,9 +55,9 @@ export default function Navbar() {
           <div className="menu-auth">{auth}</div>
         </nav>
         <div className="tools">
-          {inShop && <Link to="/cart" aria-label={count > 0 ? `Cart, ${count} items` : "Cart"}>
+          {inShop && count > 0 && <Link to="/cart" aria-label={`Cart, ${count} items`}>
             <svg {...icon} aria-hidden="true"><path d="M5 8h14l-1 12H6z" /><path d="M9 8a3 3 0 0 1 6 0" /></svg>
-            <span className="cart-text">Cart{count > 0 ? ` (${count})` : ""}</span>
+            <span className="cart-text">Cart ({count})</span>
           </Link>}
           <div className="tools-auth">{auth}</div>
           <button type="button" className="burger" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="main-menu" onClick={() => setOpen((o) => !o)}>
