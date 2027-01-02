@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { api } from "../api";
 import { useCart } from "../components/CartContext";
 import PartImage from "../components/PartImage";
-import { catalogue, fitLabel, fitsCar } from "../../../shared/fit";
+import { catalogue, fitLabel, fitsCar, groupByMake } from "../../../shared/fit";
 import { PART_CATEGORIES } from "../../../shared/categories";
 import { VEHICLE_TYPES } from "../../../shared/garage";
 import type { Part } from "../../../shared/types";
@@ -69,15 +69,12 @@ export default function Shop() {
   const vehicle = [vehicleType, make, model, year].filter(Boolean).join(" · ");
 
   const group = (list: Part[]) =>
-    list.length ? categories.map((c) => {
-      const items = list.filter((p) => p.category === c);
-      return items.length ? (
-        <div key={c}>
-          <h3>{c}</h3>
-          <div className="parts">{items.map((p) => <PartCard key={p._id} part={p} />)}</div>
-        </div>
-      ) : null;
-    }) : <p className="empty">{loading ? "Loading parts..." : "No parts match your filters."}</p>;
+    list.length ? groupByMake(list, make, sort === "relevance").map((g) => (
+      <div key={g.make}>
+        <h3>{g.make}</h3>
+        <div className="parts">{g.items.map((p) => <PartCard key={p._id} part={p} />)}</div>
+      </div>
+    )) : <p className="empty">{loading ? "Loading parts..." : "No parts match your filters."}</p>;
 
   return (
     <main className="container">

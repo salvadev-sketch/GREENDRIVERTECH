@@ -14,7 +14,7 @@ const statusLabel: Record<string, { text: string; cls: string }> = {
 const labelFor = (s: BookingStatus) => statusLabel[s] ?? { text: s === "done" ? "Done" : "Cancelled", cls: "wait" };
 const ID_KEY = "gd-car-id";
 
-const makes = ["Toyota", "Nissan", "Honda", "Mitsubishi", "Suzuki", "Subaru", "Other"];
+const makes = ["Toyota", "Nissan", "Honda", "Mitsubishi", "Suzuki", "Subaru", "Kia", "Neta", "Other"];
 const thisYear = new Date().getFullYear();
 const years = Array.from({ length: thisYear - 1999 }, (_, i) => thisYear - i);
 

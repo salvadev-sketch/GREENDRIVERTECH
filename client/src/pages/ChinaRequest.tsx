@@ -4,7 +4,7 @@ import TrackRequest from "../components/TrackRequest";
 import { site } from "../siteInfo";
 
 const KEY = "gd-china-request";
-const makes = ["Toyota", "Nissan", "Honda", "Mitsubishi", "Suzuki", "Subaru", "Other"];
+const makes = ["Toyota", "Nissan", "Honda", "Mitsubishi", "Suzuki", "Subaru", "Kia", "Neta", "Other"];
 const blank = { partNo: "", make: "", model: "", year: "", notes: "", phone: "" };
 
 export default function ChinaRequest() {

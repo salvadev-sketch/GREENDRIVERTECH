@@ -1,6 +1,7 @@
 import { FormEvent, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { api } from "../api";
+import PartImage from "../components/PartImage";
 import { fitLabel } from "../../../shared/fit";
 import type { Part } from "../../../shared/types";
 import { partPrice } from "../format";
@@ -51,7 +52,7 @@ export default function MarketHome() {
         <div className="grid4">
           {(parts.length ? parts : [null, null, null, null]).map((p, i) => (
             <div className="product" key={p?._id ?? i}>
-              <div className="ph">[PHOTO]</div>
+              {p ? <PartImage part={p} width={400} /> : <div className="ph">[PHOTO]</div>}
               <b>{p?.name ?? "Spare part"}</b>
               <small>{p ? `Fits ${fitLabel(p, 1)} · ${p.partNo}` : "Fits [MAKE] [MODEL] · [PART NO.]"}</small>
               <div className="foot">

@@ -107,3 +107,20 @@ export function cleanFits(input: unknown): Fit[] {
     return [{ ...(vehicleType === "BEV" || vehicleType === "HEV" ? { vehicleType } : {}), make: make.trim(), model: model.trim(), years: [...new Set(ys)].sort((a, b) => a - b) }];
   });
 }
+
+/** Parts under one heading per make, A to Z. A part for two makes shows under both. "All cars" and "Other" come last. */
+export function groupByMake<T extends Pick<Part, "fits" | "universal">>(parts: T[], onlyMake = "", byModel = true): { make: string; items: T[] }[] {
+  const groups = new Map<string, T[]>();
+  const modelOf = (p: T, make: string) => (p.fits ?? []).find((f) => f.make === make)?.model ?? "";
+  for (const p of parts) {
+    const makes = p.universal ? ["All cars"] : [...new Set((p.fits ?? []).map((f) => f.make))];
+    for (const m of makes.length ? makes : ["Other"]) {
+      if (onlyMake && m !== onlyMake && m !== "All cars") continue;
+      groups.set(m, [...(groups.get(m) ?? []), p]);
+    }
+  }
+  const rank = (m: string) => (m === "All cars" ? 1 : m === "Other" ? 2 : 0);
+  return [...groups.entries()]
+    .sort(([a], [b]) => rank(a) - rank(b) || a.localeCompare(b))
+    .map(([make, items]) => ({ make, items: byModel ? [...items].sort((a, b) => modelOf(a, make).localeCompare(modelOf(b, make))) : items }));
+}

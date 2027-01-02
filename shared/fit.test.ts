@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { catalogue, cleanFits, fitLabel, fitsCar, formatFits, formatYears, parseFits, parseYears, toFits } from "./fit.js";
+import { catalogue, cleanFits, fitLabel, fitsCar, formatFits, formatYears, parseFits, parseYears, toFits , groupByMake } from "./fit.js";
 import type { Part } from "./types.js";
 
 const part = (p: Partial<Part>): Part =>
@@ -85,4 +85,17 @@ test("vehicle type filters, and a fit without a type shows under both", () => {
   assert.equal(fitsCar(p, { ...car(), vehicleType: "BEV" }), false);
   assert.equal(fitsCar(p, { ...car("Toyota", "Prius"), vehicleType: "HEV" }), true);
   assert.equal(fitsCar(part({ fits: [prius] }), { ...car(), vehicleType: "BEV" }), true);
+});
+
+test("groups parts by make, with universal parts last", () => {
+  const fit = (make: string, model: string) => ({ make, model, years: [] });
+  const parts = [
+    { id: 1, universal: true, fits: [] },
+    { id: 2, universal: false, fits: [fit("Toyota", "Prius"), fit("Kia", "Niro")] },
+    { id: 3, universal: false, fits: [fit("Toyota", "Aqua")] },
+  ];
+  const groups = groupByMake(parts);
+  assert.deepEqual(groups.map((g) => g.make), ["Kia", "Toyota", "All cars"]);
+  assert.deepEqual(groups[1].items.map((p) => p.id), [3, 2]);
+  assert.deepEqual(groupByMake(parts, "Kia").map((g) => g.make), ["Kia", "All cars"]);
 });

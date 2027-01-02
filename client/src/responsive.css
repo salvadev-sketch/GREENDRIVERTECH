@@ -35,5 +35,10 @@
   .part h3{font-size:15px;line-height:1.25;overflow-wrap:anywhere}
   .part .foot{flex-direction:column;align-items:stretch;gap:8px}
   .part .foot .btn{width:100%;padding:10px 8px;font-size:14px;text-align:center;white-space:normal}
-  .grid3,.grid4{grid-template-columns:minmax(0,1fr)}
+  .grid3{grid-template-columns:minmax(0,1fr)}
+  .grid4{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .product{min-width:0;gap:6px;overflow-wrap:anywhere}
+  .product .ph{height:130px}
+  .product .foot{flex-direction:column;align-items:stretch;margin-top:auto}
+  .product .foot .btn{width:100%;padding:10px 8px;font-size:14px;text-align:center}
 }
