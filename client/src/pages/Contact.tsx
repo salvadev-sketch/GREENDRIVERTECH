@@ -21,12 +21,12 @@ export default function Contact() {
     <main className="container" style={{ paddingBottom: 96 }}>
       <section className="about-hero" style={{ paddingBottom: 32 }}>
         <p className="eyebrow">Contact</p>
-        <h1>Talk to us.</h1>
-        <p>Have a question about a part, a repair or an order? Reach out directly or send a message below.</p>
+        <h1>Contact us</h1>
+        <p>For enquiries about spare parts, vehicle repairs or an existing order, please contact us using the details below or send us a message.</p>
       </section>
       <div className="book" style={{ paddingBottom: 0 }}>
         <div className="book-info">
-          <h2 style={{ fontSize: 28 }}>Reach us directly</h2>
+          <h2 style={{ fontSize: 28 }}>Contact details</h2>
           <div className="contact-list">
             <a href={`mailto:${site.email}`}>
               <svg {...icon} aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 7l9 6 9-6" /></svg>{site.email}
