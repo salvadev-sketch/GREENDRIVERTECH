@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
+import { rolesOf, type StaffRole } from "../../../shared/roles";
 
 /** Tells the navbar if someone is signed in. Loads Firebase on demand and fails quietly when it is not configured (local dev without .env). */
 export function useAuthUser() {
   const [signedIn, setSignedIn] = useState(false);
-  const [role, setRole] = useState<string>();
+  const [roles, setRoles] = useState<StaffRole[]>([]);
   const [signOut, setSignOut] = useState<(() => void) | null>(null);
 
   useEffect(() => {
@@ -15,7 +16,7 @@ export function useAuthUser() {
         if (!alive) return;
         off = fb.onAuthStateChanged(auth, async (u) => {
           setSignedIn(!!u);
-          setRole(u ? ((await u.getIdTokenResult()).claims.role as string | undefined) : undefined);
+          setRoles(u ? rolesOf((await u.getIdTokenResult()).claims) : []);
         });
         setSignOut(() => () => { void fb.signOut(auth); });
       } catch { /* Firebase not configured: show "Sign in" only */ }
@@ -23,5 +24,5 @@ export function useAuthUser() {
     return () => { alive = false; off?.(); };
   }, []);
 
-  return { signedIn, signOut, role };
+  return { signedIn, signOut, roles };
 }

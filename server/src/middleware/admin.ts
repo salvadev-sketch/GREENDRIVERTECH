@@ -1,5 +1,5 @@
 import { NextFunction, Request, Response } from "express";
-import { DASHBOARD_ROLES, isStaffRole, StaffRole } from "../../../shared/roles.js";
+import { DASHBOARD_ROLES, rolesOf, StaffRole } from "../../../shared/roles.js";
 import { firebaseAuth } from "../firebase.js";
 
 export interface StaffUser { uid: string; email?: string; role: StaffRole }
@@ -13,11 +13,13 @@ export const requireRole = (...allowed: readonly StaffRole[]) =>
     try {
       // true = also refuse sessions the owner has ended (password reset, account turned off, role change).
       const decoded = await firebaseAuth().verifyIdToken(token, true);
-      if (!isStaffRole(decoded.role) || !allowed.includes(decoded.role)) {
+      const mine = rolesOf(decoded);
+      const role = allowed.find((x) => mine.includes(x));
+      if (!role) {
         return res.status(403).json({ error: "Forbidden" });
       }
       if (decoded.mustChange) return res.status(403).json({ error: "Change your temporary password first" });
-      req.staff = { uid: decoded.uid, email: decoded.email, role: decoded.role };
+      req.staff = { uid: decoded.uid, email: decoded.email, role };
       return next();
     } catch {
       return res.status(401).json({ error: "Unauthorized" });

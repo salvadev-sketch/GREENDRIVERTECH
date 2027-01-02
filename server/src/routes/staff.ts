@@ -36,12 +36,19 @@ r.patch("/admin/staff/:id", ownerOnly, validateBody(staffPatch), async (req: Sta
   const s = await Staff.findById(req.params.id);
   if (!s) return res.status(404).json({ error: "Staff not found" });
   if (s.uid === req.staff!.uid) return res.status(409).json({ error: "You cannot do this to your own account" });
-  const { password, active } = req.body;
+  const { password, active, roles } = req.body;
+  if (roles && s.role === "owner") return res.status(409).json({ error: "Owner accounts cannot be changed here" });
   const auth = firebaseAuth();
   await auth.updateUser(s.uid, { ...(password ? { password } : {}), ...(active === undefined ? {} : { disabled: !active }) });
   if (password) {
     const user = await auth.getUser(s.uid);
     await auth.setCustomUserClaims(s.uid, { ...user.customClaims, mustChange: true });
+  }
+  if (roles) {
+    const user = await auth.getUser(s.uid);
+    await auth.setCustomUserClaims(s.uid, { ...user.customClaims, role: roles[0], roles });
+    s.role = roles[0];
+    s.roles = roles;
   }
   await auth.revokeRefreshTokens(s.uid);
   if (active !== undefined) s.active = active;
@@ -63,7 +70,7 @@ r.get("/card/:cardNo", async (req, res) => {
   const cardNo = req.params.cardNo.toUpperCase();
   const s = CARD_NO.test(cardNo) ? await Staff.findOne({ cardNo }) : null;
   if (!s) return res.status(404).json({ error: "Card not found" });
-  res.json({ fullName: s.fullName, role: s.role, active: s.active });
+  res.json({ fullName: s.fullName, role: s.role, roles: s.roles, active: s.active });
 });
 
 export default r;

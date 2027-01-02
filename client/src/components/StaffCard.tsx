@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
-import { ROLE_LABEL, type StaffMember } from "../../../shared/staff";
+import { rolesLabel, type StaffMember } from "../../../shared/staff";
 import "../staffCard.css";
 
 /** The printable card, the size of a bank card. The QR code opens the public check page for this card. */
@@ -17,7 +17,7 @@ export default function StaffCard({ staff, onClose }: { staff: StaffMember; onCl
         <div>
           <p className="staff-card-org">Green Drive Tech</p>
           <p className="staff-card-name">{staff.fullName}</p>
-          <p>{ROLE_LABEL[staff.role]}</p>
+          <p>{rolesLabel(staff)}</p>
           <p>{staff.phone}</p>
           <p className="staff-card-no">Card {staff.cardNo}</p>
         </div>

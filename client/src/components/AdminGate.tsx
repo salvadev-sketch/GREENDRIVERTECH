@@ -5,7 +5,7 @@ import { auth } from "../firebase";
 import TableCards from "./TableCards";
 import StaffLogin from "./StaffLogin";
 import ChangePassword from "./ChangePassword";
-import { DASHBOARD_ROLES, isStaffRole, StaffRole } from "../../../shared/roles";
+import { DASHBOARD_ROLES, rolesOf, StaffRole } from "../../../shared/roles";
 
 export type Dashboard = keyof typeof DASHBOARD_ROLES;
 export interface AdminCtx { headers: Record<string, string>; role: StaffRole; signOut: () => void }
@@ -23,12 +23,12 @@ export default function AdminGate({ role, title, children }: { role: Dashboard; 
   useEffect(() => onIdTokenChanged(auth, async (user) => {
     if (!user) return setSession("none");
     const result = await user.getIdTokenResult();
-    const userRole = result.claims.role;
+    const mine = rolesOf(result.claims);
     // Shop and garage: anyone without a staff role (a customer or seller) gets the Staff ID form.
-    if (role !== "seller" && (!isStaffRole(userRole) || userRole === "seller")) return setSession("customer");
-    const allowed = isStaffRole(userRole) && (DASHBOARD_ROLES[role] as readonly string[]).includes(userRole);
-    if (allowed && result.claims.mustChange) return setSession("change");
-    setSession(allowed ? { token: result.token, role: userRole as StaffRole } : "forbidden");
+    if (role !== "seller" && !mine.some((r) => r !== "seller")) return setSession("customer");
+    const match = (DASHBOARD_ROLES[role] as readonly StaffRole[]).find((r) => mine.includes(r));
+    if (match && result.claims.mustChange) return setSession("change");
+    setSession(match ? { token: result.token, role: match } : "forbidden");
   }), [role]);
 
   const signOut = () => { void fbSignOut(auth); };

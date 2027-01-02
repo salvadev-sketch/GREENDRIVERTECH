@@ -2,9 +2,9 @@ import { FormEvent, useCallback, useEffect, useState } from "react";
 import { AdminCtx } from "../../components/AdminGate";
 import { api, ApiError } from "../../api";
 import StaffCard from "../../components/StaffCard";
-import { MIN_STAFF_PASSWORD, ROLE_LABEL, STAFF_ROLES, type StaffMember } from "../../../../shared/staff";
+import { MIN_STAFF_PASSWORD, ASSIGNABLE_ROLES, ROLE_LABEL, rolesLabel, type StaffMember } from "../../../../shared/staff";
 
-const blank = { fullName: "", phone: "", role: "garage_staff", password: "" };
+const blank = { fullName: "", phone: "", roles: [] as string[], password: "" };
 
 /** Owner only: create staff, reset passwords and turn accounts off. Cards, so it fits a phone. */
 export default function OwnerStaff({ admin }: { admin: AdminCtx }) {
@@ -13,6 +13,11 @@ export default function OwnerStaff({ admin }: { admin: AdminCtx }) {
   const [card, setCard] = useState<StaffMember | null>(null);
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
   const set = (k: keyof typeof blank) => (e: { target: { value: string } }) => setF((p) => ({ ...p, [k]: e.target.value }));
+  const flip = (list: string[], r: string) => (list.includes(r) ? list.filter((x) => x !== r) : [...list, r]);
+  const boxes = (chosen: string[], pick: (r: string) => void) => ASSIGNABLE_ROLES.map((r) => (
+    <label className="check" key={r}><input type="checkbox" checked={chosen.includes(r)} onChange={() => pick(r)} /> {ROLE_LABEL[r]}</label>
+  ));
+  const [edit, setEdit] = useState<{ id: string; roles: string[] } | null>(null);
   const fail = (e: unknown) => setMsg({ ok: false, text: e instanceof ApiError ? e.message : "Something went wrong." });
 
   const load = useCallback(() => { api<StaffMember[]>("/admin/staff", { headers: admin.headers }).then(setList).catch(fail); }, [admin]);
@@ -20,6 +25,7 @@ export default function OwnerStaff({ admin }: { admin: AdminCtx }) {
 
   const add = async (e: FormEvent) => {
     e.preventDefault(); setMsg(null);
+    if (!f.roles.length) return setMsg({ ok: false, text: "Choose at least one role." });
     try {
       const s = await api<StaffMember>("/admin/staff", { method: "POST", headers: admin.headers, body: JSON.stringify(f) });
       setMsg({ ok: true, text: `Created. Staff ID: ${s.staffId}. Give it to ${s.fullName} with the temporary password.` });
@@ -51,9 +57,7 @@ export default function OwnerStaff({ admin }: { admin: AdminCtx }) {
         <h2 style={{ margin: 0, fontSize: 22 }}>Add staff</h2>
         <label className="field">Full name<input required minLength={2} value={f.fullName} onChange={set("fullName")} /></label>
         <label className="field">Phone number<input type="tel" required value={f.phone} onChange={set("phone")} /></label>
-        <label className="field">Role
-          <select value={f.role} onChange={set("role")}>{STAFF_ROLES.map((r) => <option key={r} value={r}>{ROLE_LABEL[r]}</option>)}</select>
-        </label>
+        <div><b>Roles</b>{boxes(f.roles, (r) => setF((p) => ({ ...p, roles: flip(p.roles, r) })))}</div>
         <label className="field">Temporary password<input required minLength={MIN_STAFF_PASSWORD} autoComplete="off" value={f.password} onChange={set("password")} /></label>
         <button className="btn btn-primary" type="submit">Create staff account</button>
       </form>
@@ -61,8 +65,14 @@ export default function OwnerStaff({ admin }: { admin: AdminCtx }) {
       {list.map((s) => (
         <div className="card-gray" key={s._id}>
           <b>{s.staffId} · {s.fullName}</b>
-          <span className="muted">{ROLE_LABEL[s.role]} · {s.phone} · {s.active ? "Active" : "Turned off"}</span>
+          <span className="muted">{rolesLabel(s)} · {s.phone} · {s.active ? "Active" : "Turned off"}</span>
+          {edit?.id === s._id && (
+            <div>{boxes(edit.roles, (r) => setEdit({ id: s._id, roles: flip(edit.roles, r) }))}
+              <button type="button" className="btn btn-primary btn-sm" disabled={!edit.roles.length} onClick={() => { void patch(s, { roles: edit.roles }, `Roles saved for ${s.staffId}.`); setEdit(null); }}>Save roles</button>
+            </div>
+          )}
           <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+            {s.role !== "owner" && <button type="button" className="btn btn-outline btn-sm" onClick={() => setEdit(edit?.id === s._id ? null : { id: s._id, roles: s.roles?.length ? s.roles : [s.role] })}>Roles</button>}
             <button type="button" className="btn btn-outline btn-sm" onClick={() => reset(s)}>Reset password</button>
             <button type="button" className="btn btn-outline btn-sm" onClick={() => toggle(s)}>{s.active ? "Turn off" : "Turn on"}</button>
             {s.active && <button type="button" className="btn btn-outline btn-sm" onClick={() => showCard(s)}>Staff card</button>}

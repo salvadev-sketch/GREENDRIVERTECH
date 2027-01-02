@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { api, ApiError } from "../api";
-import { ROLE_LABEL, type PublicCard } from "../../../shared/staff";
+import { rolesLabel, type PublicCard } from "../../../shared/staff";
 
 /** What opens when someone scans a staff card. */
 export default function StaffCardCheck() {
@@ -23,7 +23,7 @@ export default function StaffCardCheck() {
       {card && (
         <div className="card-gray">
           <b style={{ fontSize: 22 }}>{card.fullName}</b>
-          <span className="muted">{ROLE_LABEL[card.role]} · Green Drive Tech</span>
+          <span className="muted">{rolesLabel(card)} · Green Drive Tech</span>
           <span className={card.active ? "msg-ok" : "msg-err"}>{card.active ? "Active" : "Not active"}</span>
         </div>
       )}

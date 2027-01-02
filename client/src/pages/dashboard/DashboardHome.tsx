@@ -1,36 +1,32 @@
-import { useAuthUser } from "../../components/useAuthUser";
-import { dashboardFor } from "../../../../shared/roles";
 import { Link } from "react-router-dom";
+import { useAuthUser } from "../../components/useAuthUser";
+import type { StaffRole } from "../../../../shared/roles";
+
+const cards: { role: StaffRole; title: string; text: string; to: string }[] = [
+  { role: "owner", title: "Owner", text: "Today's work, shop, sellers and staff.", to: "/dashboard/shop" },
+  { role: "chairperson", title: "Chairperson", text: "Approvals and reports.", to: "/dashboard/office/chairperson" },
+  { role: "vice_chairperson", title: "Vice Chairperson", text: "Confirms when the Chairperson cannot.", to: "/dashboard/office/vice_chairperson" },
+  { role: "secretary", title: "Secretary", text: "Reports and contribution records.", to: "/dashboard/office/secretary" },
+  { role: "treasurer", title: "Treasurer", text: "Member contributions and the association account.", to: "/dashboard/office/treasurer" },
+  { role: "shop_staff", title: "Shop staff", text: "Orders, China requests, parts and sellers.", to: "/dashboard/shop" },
+  { role: "garage_staff", title: "Garage staff", text: "Bookings and the waiting list.", to: "/dashboard/garage" },
+  { role: "marketing", title: "Marketing", text: "Website and social media.", to: "/dashboard/office/marketing" },
+  { role: "seller", title: "Seller", text: "Your parts, orders and earnings.", to: "/dashboard/seller" },
+];
 
 export default function DashboardHome() {
-  const { role } = useAuthUser();
-  // Signed out or a customer: show all, so people can reach the right sign-in. Staff and sellers see only theirs.
-  const show = (path: string) => !dashboardFor(role) || role === "owner" ? !(role === "owner" && path === "/dashboard/seller") : dashboardFor(role) === path;
+  const { roles } = useAuthUser();
   return (
     <main className="container">
       <h1 style={{ margin: "32px 0", fontSize: 44 }}>Dashboard</h1>
       <div className="dash-cards">
-        {show("/dashboard/shop") && (
-        <div className="dash-card">
-          <h2>Shop dashboard</h2>
-          <p>Orders and payments, requests for parts from China, and the parts catalogue (prices and stock).</p>
-          <Link to="/dashboard/shop" className="btn btn-primary">Open shop dashboard</Link>
-        </div>
-        )}
-        {show("/dashboard/garage") && (
-        <div className="dash-card">
-          <h2>Garage dashboard</h2>
-          <p>Service bookings and the waiting list: confirm, start repairs and close cars that are fixed.</p>
-          <Link to="/dashboard/garage" className="btn btn-primary">Open garage dashboard</Link>
-        </div>
-        )}
-        {show("/dashboard/seller") && (
-        <div className="dash-card">
-          <h2>Seller dashboard</h2>
-          <p>For marketplace sellers: your parts and stock, orders for your parts, and what we owe you. <Link to="/sell"><b>Not a seller yet? Apply</b></Link></p>
-          <Link to="/dashboard/seller" className="btn btn-primary">Open seller dashboard</Link>
-        </div>
-        )}
+        {cards.map((c) => (
+          <div className="dash-card" key={c.role}>
+            <h2>{c.title}</h2>
+            <p>{c.text}{roles.includes(c.role) && <b> Your role.</b>}</p>
+            <Link to={c.to} className="btn btn-primary">Open</Link>
+          </div>
+        ))}
       </div>
     </main>
   );

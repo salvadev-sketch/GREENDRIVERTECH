@@ -20,8 +20,8 @@ export const NAV_LINKS = [
 /** Navbar: logo, five links, cart and Sign in on the right. Under 768 px the links move into a hamburger menu. */
 export default function Navbar() {
   const { count } = useCart();
-  const { signedIn, signOut, role } = useAuthUser();
-  const dashboard = dashboardFor(role);
+  const { signedIn, signOut, roles } = useAuthUser();
+  const dashboard = dashboardFor(roles);
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const [open, setOpen] = useState(false);

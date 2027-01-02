@@ -22,12 +22,13 @@ r.post("/admin/roles", ownerOnly, async (req: StaffRequest, res) => {
   if (typeof email !== "string" || (role !== null && !isStaffRole(role))) {
     return res.status(400).json({ error: "email and a valid role (or null) are required" });
   }
+  if (role === "owner") return res.status(403).json({ error: "Owner is set only with the Firebase key" });
   if (role === "seller") return res.status(400).json({ error: "Approve sellers on the Sellers screen" });
   if (email.toLowerCase() === req.staff?.email?.toLowerCase()) return res.status(409).json({ error: "You cannot change your own role" });
   try {
     const auth = firebaseAuth();
     const user = await auth.getUserByEmail(email);
-    await auth.setCustomUserClaims(user.uid, { ...user.customClaims, role: role ?? null });
+    await auth.setCustomUserClaims(user.uid, { ...user.customClaims, role: role ?? null, roles: null });
     await auth.revokeRefreshTokens(user.uid); // forces a fresh token with the new role
     return res.json({ ok: true, uid: user.uid, role });
   } catch {

@@ -18,6 +18,7 @@ import TrackOrder from "./pages/TrackOrder";
 import Cart from "./pages/Cart";
 import Checkout from "./pages/Checkout";
 import Order from "./pages/Order";
+import OfficeDashboard from "./pages/dashboard/OfficeDashboard";
 import DashboardHome from "./pages/dashboard/DashboardHome";
 import GarageDashboard from "./pages/dashboard/GarageDashboard";
 import ShopDashboard from "./pages/dashboard/ShopDashboard";
@@ -53,6 +54,7 @@ export default function App() {
         <Route path="/dashboard" element={<DashboardHome />} />
         <Route path="/dashboard/shop" element={<ShopDashboard />} />
         <Route path="/dashboard/garage" element={<GarageDashboard />} />
+        <Route path="/dashboard/office/:role" element={<OfficeDashboard />} />
         <Route path="/dashboard/seller" element={<SellerDashboard />} />
         <Route path="/card/:cardNo" element={<StaffCardCheck />} />
         <Route path="/sell" element={<BecomeSeller />} />

@@ -13,6 +13,6 @@ if (!email || (role !== null && !isStaffRole(role))) {
 
 const auth = firebaseAuth();
 const user = await auth.getUserByEmail(email);
-await auth.setCustomUserClaims(user.uid, { ...user.customClaims, role });
+await auth.setCustomUserClaims(user.uid, { ...user.customClaims, role, roles: null });
 await auth.revokeRefreshTokens(user.uid);
 console.log(`${email} -> ${role ?? "no role"}. They must sign in again.`);
