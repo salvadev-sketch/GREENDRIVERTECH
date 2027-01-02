@@ -1,5 +1,5 @@
 /* Navbar. Phones and small tablets (<768px): logo, cart and a hamburger; the links open in a panel. Wider: one row, links after the logo, cart and Sign in on the right. */
-.site-header{position:relative;background:var(--bg);z-index:20}
+.site-header{position:relative;background:#fff;z-index:20}
 .site-header .topbar{display:flex;flex-wrap:nowrap;align-items:center;justify-content:flex-start;gap:16px}
 .topbar .logo{flex:none}
 .tools{margin-left:auto;display:flex;align-items:center;gap:12px}
@@ -14,7 +14,7 @@
 @media (max-width:767px){
   .burger{display:flex}
   .tools-auth{display:none}
-  .main-nav{display:none;position:absolute;left:0;right:0;top:100%;margin:0;background:var(--bg);border-bottom:1px solid #E7ECEB;box-shadow:0 12px 24px rgba(0,0,0,.08);flex-direction:column;align-items:stretch;gap:0;padding:8px 16px 16px}
+  .main-nav{display:none;position:absolute;left:0;right:0;top:100%;margin:0;background:#fff;border-bottom:1px solid #E7ECEB;box-shadow:0 12px 24px rgba(0,0,0,.08);flex-direction:column;align-items:stretch;gap:0;padding:8px 16px 16px}
   .main-nav.open{display:flex}
   .main-nav .nav-link{min-height:48px;padding:0 4px;border-bottom:1px solid #E7ECEB;font-size:17px}
   .main-nav .nav-link.active{border-bottom-color:#E7ECEB;color:var(--accent)}

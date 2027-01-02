@@ -1,7 +1,7 @@
 @import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap");
-:root{--ink:#0F1B1E;--muted:#5B6B6E;--bg:#F3F8F5;--surface:#fff;--line:#C5D2D0;--accent:#0B6B4F;--tint:#E3F3EC}
+:root{--ink:#0F1B1E;--muted:#5B6B6E;--surface:#F3F5F4;--line:#C5D2D0;--accent:#0B6B4F;--tint:#E3F3EC}
 *{box-sizing:border-box}
-body{margin:0;font-family:"Space Grotesk",sans-serif;color:var(--ink);background:var(--bg)}
+body{margin:0;font-family:"Space Grotesk",sans-serif;color:var(--ink);background:#fff}
 a{color:inherit;text-decoration:none}
 .container{max-width:1240px;margin:0 auto;padding:0 24px}
 .btn{display:inline-block;border-radius:999px;padding:14px 28px;font:inherit;font-weight:500;border:0;cursor:pointer}
@@ -165,7 +165,3 @@ a{color:inherit;text-decoration:none}
 .ph{overflow:hidden}
 .ph img{width:100%;height:100%;object-fit:cover;display:block}
 .thumb-sm{width:56px;height:56px;border-radius:10px;font-size:11px}
-/* Soft green pages with white cards: anything white inside a card needs an edge, and table headings a tint. */
-.field select,.field input,.field textarea,.qty{border:1px solid var(--line)}
-.qwrap{background:#fff}
-.qtable th{background:var(--tint)}
