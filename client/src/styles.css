@@ -169,3 +169,6 @@ a{color:inherit;text-decoration:none}
 .field select,.field input,.field textarea,.qty{border:1px solid var(--line)}
 .qwrap{background:#fff}
 .qtable th{background:var(--tint)}
+.product{background:#fff;border:1px solid var(--line);border-radius:20px;padding:12px}
+.part{border:1px solid var(--line)}
+.product .ph,.part .ph{background:var(--bg)}
