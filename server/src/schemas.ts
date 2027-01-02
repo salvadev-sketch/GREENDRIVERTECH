@@ -1,5 +1,6 @@
 import { GARAGE_SERVICES, VEHICLE_TYPES } from "../../shared/garage.js";
 import { PAYMENT_METHODS } from "../../shared/payments.js";
+import { MIN_STAFF_PASSWORD, STAFF_ROLES } from "../../shared/staff.js";
 import { z } from "zod";
 import { isOurImage } from "./services/cloudinary.js";
 
@@ -94,6 +95,11 @@ export const claimBody = z.object({ kind: z.enum(["order", "china", "car"]), num
 export const referenceBody = z.object({ payment: z.enum(PAYMENT_METHODS), paymentProof: z.string().trim().min(3).max(100) });
 export const disputeNote = z.object({ note: z.string().trim().min(3).max(500) });
 export const disputeBody = z.object({ phone, note: z.string().trim().min(3).max(500) });
+
+const password = z.string().min(MIN_STAFF_PASSWORD, "Use at least 8 characters").max(100);
+export const staffCreate = z.object({ fullName: name, phone, role: z.enum(STAFF_ROLES), password });
+export const staffPatch = z.object({ password: password.optional(), active: z.boolean().optional() }).refine(atLeastOne, NEED_ONE);
+export const staffPassword = z.object({ password });
 
 const text50 = z.string().max(50).optional();
 export const partsQuery = z.object({ source: z.enum(SOURCES).optional(), make: text50, model: text50, category: text50 });

@@ -11,10 +11,12 @@ export const requireRole = (...allowed: readonly StaffRole[]) =>
     const token = req.header("authorization")?.match(/^Bearer (.+)$/i)?.[1];
     if (!token) return res.status(401).json({ error: "Unauthorized" });
     try {
-      const decoded = await firebaseAuth().verifyIdToken(token);
+      // true = also refuse sessions the owner has ended (password reset, account turned off, role change).
+      const decoded = await firebaseAuth().verifyIdToken(token, true);
       if (!isStaffRole(decoded.role) || !allowed.includes(decoded.role)) {
         return res.status(403).json({ error: "Forbidden" });
       }
+      if (decoded.mustChange) return res.status(403).json({ error: "Change your temporary password first" });
       req.staff = { uid: decoded.uid, email: decoded.email, role: decoded.role };
       return next();
     } catch {

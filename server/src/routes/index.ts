@@ -9,8 +9,9 @@ import seller from "./seller.js";
 import sellersAdmin from "./sellersAdmin.js";
 import orderConfirm from "./orderConfirm.js";
 import me from "./me.js";
+import staff from "./staff.js";
 
 const r = Router();
-r.use(admin, parts, bookings, queue, orders, chinaRequests, seller, sellersAdmin, orderConfirm, me);
+r.use(admin, parts, bookings, queue, orders, chinaRequests, seller, sellersAdmin, orderConfirm, me, staff);
 
 export default r;

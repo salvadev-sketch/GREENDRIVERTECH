@@ -126,6 +126,11 @@ Setup:
 5. After that the owner can use `POST /api/admin/roles` with `{ "email": "...", "role": "shop_staff" }` (`null` removes the role).
 Users must sign in again after a role change.
 
+## Staff ID sign-in (shop and garage dashboards)
+Staff sign in with a Staff ID (`GD-001`) and password. The owner creates them in Shop dashboard > **Staff** (full name, role, phone, temporary password), resets passwords and turns accounts off. A temporary password must be changed at first sign-in. Sellers and customers keep email sign-in.
+- First owner: if you already have an owner email account, sign in at `/account`, open `/dashboard/shop` > **Staff** and create your own Staff ID with the role Owner. Otherwise run `cd server && npm run create-owner -- "Full name" "phone"` with `MONGODB_URI` and the Firebase credentials in `.env`.
+- Email accounts given a role with `set-role` still work. Remove that role (`npm run set-role -- you@example.com none`) after your Staff ID works.
+
 ## Marketplace sellers
 1. A seller opens `/sell`, creates an account (or signs in) and sends the business name and phone. Status: **pending**.
 2. The owner opens Shop dashboard > **Sellers** and clicks **Approve**. This gives the Firebase role `seller`; the seller opens "Seller dashboard" again (sign-in token is refreshed).

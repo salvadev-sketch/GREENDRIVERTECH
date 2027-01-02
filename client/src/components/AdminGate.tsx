@@ -2,14 +2,16 @@ import { FormEvent, ReactNode, useEffect, useMemo, useState } from "react";
 import { onIdTokenChanged, signInWithEmailAndPassword, signOut as fbSignOut } from "firebase/auth";
 import { Link } from "react-router-dom";
 import { auth } from "../firebase";
+import StaffLogin from "./StaffLogin";
+import ChangePassword from "./ChangePassword";
 import { DASHBOARD_ROLES, isStaffRole, StaffRole } from "../../../shared/roles";
 
 export type Dashboard = keyof typeof DASHBOARD_ROLES;
 export interface AdminCtx { headers: Record<string, string>; role: StaffRole; signOut: () => void }
 
-type Session = { token: string; role: StaffRole } | "loading" | "none" | "forbidden";
+type Session = { token: string; role: StaffRole } | "loading" | "none" | "customer" | "forbidden" | "change";
 
-/** Firebase sign-in for staff. Shows the dashboard only if the account's role may open it. */
+/** Sign-in for dashboards (Staff ID for shop and garage, email for sellers). The server checks the role again on every request. */
 export default function AdminGate({ role, title, children }: { role: Dashboard; title: string; children: (admin: AdminCtx) => ReactNode }) {
   const [session, setSession] = useState<Session>("loading");
   const [email, setEmail] = useState("");
@@ -21,7 +23,10 @@ export default function AdminGate({ role, title, children }: { role: Dashboard; 
     if (!user) return setSession("none");
     const result = await user.getIdTokenResult();
     const userRole = result.claims.role;
+    // Shop and garage: anyone without a staff role (a customer or seller) gets the Staff ID form.
+    if (role !== "seller" && (!isStaffRole(userRole) || userRole === "seller")) return setSession("customer");
     const allowed = isStaffRole(userRole) && (DASHBOARD_ROLES[role] as readonly string[]).includes(userRole);
+    if (allowed && result.claims.mustChange) return setSession("change");
     setSession(allowed ? { token: result.token, role: userRole as StaffRole } : "forbidden");
   }), [role]);
 
@@ -40,6 +45,8 @@ export default function AdminGate({ role, title, children }: { role: Dashboard; 
 
   if (admin) return <>{children(admin)}</>;
   if (session === "loading") return <main className="container"><p className="empty" style={{ marginTop: 32 }}>Loading...</p></main>;
+  if (session === "change") return <ChangePassword />;
+  if (role !== "seller" && (session === "none" || session === "customer")) return <StaffLogin title={title} replaces={session === "customer"} />;
   if (session === "forbidden") {
     return (
       <main className="container" style={{ padding: "56px 24px 96px", maxWidth: 520 }}>

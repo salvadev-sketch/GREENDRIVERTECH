@@ -13,3 +13,6 @@ export const nextCarId = () => nextSeq("carId", "GA-");
 export const nextOrderNo = () => nextSeq("orderNo", "OR-");
 /** Next China request number, e.g. CN-0001. */
 export const nextRequestNo = () => nextSeq("requestNo", "CN-");
+/** Next staff number; the Staff ID is made from it (GD-001). */
+export const nextStaffNumber = async () =>
+  (await Counter.findByIdAndUpdate("staffNo", { $inc: { seq: 1 } }, { new: true, upsert: true })).seq as number;

@@ -159,11 +159,11 @@ These replace older decisions where they differ: the navbar (see T12) and the Tr
 - [ ] Required on "New account", validated on client and server, one account per number. Guest checkout is unchanged.
 
 ### T18. Staff sign-in with Staff ID
-Status: plan agreed with the owner. Not built. Wait for the owner to say "build T18".
-- [ ] Opening a dashboard asks for Staff ID (for example `GD-001`) and password, even if a customer is signed in. Staff sign-in replaces the customer sign-in in that browser.
-- [ ] Only the owner creates staff (full name, role, phone number, temporary password) and resets passwords. Staff change the password at first sign-in.
-- [ ] The first owner Staff ID is created once with a command.
-- [ ] Access comes from the role claim and is checked on the server. Sellers and customers keep email sign-in.
+Status: sign-in built on branch `feat/t18-staff-id` (January 2027). Tested with mocks only, not against real Firebase or MongoDB. The printed staff card is not built.
+- [x] Opening a dashboard asks for Staff ID (for example `GD-001`) and password, even if a customer is signed in. Staff sign-in replaces the customer sign-in in that browser.
+- [x] Only the owner creates staff (full name, role, phone number, temporary password) and resets passwords. Staff change the password at first sign-in.
+- [x] The first owner Staff ID is created once with a command.
+- [x] Access comes from the role claim and is checked on the server. Sellers and customers keep email sign-in.
 - Later, after sign-in works: printed staff card with full name, role, phone number, a card number (not the Staff ID) and a QR code. The QR page shows name, role and active or not; no phone number, Staff ID or password.
 
 ### T19. Part categories and vehicle filter
