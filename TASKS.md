@@ -177,6 +177,7 @@ Status: merged into `main`; deployment not verified, not tested in a browser. PH
 - [x] Market home "Popular products": two products per row on phones (the Shop grid already had two).
 - [x] Shop: parts are grouped under one heading per make, sorted by model; "All cars" comes last. The category filter stays.
 - [x] "Neta" added to the make lists (add part, garage booking, China request); "Kia" added where missing.
+- [x] One shared list of 50 makes (`shared/makes.ts`) for add part, garage booking and China request, plus "Not listed: add brand" to type any other make.
 - [x] Market home shows the part photo when there is one.
 - Tests 62/62, type-check, build and line limit pass. Not checked in a browser; deployment not verified.
 
