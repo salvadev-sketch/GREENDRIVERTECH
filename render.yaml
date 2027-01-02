@@ -18,8 +18,6 @@ services:
         value: "50"
       - key: DELIVERY_FEE
         value: "0"
-      - key: COMMISSION_PERCENT
-        value: "10"
       - key: MOMO_NUMBER
         sync: false
       - key: MOMO_NAME

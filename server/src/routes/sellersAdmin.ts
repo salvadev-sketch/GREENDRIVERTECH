@@ -17,7 +17,7 @@ r.get("/admin/sellers", ownerOnly, async (_req, res) => res.json(await Seller.fi
  * overwritten); suspending removes it and hides the seller's parts until they are approved again.
  */
 r.patch("/admin/sellers/:id", ownerOnly, validateBody(sellerPatch), async (req, res) => {
-  const { status, commissionPercent, businessName } = req.body;
+  const { status, businessName } = req.body;
   const s = await Seller.findById(req.params.id);
   if (!s) return res.status(404).json({ error: "Seller not found" });
 
@@ -31,7 +31,6 @@ r.patch("/admin/sellers/:id", ownerOnly, validateBody(sellerPatch), async (req, 
     s.status = status;
     await Part.updateMany({ sellerId: String(s._id) }, { hidden: status !== "approved" });
   }
-  if (commissionPercent !== undefined) s.commissionPercent = commissionPercent ?? undefined; // null clears the override
   if (businessName && businessName !== s.businessName) {
     s.businessName = businessName;
     await Part.updateMany({ sellerId: String(s._id) }, { sellerName: businessName });

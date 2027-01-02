@@ -9,7 +9,7 @@ Green Drive Tech: association site, multi-vendor spare parts market and garage f
 - **Association** (`/association`): about, activities, leadership, contact, join
 - **Cart & Checkout**: MTN MoMo, Airtel Money or Bank of Kigali (manual: the customer enters the transaction reference, staff confirm)
 - **Choose your car**: pick make, model and year in the Shop and see only the parts that fit, plus parts that fit every car. One part can fit several cars
-- **Marketplace**: many sellers sell on one shop. Customers pay the company once; each seller sees only their own items; the company keeps a commission and pays sellers out (see "Marketplace sellers")
+- **Marketplace**: many sellers sell on one shop. Customers pay the company once; each seller sees only their own items; the company pays sellers out (see "Marketplace sellers")
 - **Order from China**: request quote, deposit, order tracking
 - **Shop dashboard** (`/dashboard/shop`): orders and payment confirmation, China requests, parts (cars each part fits, prices, stock and "+ Add stock"); the owner also sees **Sellers** and **Payouts**
 - **Seller dashboard** (`/dashboard/seller`): a seller's own parts and stock, their orders (mark ready / handed over) and what they earn
@@ -23,7 +23,7 @@ Green Drive Tech: association site, multi-vendor spare parts market and garage f
 | Seller | yes, owner approves | own parts and stock, own orders (ready / handed over), own earnings and payout number |
 | `shop_staff` | yes (role) | shop dashboard: orders, payment confirmation, China requests, parts |
 | `garage_staff` | yes (role) | garage dashboard: confirm, start repair, car fixed, cancel |
-| `owner` | yes (role) | both dashboards, sellers (approve, suspend, commission), payouts, gives roles |
+| `owner` | yes (role) | both dashboards, sellers (approve, suspend), payouts, gives roles |
 
 ## Stack
 - Client: React + TypeScript + Vite + React Router
@@ -67,7 +67,7 @@ cd client && npm install && npm run dev
 - `NOTIFY_CHANNEL` (`sms` or `whatsapp`), `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_FROM`, `TWILIO_WHATSAPP_FROM` customer messages; `DEFAULT_COUNTRY_CODE` (250), `NOTIFY_MAX_PER_PHONE_DAY` (6)
 - `MOMO_NUMBER`, `MOMO_NAME`, `AIRTEL_NUMBER`, `AIRTEL_NAME`, `BK_ACCOUNT_NAME`, `BK_ACCOUNT_NUMBER`, `PICKUP_ADDRESS` shown at checkout (placeholders until set); optional `USD_RWF_RATE` (RWF per 1 USD) to show a China deposit as an RWF amount
 
-- `COMMISSION_PERCENT` (default 10), `AUTO_CONFIRM_DAYS` (0 = off), `DISPUTES_ENABLED` (false), `SELLERS_SEE_CUSTOMER` (true): marketplace rules, see `server/.env.example`
+- `AUTO_CONFIRM_DAYS` (0 = off), `DISPUTES_ENABLED` (false), `SELLERS_SEE_CUSTOMER` (true): marketplace rules, see `server/.env.example`
 
 ## Placeholders
 Some text is a placeholder until the association gives the real value, for example `[OPENING HOURS]`. List what is left:
@@ -136,12 +136,12 @@ Staff sign in with a Staff ID (`GD-001`) and password. The owner creates them in
 2. The owner opens Shop dashboard > **Sellers** and clicks **Approve**. This gives the Firebase role `seller`; the seller opens "Seller dashboard" again (sign-in token is refreshed).
 3. The seller adds parts (always shop parts; cars each part fits, price, stock). Customers see "Sold by ..." and can put parts of several sellers in one cart and pay once, to the company.
 4. When shop staff confirm the payment, the seller sees the customer's name, phone and address, prepares the part and marks it **ready**, then **handed over**.
-5. Money: for every seller in an order the server stores `gross`, the commission % that applied, `commission` and `net` at order time. Commission is `COMMISSION_PERCENT` (default 10) unless the owner sets a rate for that seller (Sellers tab; new orders only). The company's own parts, China parts, the China deposit and the delivery fee are all the company's.
+5. Money: for every seller in an order the server stores `net`, the full price of that seller's parts, at order time. The company's own parts, China parts, the China deposit and the delivery fee are all the company's.
 6. Owner > **Payouts**: the amount owed to a seller counts only orders that are **paid and handed over**. Send the money (MTN MoMo, Airtel Money or bank), then press **Record payout** and enter the transaction reference. A sale can be paid out only once.
 7. **Suspend** hides the seller's parts from the shop, blocks new orders for them and removes the seller role at once. An order a seller was already paid for cannot be cancelled here.
 
 ## Tests
-`cd server && npm test` (car matching, money and currency, payments, order states, commission and payout maths, garage services, seller order privacy, stock edits). Also run `npx tsc --noEmit` in `server` and `client`, and `node scripts/check-lines.mjs`. These test the logic only: the MongoDB queries (conditional updates, `arrayFilters`) need a real database. Try the full flow once on a test database before real sales: apply as a seller, approve, list a part, order it, confirm payment, hand over, record the payout.
+`cd server && npm test` (car matching, money and currency, payments, order states, payout maths, garage services, seller order privacy, stock edits). Also run `npx tsc --noEmit` in `server` and `client`, and `node scripts/check-lines.mjs`. These test the logic only: the MongoDB queries (conditional updates, `arrayFilters`) need a real database. Try the full flow once on a test database before real sales: apply as a seller, approve, list a part, order it, confirm payment, hand over, record the payout.
 
 ## API
 | Method | Path | Purpose |
@@ -169,7 +169,7 @@ Staff sign in with a Staff ID (`GD-001`) and password. The owner creates them in
 | GET/POST/PATCH/DELETE | /api/seller/parts (seller) | A seller's own parts only |
 | GET | /api/seller/orders, /api/seller/earnings (seller) | Orders with the seller's items and what they earn |
 | PATCH | /api/seller/orders/:id (seller) | Mark `ready` or `handed_over` (after payment is confirmed) |
-| GET/PATCH | /api/admin/sellers (owner) | List sellers / approve, suspend, set commission % |
+| GET/PATCH | /api/admin/sellers (owner) | List sellers / approve, suspend |
 | GET | /api/admin/payouts (owner) | What each seller is owed |
 | POST | /api/admin/payouts/:sellerId (owner) | Record that a seller was paid everything owed |
 

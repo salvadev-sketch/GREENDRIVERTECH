@@ -87,7 +87,7 @@ export const sellerApply = z.object({ businessName: name, phone, payoutMethod, p
 /** A seller changes where the company sends their money. */
 export const payoutPatch = z.object({ payoutMethod, payoutNumber: phone });
 export const sellerPatch = z.object({
-  status: z.enum(SELLER_STATUS).optional(), commissionPercent: z.number().min(0).max(100).nullable().optional(), businessName: name.optional(),
+  status: z.enum(SELLER_STATUS).optional(), businessName: name.optional(),
 }).refine(atLeastOne, NEED_ONE);
 export const fulfilPatch = z.object({ fulfilment: z.enum(["ready", "handed_over"]) });
 export const payoutBody = z.object({ reference: opt(100) });

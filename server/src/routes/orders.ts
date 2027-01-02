@@ -1,7 +1,7 @@
 import { Router } from "express";
-import { Order, Part, Seller, nextOrderNo } from "../models/index.js";
+import { Order, Part, nextOrderNo } from "../models/index.js";
 import { shopAdmin, StaffRequest } from "../middleware/admin.js";
-import { defaultCommissionPercent, shopConfig } from "../config.js";
+import { shopConfig } from "../config.js";
 import { orderFlags, type SplitLike } from "../../../shared/orderState.js";
 import { optionalUser, type SignedInRequest } from "../middleware/seller.js";
 import { computeTotals } from "../../../shared/pricing.js";
@@ -42,12 +42,9 @@ r.post("/orders", optionalUser, validateBody(orderCreate), async (req: SignedInR
   try {
     const cfg = shopConfig();
     const t = computeTotals(lines, cfg.chinaDepositPercent, cfg.deliveryFee, delivery === "delivery");
-    // Marketplace: what each seller earns is fixed now, with the commission rate that applies today.
-    const sellerIds = [...new Set(lines.flatMap((l) => (l.sellerId ? [l.sellerId] : [])))];
-    const rates = Object.fromEntries((await Seller.find({ _id: { $in: sellerIds } })).map((x) => [String(x._id), x.commissionPercent ?? undefined]));
     const order = await Order.create({
       customerUid: req.user?.uid, orderNo: await nextOrderNo(), items: lines.map(({ partId, name, qty, price, source, sellerId, sellerName }) => ({ partId, name, qty, price, source, sellerId, sellerName })),
-      splits: computeSplits(lines, defaultCommissionPercent(), rates),
+      splits: computeSplits(lines),
       customerName, phone, delivery, address, payment, paymentProof,
       subtotal: t.shopSubtotalRwf, chinaSubtotalUsd: t.chinaSubtotalUsd, depositUsd: t.depositUsd, deliveryFee: t.deliveryFeeRwf, total: t.dueNowRwf,
       status: "pending",

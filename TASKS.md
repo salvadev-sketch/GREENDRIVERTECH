@@ -19,7 +19,7 @@ Do not use the name "Auto Safe Garage" anywhere.
 - Rwanda: phone code +250. Remove Burundi, BIF, Lumicash and +257.
 - Payment methods: **MTN MoMo, Airtel Money, Bank of Kigali (BK)**. No automatic gateway yet: the customer pays the company number, enters the transaction reference, and the company confirms the payment manually.
 - Marketplace money flow: the customer pays the **company**. The company pays each seller **after the customer confirms the order**. Order states: `Awaiting payment` → `Paid` → `Handed over` → `Customer confirmed` → `Paid out`.
-- Commission default 10%, configurable per seller. Gross, commission and net are stored at order time.
+- The site takes no share of seller sales. Each seller is owed the full price of their parts.
 - Sellers register a MoMo or Airtel number to be paid on.
 - Address: Kigali City, Rwanda. Public contact phone: +250 788 433 076 (the Chairperson).
 - Leadership shown on the public site (names and roles only): Chairperson MBARUBUKEYE Saidi; Vice Chairperson NTEZIMANA Omer; Secretary AHISHAKIYE Salvator; Treasurer Moise; Advisors Claude Nsana Bakata, Niyonkuru Hadjati, Julien, Aime (social media).
@@ -30,7 +30,7 @@ Do not use the name "Auto Safe Garage" anywhere.
 1. Never invent numbers, account details, hours, addresses or specifications. Use clearly marked placeholders and list them in the README.
 2. No source file longer than **300 lines** (`node scripts/check-lines.mjs` must pass). Backend code is split into separate files.
 3. TypeScript on the full stack. Roles (RBAC via Firebase): customer, seller, garage staff, owner.
-4. Keep tests passing (`cd server && npm test`). Add tests for money logic (commission, payout only after customer confirmation, RWF/USD).
+4. Keep tests passing (`cd server && npm test`). Add tests for money logic (payout only after customer confirmation, RWF/USD).
 5. Never commit secrets, tokens, `.env` files or personal phone numbers of members (only the public contact number above).
 6. Never hotlink copyrighted images. Use placeholders until the owner provides real ones.
 7. Update this file (tick the box, add notes) and the README when a task is done.
@@ -86,10 +86,10 @@ Do not use the name "Auto Safe Garage" anywhere.
 - [x] Owner Payouts: seller, pay-to (MoMo or Airtel number; falls back to the seller's phone), amount owed (net), orders, "Record payout" with a reference. A payout can only include confirmed, undisputed parts; pressing twice cannot pay twice.
 - [x] Settings (environment, all off or safe by default): `AUTO_CONFIRM_DAYS` (0 = never; otherwise confirms N days after handover, checked hourly, also `POST /api/admin/orders/auto-confirm`), `DISPUTES_ENABLED` (false; when true the customer can report a problem, which blocks the payout until staff confirm), `SELLERS_SEE_CUSTOMER` (true; false hides customer contact from sellers).
 - [x] Seller earnings split into: waiting (not handed over), awaiting confirmation, owed (confirmed), paid out.
-- [x] Tests (`shared/orderState.test.ts`, `marketplace.test.ts`): state order, payout only after confirmation, dispute blocks payout, who can confirm, auto-confirm timing, commission + net = sale with per-seller rates. Server tests 49/49; type-check, build and line limit pass.
+- [x] Tests (`shared/orderState.test.ts`, `marketplace.test.ts`): state order, payout only after confirmation, dispute blocks payout, who can confirm, auto-confirm timing. Server tests 49/49; type-check, build and line limit pass.
 - NOT TESTED: the MongoDB updates in `services/orderConfirm.ts` and `routes/sellersAdmin.ts` (they use array filters) because no database is available here. Run the flow once against a real or test database before going live: order → confirm payment → seller marks handed over → customer confirms → owner records payout.
 - Not built yet: sellers register their MoMo/Airtel payout number (fields exist on the seller, form is T8); customer dashboard (T7).
-- Open decisions kept configurable: auto-confirm days (off until the owner sets N), disputes (off), commission default 10% (`COMMISSION_PERCENT`) and per-seller override (exists). Customer cancels after payment: not handled.
+- Open decisions kept configurable: auto-confirm days (off until the owner sets N), disputes (off). Customer cancels after payment: not handled.
 
 ### T7. Customer dashboard
 - [x] `/account`: sign in or make an account (Firebase email and password, like sellers). The navbar "Sign in" now goes here; staff use "Staff dashboard" in the footer.
@@ -102,9 +102,9 @@ Do not use the name "Auto Safe Garage" anywhere.
 ### T8. Seller dashboard updates
 - [x] Everything in the seller dashboard is RWF (sellers sell in RWF only; the server rejects decimals for shop parts).
 - [x] Payout number: the seller application asks for MTN MoMo or Airtel Money and the number; new "Payout details" tab to change them (`GET /api/seller/me`, `PATCH /api/seller/payout`). The owner's Payouts page shows this number (falls back to the seller's phone for older sellers).
-- [x] Order states for each order (Awaiting payment, Paid, Handed over, Customer confirmed, Paid out) come from T6. Earnings cards: gross sales, our commission, net earnings (these three always add up), waiting for the customer to confirm, owed (customer confirmed), waiting for handover, already paid out. The tab also shows the commission rate that applies to the seller.
-- [x] Approval stays with the owner: an application is always "pending"; only the owner's Sellers page can approve, suspend or set a commission (unchanged, and unchanged by this task).
-- [x] Tests: server 52/52 (new test: sales = commission + net, only the seller's own share counts); type-check, build and line limit pass.
+- [x] Order states for each order (Awaiting payment, Paid, Handed over, Customer confirmed, Paid out) come from T6. Earnings cards: sales, waiting for the customer to confirm, owed (customer confirmed), waiting for handover, already paid out.
+- [x] Approval stays with the owner: an application is always "pending"; only the owner's Sellers page can approve or suspend (unchanged, and unchanged by this task).
+- [x] Tests: server 52/52 (new test: only the seller's own share counts); type-check, build and line limit pass.
 - NOT TESTED in a browser or database (no Firebase or MongoDB here): applying, saving the payout number, the new cards.
 - Not built: a warning if the number does not match the network (for example an Airtel number chosen as MTN), and an alert to the owner when a seller changes their payout number. Both would help against mistakes and fraud; ask if you want them.
 
@@ -185,7 +185,7 @@ Status: merged into `main`; deployment not verified, not tested in a browser. PH
 - Association member phone numbers: show them publicly (with each member's consent) or only in a dashboard? Do not commit personal numbers to the repo (rule 5).
 
 ## Placeholders waiting for the owner
-MTN MoMo number or merchant code; Airtel Money number; BK account name and number; opening hours; logo and brand colours (default green); 6 hero images; vision and mission text; commission % and payout timing; the answers to the open questions in T6, T7 and T9.
+MTN MoMo number or merchant code; Airtel Money number; BK account name and number; opening hours; logo and brand colours (default green); 6 hero images; vision and mission text; payout timing; the answers to the open questions in T6, T7 and T9.
 
 ## Not decided or not verified
 - Whether holding customer money and paying sellers needs a licence or approval (ask RDB, BNR or MTN Rwanda, or a lawyer, before public launch).

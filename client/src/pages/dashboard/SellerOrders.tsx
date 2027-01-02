@@ -8,10 +8,10 @@ import { rwf } from "../../format";
 interface SellerOrder {
   _id: string; orderNo: string; status: "pending" | "paid" | "done" | "cancelled"; createdAt?: string;
   items: { name: string; qty: number; price: number }[];
-  split?: { gross: number; commissionPercent: number; commission: number; net: number; fulfilment: Fulfilment; payout: "unpaid" | "paid"; state: SplitState };
+  split?: { net: number; fulfilment: Fulfilment; payout: "unpaid" | "paid"; state: SplitState };
   customer?: { name: string; phone: string; delivery: "pickup" | "delivery"; address?: string };
 }
-interface Earnings { waiting: number; awaitingConfirmation: number; owed: number; paidOut: number; sales: number; commission: number; net: number }
+interface Earnings { waiting: number; awaitingConfirmation: number; owed: number; paidOut: number; sales: number }
 
 const step: Record<Fulfilment, string> = { pending: "To prepare", ready: "Ready", handed_over: "Handed over" };
 
@@ -36,9 +36,7 @@ export default function SellerOrders({ admin }: { admin: AdminCtx }) {
       {earn && (
         <>
         <div className="dash-cards" style={{ marginBottom: 16 }}>
-          <div className="dash-card"><h2>{rwf(earn.sales)}</h2><p>Sales on paid orders (gross)</p></div>
-          <div className="dash-card"><h2>{rwf(earn.commission)}</h2><p>Our commission</p></div>
-          <div className="dash-card"><h2>{rwf(earn.net)}</h2><p>Your earnings (net)</p></div>
+          <div className="dash-card"><h2>{rwf(earn.sales)}</h2><p>Sales on paid orders</p></div>
         </div>
         <div className="dash-cards" style={{ marginBottom: 24 }}>
           <div className="dash-card"><h2>{rwf(earn.owed)}</h2><p>Waiting for our payout (customer confirmed)</p></div>
@@ -61,7 +59,7 @@ export default function SellerOrders({ admin }: { admin: AdminCtx }) {
                   <td><b>{o.orderNo}</b></td>
                   <td>{o.items.map((i) => `${i.name} × ${i.qty}`).join(", ")}</td>
                   <td>{o.customer ? <>{o.customer.name}<br /><span className="muted">{o.customer.phone}</span><br /><span className="muted">{o.customer.delivery === "delivery" ? `Deliver: ${o.customer.address ?? ""}` : "Pick up"}</span></> : <span className="muted">Shown after payment</span>}</td>
-                  <td>{o.split ? <>{rwf(o.split.net)}<br /><span className="muted" style={{ fontSize: 12 }}>{rwf(o.split.gross)} − {o.split.commissionPercent}% commission</span></> : "—"}</td>
+                  <td>{o.split ? rwf(o.split.net) : "—"}</td>
                   <td><span className={`badge ${o.split?.state === "paid_out" || o.split?.state === "customer_confirmed" ? "stock" : o.split?.state === "handed_over" || o.split?.state === "paid" ? "conf" : "wait"}`}>{o.split ? SPLIT_STATE_LABEL[o.split.state] : "—"}</span></td>
                   <td>
                     {paid && f === "pending" && <button className="btn btn-outline btn-sm" onClick={() => mark(o, "ready")}>Mark ready</button>}

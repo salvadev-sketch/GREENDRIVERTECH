@@ -5,7 +5,7 @@ import { SellerRequest, SignedInRequest, sellerOnly, signedIn } from "../middlew
 import { partFields, removePart, toPart, updatePart } from "../services/partEdit.js";
 import { fulfilPatch, payoutPatch, sellerApply, sellerPartCreate, sellerPartPatch } from "../schemas.js";
 import { sellerEarnings, sellerOrderView } from "../services/sellerOrders.js";
-import { defaultCommissionPercent, shopConfig } from "../config.js";
+import { shopConfig } from "../config.js";
 
 const r = Router();
 r.param("id", checkId);
@@ -25,10 +25,10 @@ r.get("/sellers/me", signedIn, async (req: SignedInRequest, res) => {
   res.json({ businessName: s.businessName, status: s.status });
 });
 
-// ---- The seller's own profile: status, commission rate that applies to them, and where their money is sent.
+// ---- The seller's own profile: status and where their money is sent.
 r.get("/seller/me", sellerOnly, async (req: SellerRequest, res) => {
   const s = await Seller.findById(req.seller!.id);
-  res.json({ businessName: s?.businessName, status: s?.status, phone: s?.phone, commissionPercent: s?.commissionPercent ?? defaultCommissionPercent(), payoutMethod: s?.payoutMethod, payoutNumber: s?.payoutNumber || s?.phone });
+  res.json({ businessName: s?.businessName, status: s?.status, phone: s?.phone, payoutMethod: s?.payoutMethod, payoutNumber: s?.payoutNumber || s?.phone });
 });
 
 r.patch("/seller/payout", sellerOnly, validateBody(payoutPatch), async (req: SellerRequest, res) => {

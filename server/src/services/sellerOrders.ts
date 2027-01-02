@@ -18,7 +18,7 @@ export function sellerOrderView(o: OrderDoc, sellerId: string, showCustomer = tr
   return {
     _id: String(o._id), orderNo: o.orderNo, status: o.status, createdAt: o.createdAt,
     items: o.items.filter((i) => i.sellerId === sellerId).map((i) => ({ partId: i.partId, name: i.name, qty: i.qty, price: i.price })),
-    split: split && { gross: split.gross, commissionPercent: split.commissionPercent, commission: split.commission, net: split.net, fulfilment: split.fulfilment, payout: split.payout, state: splitState(o.status, split) },
+    split: split && { net: split.net, fulfilment: split.fulfilment, payout: split.payout, state: splitState(o.status, split) },
     // Name, phone and address are only needed to hand the part over, so they are shown only after payment.
     customer: paid && showCustomer ? { name: o.customerName, phone: o.phone, delivery: o.delivery, address: o.address } : undefined,
   };
@@ -29,12 +29,12 @@ export function sellerOrderView(o: OrderDoc, sellerId: string, showCustomer = tr
  * the customer has not confirmed yet (or reported a problem). `owed`: confirmed, the company still has to pay.
  */
 export function sellerEarnings(orders: OrderDoc[], sellerId: string) {
-  // sales = gross of paid orders, commission = what the company keeps, net = sales - commission (always adds up).
-  const t = { waiting: 0, awaitingConfirmation: 0, owed: 0, paidOut: 0, sales: 0, commission: 0, net: 0 };
+  // sales = everything the seller sold on paid orders.
+  const t = { waiting: 0, awaitingConfirmation: 0, owed: 0, paidOut: 0, sales: 0 };
   for (const o of orders) {
     const s = splitOf(o, sellerId);
     if (!s) continue;
-    t.sales += s.gross; t.commission += s.commission; t.net += s.net;
+    t.sales += s.net;
     const st = splitState(o.status, s);
     if (st === "paid_out") t.paidOut += s.net;
     else if (st === "customer_confirmed") t.owed += s.net;

@@ -16,6 +16,3 @@ export const shopConfig = () => ({
   usdRwfRate: Number(process.env.USD_RWF_RATE ?? 0) || 0, // RWF per 1 USD; 0 = not set
   pickupAddress: process.env.PICKUP_ADDRESS ?? "[YOUR ADDRESS]",
 });
-
-/** Share of each marketplace sale the company keeps (a seller can have their own rate). */
-export const defaultCommissionPercent = () => Math.min(100, Math.max(0, Number(process.env.COMMISSION_PERCENT ?? 10)));

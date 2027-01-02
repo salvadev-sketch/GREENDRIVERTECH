@@ -56,7 +56,7 @@ export default function BecomeSeller() {
   return (
     <main className="container" style={{ padding: "56px 24px 96px", maxWidth: 560 }}>
       <h1 style={{ fontSize: 40 }}>Sell your parts with us</h1>
-      <p className="muted">List your spare parts on our shop. Customers pay us, you hand the part over, and we pay you the sale minus our commission.</p>
+      <p className="muted">List your spare parts on our shop. Customers pay us, you hand the part over, and we pay you the full price of your parts.</p>
       {user === "loading" || mine === "loading" ? <p className="empty">Loading...</p>
         : !signedIn ? (
           <form className="card-gray" onSubmit={account}>

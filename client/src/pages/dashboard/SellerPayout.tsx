@@ -3,9 +3,9 @@ import { AdminCtx } from "../../components/AdminGate";
 import { api, ApiError } from "../../api";
 import { SELLER_STATUS_TEXT } from "./sellerText";
 
-interface Me { businessName: string; status: string; phone: string; commissionPercent: number; payoutMethod?: "mtn_momo" | "airtel_money"; payoutNumber?: string }
+interface Me { businessName: string; status: string; phone: string; payoutMethod?: "mtn_momo" | "airtel_money"; payoutNumber?: string }
 
-/** The seller's profile: the commission that applies to them and where the company sends their money. */
+/** The seller's profile: their status and where the company sends their money. */
 export default function SellerPayout({ admin }: { admin: AdminCtx }) {
   const [me, setMe] = useState<Me | null>(null);
   const [f, setF] = useState({ payoutMethod: "mtn_momo", payoutNumber: "" });
@@ -27,7 +27,7 @@ export default function SellerPayout({ admin }: { admin: AdminCtx }) {
       <div className="card-gray">
         <b>{me.businessName}</b>
         <span className={me.status === "approved" ? "msg-ok" : "msg-err"}>{SELLER_STATUS_TEXT[me.status] ?? me.status}</span>
-        <span className="muted">Our commission on your sales: <b>{me.commissionPercent}%</b>. You are paid the sale minus this commission, after the customer confirms the order.</span>
+        <span className="muted">You are paid the full price of your parts, after the customer confirms the order.</span>
       </div>
       <form className="card-gray" onSubmit={save}>
         <h2 style={{ margin: 0, fontSize: 22 }}>Where we pay you</h2>

@@ -51,20 +51,16 @@ test("auto-confirm: off by default, and only after N days with no problem", () =
   assert.equal(autoConfirmDue("paid", sp({ fulfilment: "handed_over" }), day(30), 7), false, "no handover time recorded");
 });
 
-test("commission and net are stored per seller and always add up to the sale", () => {
+test("each seller's full amount is stored on the order", () => {
   const items = [
     { price: 45000, qty: 1, source: "shop" as const, sellerId: "a", sellerName: "A" },
     { price: 333, qty: 3, source: "shop" as const, sellerId: "b", sellerName: "B" },
     { price: 250, qty: 1, source: "china" as const },
     { price: 9000, qty: 1, source: "shop" as const },
   ];
-  const s = computeSplits(items, 10, { b: 15 });
+  const s = computeSplits(items);
   assert.equal(s.length, 2, "china and company parts have no seller split");
-  const a = s.find((x) => x.sellerId === "a")!;
-  assert.deepEqual([a.gross, a.commissionPercent, a.commission, a.net], [45000, 10, 4500, 40500]);
-  const b = s.find((x) => x.sellerId === "b")!;
-  assert.deepEqual([b.gross, b.commissionPercent, b.commission, b.net], [999, 15, 150, 849]);
-  for (const x of s) { assert.equal(x.commission + x.net, x.gross); assert.equal(x.payout, "unpaid"); }
+  assert.deepEqual(s.map((x) => [x.sellerId, x.net, x.payout]), [["a", 45000, "unpaid"], ["b", 999, "unpaid"]]);
 });
 
 test("what the customer can do with an order", () => {

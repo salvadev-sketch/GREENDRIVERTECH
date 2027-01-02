@@ -24,7 +24,7 @@ export interface OrderItem { partId: string; name: string; qty: number; price: n
 export type Fulfilment = "pending" | "ready" | "handed_over";
 /** What one seller earns from one order. The customer pays the company; the company pays the seller out later. */
 export interface Split {
-  sellerId: string; sellerName: string; gross: number; commissionPercent: number; commission: number; net: number;
+  sellerId: string; sellerName: string; /** The full price of the seller's parts in this order */ net: number;
   fulfilment: Fulfilment; payout: "unpaid" | "paid"; paidOutAt?: string;
   /** When the seller marked it handed over (starts the optional auto-confirm clock) */ handedOverAt?: string;
   /** The customer (or staff, or the auto-confirm timer) confirmed receipt: only now can the seller be paid */ confirmedAt?: string;
@@ -78,7 +78,7 @@ export interface QueueItem {
 export type SellerStatus = "pending" | "approved" | "suspended";
 export interface Seller {
   _id: string; uid: string; email: string; businessName: string; phone: string;
-  status: SellerStatus; /** Overrides the default commission when set */ commissionPercent?: number; createdAt?: string;
+  status: SellerStatus; createdAt?: string;
   /** Where the company sends this seller's money */ payoutMethod?: "mtn_momo" | "airtel_money"; payoutNumber?: string;
 }
 /** What the company owes one seller for orders that are paid and handed over. */

@@ -6,7 +6,7 @@ export const Order = model("Order", new Schema({
   items: [{ partId: String, name: String, qty: Number, price: Number, source: String, sellerId: String, sellerName: String }],
   splits: [{
     _id: false, sellerId: { type: String, index: true }, sellerName: String,
-    gross: Number, commissionPercent: Number, commission: Number, net: Number,
+    net: Number,
     fulfilment: { type: String, enum: ["pending", "ready", "handed_over"], default: "pending" },
     payout: { type: String, enum: ["unpaid", "paid"], default: "unpaid" }, paidOutAt: Date,
     handedOverAt: Date, confirmedAt: Date, confirmedBy: { type: String, enum: ["customer", "staff", "auto"] }, disputedAt: Date, disputeNote: String,

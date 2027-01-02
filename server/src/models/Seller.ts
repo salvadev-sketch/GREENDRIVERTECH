@@ -7,7 +7,6 @@ export const Seller = model("Seller", new Schema({
   // Where the company sends the seller's money (MTN MoMo or Airtel Money). Falls back to `phone` until the seller sets it.
   payoutMethod: { type: String, enum: ["mtn_momo", "airtel_money"] }, payoutNumber: String,
   status: { type: String, enum: ["pending", "approved", "suspended"], default: "pending" },
-  commissionPercent: Number,
 }, { timestamps: true }));
 
 /** A record of money the company paid out to a seller. */
