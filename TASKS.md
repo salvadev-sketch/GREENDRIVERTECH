@@ -175,6 +175,35 @@ Status: merged into `main`; deployment not verified, not tested in a browser. PH
 - [x] Market home shows the part photo when there is one.
 - Tests 62/62, type-check, build and line limit pass. Not checked in a browser; deployment not verified.
 
+### T21. Roles, dashboards and seller payments
+Status: under discussion. Not built. Do not write code until the owner says the roles are finished. Where this differs from "Decisions", it replaces them only after it is built.
+
+Roles and access
+- Nine roles; one person can have several: Owner, Chairperson, Vice Chairperson, Secretary, Treasurer, Shop staff, Garage staff, Marketing, Seller.
+- The dashboard shows 9 cards. A card asks for Staff ID and password and opens only with that role (checked on the server).
+- Owner: only the project owner (two own accounts). Sees everything, changes no records, creates staff and gives roles. Set only with the Firebase key, never from the website.
+- Owner's sales view: product, who sold, amount, time, customer complaint.
+- Chairperson: views, approves expenses, confirms the Treasurer's report. Vice Chairperson can confirm instead (one is enough).
+- Secretary receives the Treasurer's report after it is confirmed.
+- Treasurer: member contributions and the association account. Treasurer and Secretary record contributions and approve each other's, never their own. Only approved payments count. The recorder can correct only while waiting or rejected.
+- Garage staff: confirm and progress bookings, create bookings, view members' contribution amounts (no changes), upload diagnostics reports where necessary. A signed-in customer sees the report for their own booking.
+- Shop staff: parts, orders, China requests, payment checks for the shop's own sales. Marketing: website and social media.
+- The shop is not owned by the association: keep the money separate.
+
+Sellers
+- A seller is staff with a Staff ID, created only by the owner, with full name, phone and a unique shop name. The `/sell` application goes away.
+- Sellers collect their own money (no payouts). Sellers confirm payment for their own parts.
+- Sellers give MTN KYC details. Proposed: record the MoMo number and the name registered on MTN; the owner checks the ID, phone and name (and RDB registration and TIN for a business) and records only "checked", the date and who checked. No ID photos or numbers unless required by law or a payment company.
+- Sellers see orders only after payment is confirmed. (To settle: they must see an order to confirm its payment.)
+- The customer's "Delivered" marks the order completed.
+
+Open
+- How sellers collect: on their own MoMo number with manual confirmation (suggested first step), or through each seller's MoMo API.
+- Ask MTN Rwanda: rules for marketplace sellers, personal number or merchant code, and API access. Ask the National Bank of Rwanda about a licence before ever collecting money for sellers.
+- If the API is used: storing seller API keys encrypted.
+- Orders with parts from two sellers (suggested: one order per seller).
+- Refunds, and who steps in when a customer paid and the seller does not confirm.
+
 ### Open question
 - Association member phone numbers: show them publicly (with each member's consent) or only in a dashboard? Do not commit personal numbers to the repo (rule 5).
 
