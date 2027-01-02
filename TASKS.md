@@ -141,9 +141,6 @@ These replace older decisions where they differ: the navbar (see T12) and the Tr
 - [x] Grouped by category, 2 per row on phones (not compared with the other repo, not checked on screen). Organise it like the shop in the `gigo-business-company` repo: products grouped by category, 2 cards per row on phones. Keep the green colour; the "GiGo" name must not appear.
 - [x] Cart is visible only in the shop (assumed to include product pages and checkout). Cart contents are kept.
 
-### T14. Simple design for Shop, Garage, Seller and Owner (ON HOLD)
-- [ ] Very simple, green, few buttons, readable on phones.
-
 ### T15. Content
 - [x] Opening hours: every day, 8:30 AM to 9:00 PM (`association.openingHours`, shown on Garage and Contact). Address "Kigali City, Rwanda" replaces the address placeholder on those two pages. The pickup address for shop orders (`PICKUP_ADDRESS`) is a different thing and is still a placeholder.
 - [x] Garage services (7): BEV service, HEV service, Diagnostics, Maintenance, Car paint & body, AC, Consulting. Owner confirmed car paint and AC are offered. Descriptions are in our own words. Consulting is the only service that does not ask for a vehicle.
@@ -154,9 +151,6 @@ These replace older decisions where they differ: the navbar (see T12) and the Tr
 
 ### T16. Hero images
 - [ ] The owner sent screenshots from videos (own material). Use 4 and leave out the one in front of a training centre sign; 2 slots stay as placeholders. Original landscape files (1600 px or wider) are preferred. Get consent from people shown.
-
-### T17. Phone number required for client accounts (ON HOLD)
-- [ ] Required on "New account", validated on client and server, one account per number. Guest checkout is unchanged.
 
 ### T18. Staff sign-in with Staff ID
 Status: sign-in built (January 2027) and merged into `main`. Tested with mocks only, not against real Firebase or MongoDB. The printed staff card is not built.
