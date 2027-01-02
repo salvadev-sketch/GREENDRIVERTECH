@@ -5,6 +5,7 @@ import { SellerRequest, SignedInRequest, sellerOnly, signedIn } from "../middlew
 import { partFields, removePart, toPart, updatePart } from "../services/partEdit.js";
 import { fulfilPatch, payoutPatch, sellerApply, sellerPartCreate, sellerPartPatch } from "../schemas.js";
 import { sellerEarnings, sellerOrderView } from "../services/sellerOrders.js";
+import { signPartUpload } from "../services/cloudinary.js";
 import { shopConfig } from "../config.js";
 
 const r = Router();
@@ -26,6 +27,11 @@ r.get("/sellers/me", signedIn, async (req: SignedInRequest, res) => {
 });
 
 // ---- The seller's own profile: status and where their money is sent.
+r.post("/seller/uploads/sign", sellerOnly, (_req, res) => {
+  const signed = signPartUpload();
+  return signed ? res.json(signed) : res.status(503).json({ error: "Image uploads are not configured" });
+});
+
 r.get("/seller/me", sellerOnly, async (req: SellerRequest, res) => {
   const s = await Seller.findById(req.seller!.id);
   res.json({ businessName: s?.businessName, status: s?.status, phone: s?.phone, payoutMethod: s?.payoutMethod, payoutNumber: s?.payoutNumber || s?.phone });

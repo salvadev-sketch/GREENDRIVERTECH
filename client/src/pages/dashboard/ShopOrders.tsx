@@ -1,3 +1,4 @@
+import { onLoadError } from "../../loadError";
 import { useCallback, useEffect, useState } from "react";
 import { AdminCtx } from "../../components/AdminGate";
 import { api, ApiError } from "../../api";
@@ -23,7 +24,7 @@ export default function ShopOrders({ admin }: { admin: AdminCtx }) {
   const [tab, setTab] = useState<"open" | "done">("open");
 
   const load = useCallback(() => {
-    api<Order[]>("/orders", { headers: admin.headers }).then(setOrders).catch(() => admin.signOut());
+    api<Order[]>("/orders", { headers: admin.headers }).then(setOrders).catch((e) => onLoadError(e, admin.signOut));
   }, [admin]);
   useEffect(() => { load(); }, [load]);
 

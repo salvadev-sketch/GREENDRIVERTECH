@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import { useCart } from "./CartContext";
 import { useAuthUser } from "./useAuthUser";
+import { dashboardFor } from "../../../shared/roles";
 import { site } from "../siteInfo";
 
 const icon = { width: 22, height: 22, viewBox: "0 0 24 24", fill: "none", stroke: "#0F1B1E", strokeWidth: 1.8, strokeLinecap: "round", strokeLinejoin: "round" } as const;
@@ -19,7 +20,8 @@ export const NAV_LINKS = [
 /** Navbar: logo, five links, cart and Sign in on the right. Under 768 px the links move into a hamburger menu. */
 export default function Navbar() {
   const { count } = useCart();
-  const { signedIn, signOut } = useAuthUser();
+  const { signedIn, signOut, role } = useAuthUser();
+  const dashboard = dashboardFor(role);
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
@@ -37,7 +39,7 @@ export default function Navbar() {
   const logout = () => { signOut?.(); setOpen(false); navigate("/"); };
   const auth = signedIn ? (
     <>
-      <Link to="/account" className="nav-link">My account</Link>
+      {dashboard ? <Link to={dashboard} className="nav-link">My dashboard</Link> : <Link to="/account" className="nav-link">My account</Link>}
       <button type="button" className="nav-btn" onClick={logout}>Sign out</button>
     </>
   ) : (

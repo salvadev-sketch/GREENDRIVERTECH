@@ -1,8 +1,8 @@
 import { Router } from "express";
 import { isStaffRole } from "../../../shared/roles.js";
 import { firebaseAuth } from "../firebase.js";
-import { garageAdmin, ownerOnly, shopAdmin } from "../middleware/admin.js";
-import { ALLOWED_FORMATS, cloudinaryConfig, sign, UPLOAD_FOLDER } from "../services/cloudinary.js";
+import { garageAdmin, ownerOnly, shopAdmin, StaffRequest } from "../middleware/admin.js";
+import { signPartUpload } from "../services/cloudinary.js";
 
 const r = Router();
 
@@ -12,19 +12,18 @@ r.get("/admin/garage/ping", garageAdmin, (_req, res) => res.json({ ok: true }));
 
 // Shop staff: a short-lived signature so the browser can upload one part photo to Cloudinary.
 r.post("/admin/uploads/sign", shopAdmin, (_req, res) => {
-  const c = cloudinaryConfig();
-  if (!c) return res.status(503).json({ error: "Image uploads are not configured" });
-  const timestamp = Math.floor(Date.now() / 1000);
-  const params = { allowed_formats: ALLOWED_FORMATS, folder: UPLOAD_FOLDER, timestamp };
-  res.json({ cloudName: c.cloudName, apiKey: c.apiKey, ...params, signature: sign(params, c.apiSecret) });
+  const signed = signPartUpload();
+  return signed ? res.json(signed) : res.status(503).json({ error: "Image uploads are not configured" });
 });
 
 // Owner only: give or remove a staff role. Body: { email, role } where role is a StaffRole or null.
-r.post("/admin/roles", ownerOnly, async (req, res) => {
+r.post("/admin/roles", ownerOnly, async (req: StaffRequest, res) => {
   const { email, role } = req.body ?? {};
   if (typeof email !== "string" || (role !== null && !isStaffRole(role))) {
     return res.status(400).json({ error: "email and a valid role (or null) are required" });
   }
+  if (role === "seller") return res.status(400).json({ error: "Approve sellers on the Sellers screen" });
+  if (email.toLowerCase() === req.staff?.email?.toLowerCase()) return res.status(409).json({ error: "You cannot change your own role" });
   try {
     const auth = firebaseAuth();
     const user = await auth.getUserByEmail(email);

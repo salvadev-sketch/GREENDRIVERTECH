@@ -6,10 +6,10 @@ const TYPES = ["image/jpeg", "image/png", "image/webp"];
 interface Signed { cloudName: string; apiKey: string; timestamp: number; folder: string; allowed_formats: string; signature: string }
 
 /** Uploads one photo straight to Cloudinary using a signature from our server. Returns the image URL to store on the part. */
-export async function uploadPartPhoto(file: File, headers: Record<string, string>): Promise<string> {
+export async function uploadPartPhoto(file: File, headers: Record<string, string>, seller = false): Promise<string> {
   if (!TYPES.includes(file.type)) throw new Error("Use a JPG, PNG or WebP photo.");
   if (file.size > MAX_BYTES) throw new Error("Photo is too large (max 5 MB).");
-  const s = await api<Signed>("/admin/uploads/sign", { method: "POST", headers });
+  const s = await api<Signed>(seller ? "/seller/uploads/sign" : "/admin/uploads/sign", { method: "POST", headers });
   const form = new FormData();
   form.append("file", file);
   form.append("api_key", s.apiKey);

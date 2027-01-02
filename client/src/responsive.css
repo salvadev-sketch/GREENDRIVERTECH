@@ -42,3 +42,16 @@
   .product .foot{flex-direction:column;align-items:stretch;margin-top:auto}
   .product .foot .btn{width:100%;padding:10px 8px;font-size:14px;text-align:center}
 }
+/* Dashboards on phones: each table row is a card, each cell shows its column name. */
+@media (max-width:700px){
+  .dash h1{font-size:28px !important}
+  .dash .qwrap{overflow:visible;border:0}
+  .dash .qtable{display:block;min-width:0 !important}
+  .dash .qtable thead{display:none}
+  .dash .qtable tbody,.dash .qtable tr,.dash .qtable td{display:block}
+  .dash .qtable tr{border:1px solid var(--line);border-radius:16px;padding:8px 0;margin-bottom:12px}
+  .dash .qtable td{padding:6px 14px;overflow-wrap:anywhere}
+  .dash .qtable td[data-label]:not([data-label=""])::before{content:attr(data-label);display:block;font-size:12px;color:var(--muted)}
+  .dash .qtable td .btn{margin:4px 8px 4px 0 !important}
+  .dash .qtable input,.dash .qtable select{max-width:100%}
+}
