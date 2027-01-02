@@ -159,7 +159,7 @@ These replace older decisions where they differ: the navbar (see T12) and the Tr
 - [ ] Required on "New account", validated on client and server, one account per number. Guest checkout is unchanged.
 
 ### T18. Staff sign-in with Staff ID
-Status: sign-in built on branch `feat/t18-staff-id` (January 2027). Tested with mocks only, not against real Firebase or MongoDB. The printed staff card is not built.
+Status: sign-in built (January 2027) and merged into `main`. Tested with mocks only, not against real Firebase or MongoDB. The printed staff card is not built.
 - [x] Opening a dashboard asks for Staff ID (for example `GD-001`) and password, even if a customer is signed in. Staff sign-in replaces the customer sign-in in that browser.
 - [x] Only the owner creates staff (full name, role, phone number, temporary password) and resets passwords. Staff change the password at first sign-in.
 - [x] The first owner Staff ID is created once with a command.
@@ -167,11 +167,18 @@ Status: sign-in built on branch `feat/t18-staff-id` (January 2027). Tested with 
 - Later, after sign-in works: printed staff card with full name, role, phone number, a card number (not the Staff ID) and a QR code. The QR page shows name, role and active or not; no phone number, Staff ID or password.
 
 ### T19. Part categories and vehicle filter
-Status: built on branch `t19-parts`; not merged or deployed, not tested in a browser. PHEV counts as HEV.
+Status: merged into `main`; deployment not verified, not tested in a browser. PHEV counts as HEV.
 - [x] Shop filter: vehicle type (BEV or HEV), make, model, year. Make, model and year already work; vehicle type is new.
 - [x] Add-part form (shop staff and sellers): drop-downs for vehicle type, make, model and years instead of typed lines, several cars per part, keep "Fits all cars".
 - [x] Category drop-down instead of free text, checked on the server and in CSV import. Proposed list, in shop order: Hybrid & EV battery, 12V battery, Motor & inverter, Charging, Electrical & sensors, AC & cooling, Brakes, Suspension & steering, Filters & fluids, Body & lights, Tyres & wheels, Tools & accessories, Other.
 - [x] Old parts: unknown category shows as Other; no vehicle type shows under both BEV and HEV.
+
+### T20. Shop layout on phones and grouping by make
+- [x] Market home "Popular products": two products per row on phones (the Shop grid already had two).
+- [x] Shop: parts are grouped under one heading per make, sorted by model; "All cars" comes last. The category filter stays.
+- [x] "Neta" added to the make lists (add part, garage booking, China request); "Kia" added where missing.
+- [x] Market home shows the part photo when there is one.
+- Tests 62/62, type-check, build and line limit pass. Not checked in a browser; deployment not verified.
 
 ### Open question
 - Association member phone numbers: show them publicly (with each member's consent) or only in a dashboard? Do not commit personal numbers to the repo (rule 5).
